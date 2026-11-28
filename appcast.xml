@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.50.0</title>
-            <pubDate>Sat, 28 Nov 2026 16:37:35 +0100</pubDate>
+            <title>0.51.0</title>
+            <pubDate>Sat, 28 Nov 2026 19:22:41 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>334</sparkle:version>
-            <sparkle:shortVersionString>0.50.0</sparkle:shortVersionString>
+            <sparkle:version>336</sparkle:version>
+            <sparkle:shortVersionString>0.51.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Karten der Zwischenablage zeigen, woher sie kommen.</b> Oben auf jeder Karte steht das Symbol der App, aus der kopiert wurde, in einer leicht getönten Kachel, daneben Art („Text“, „Link“, „Bild“, „Farbe“) und Alter. Die Karte schimmert oben ganz leicht in der Farbe dieser App (Safari blau, Nachrichten grün, Notizen gelb). Unten steht, was drin ist: „49 Zeichen“ bei Text, „2400 × 1600“ bei Bildern. Die Karten sind jetzt die festen Karten der App-Familie in Schiefer bzw. Weiß, mit Plus Jakarta Sans; die gewählte Karte hat einen Rahmen in Gnotchi-Gold. Die Farbe liest Gnotchi auf deinem Mac aus dem App-Symbol; bei grauen oder vielfarbigen Symbolen (Fotos, Chrome) und ohne Quell-App bleibt alles neutral. Gilt beim Herunterklappen und in der großen Ansicht. Idee aus Paste, umgesetzt in der eigenen Designsprache.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.50.0/Gnotchi-0.50.0.zip" length="14034080" type="application/octet-stream" sparkle:edSignature="xqxRXA164rSIlK6NjWFKWgbiMemMnoRbuXASxtcltd3Q9fGa/sGQ+wW0tHY9MFhMnz6q2osJCejVmvGfUeH3CA=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Sammlungen auf einen anderen Mac mitnehmen.</b> In den Einstellungen unter Zwischenablage → Daten gibt es „Sammlungen exportieren …“. Gnotchi sagt vorher, wie viele Sammlungen und Einträge mitkommen, und speichert eine Datei an einem Ort deiner Wahl. Auf dem anderen Mac liest „Aus PastePal oder Gnotchi importieren …“ sie wieder ein, danach liegt die Datei dort im Papierkorb. Mit kommt nur reiner Text, also keine Formatierungen und keine Bilder. Der Tresor und erkannte Schlüssel bleiben immer draußen. Die Datei enthält alles im Klartext, gib sie am besten per AirDrop oder USB-Stick weiter. Nötig, weil der Verlauf mit einem Schlüssel verschlüsselt ist, der nur auf dem jeweiligen Mac liegt: Eine kopierte Verlaufsdatei wäre auf einem anderen Mac unlesbar.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.51.0/Gnotchi-0.51.0.zip" length="14043624" type="application/octet-stream" sparkle:edSignature="OeH+kUwBbEmEuYQFPpx9teFSPjwuoHB6xSxveodzt5vLFiCbd8zY9UOkXPdDfdo7nk6DA1VBfF4BKQdIq736CA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: rppf1dom/URp1ygIEpd83eDrQDCH2tfDttwn23jMK+wDcQLSzCLxTm72XBeYeVtJ2XcLCfGKxyzL0RsD2LxCDg==
-length: 2059
+edSignature: YPPn2LCY6ZibbFpCKfpJxQ9kQSbQp3xazk3x8v6sRYCBbgDWyz9gWVonmxeBtLVoK2o0VEvMxCXriec8Mk6/AA==
+length: 1994
 -->
