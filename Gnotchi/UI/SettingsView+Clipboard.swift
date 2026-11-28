@@ -143,7 +143,8 @@ private struct ClipboardDataCard: View {
         VStack(alignment: .leading, spacing: FamilyTheme.Space.xs) {
             Text("Daten").font(FamilyTheme.font(.headline))
             HStack {
-                Button("Aus PastePal importieren …") { link?.importPastePal { message = $0 } }
+                Button("Aus PastePal oder Gnotchi importieren …") { link?.importPastePal { message = $0 } }
+                Button("Sammlungen exportieren …") { link?.exportCollections { message = $0 } }
                 Spacer()
             }
             HStack {

@@ -317,3 +317,57 @@ final class PastePalImportTests: XCTestCase {
         XCTAssertEqual(VaultTitles.suggest("irgendwas"), "Eintrag")
     }
 }
+
+/// 0.51.0 Sammlungen exportieren (G67): Rundlauf über den vorhandenen Import, Tresor und Geheimnisse bleiben draußen.
+@MainActor
+final class CollectionExportTests: XCTestCase {
+
+    private func text(_ s: String) -> ClipPayload {
+        ClipPayload(formats: [.init(type: ClipboardCapture.UTI.plain, data: Data(s.utf8))], plain: s)
+    }
+
+    func testRoundTripThroughImport() throws {
+        let source = try ClipboardStore(directory: nil, key: SymmetricKey(size: .bits256))
+        // Erkennung bewusst AUS: der Export prüft trotzdem (G67).
+        let mails = try source.createCollection(name: "Mail-Bausteine", color: .orange, symbol: "envelope")
+        for s in ["Viele Grüße\nMichael", "Danke für die schnelle Antwort!"] {
+            try source.add(try source.add(text(s), kind: .text, source: nil), to: mails)
+        }
+        try source.add(try source.add(text("AIza" + String(repeating: "Q", count: 35)), kind: .text, source: nil), to: mails)
+        let vault = try source.createCollection(name: "Keys", color: .red, symbol: "lock.fill", isVault: true)
+        _ = try source.addVault(.init(payload: text("geheim"), kind: .text, title: "X", createdAt: Date()), to: vault,
+                                vaultKey: SymmetricKey(size: .bits256))
+        _ = try source.add(text("nur im Verlauf"), kind: .text, source: nil)
+
+        let result = try CollectionExport.make(from: source)
+        XCTAssertEqual(result.collections, 1, "Tresor nie, leeres „Angeheftet“ nicht")
+        XCTAssertEqual(result.items, 2)
+        XCTAssertEqual(result.skipped, 1, "erkanntes Geheimnis bleibt draußen")
+        let json = try XCTUnwrap(String(bytes: result.data, encoding: .utf8))
+        XCTAssertFalse(json.contains("geheim") || json.contains("AIzaQ") || json.contains("nur im Verlauf"))
+
+        let target = try ClipboardStore(directory: nil, key: SymmetricKey(size: .bits256))
+        let plan = try PastePalImport.plan(from: result.data)
+        XCTAssertEqual(try PastePalImport.run(plan, vaultIDs: [], store: target, vaultKey: nil), 2)
+        let copy = try XCTUnwrap(target.collections().first { $0.name == "Mail-Bausteine" })
+        XCTAssertEqual(copy.color, .orange)
+        XCTAssertEqual(copy.symbol, "envelope")
+        XCTAssertEqual(Set(target.entries(in: copy).compactMap { target.payload($0)?.plain }),
+                       ["Viele Grüße\nMichael", "Danke für die schnelle Antwort!"])
+    }
+
+    func testNothingToExport() throws {
+        let store = try ClipboardStore(directory: nil, key: SymmetricKey(size: .bits256))
+        XCTAssertThrowsError(try CollectionExport.make(from: store)) {
+            XCTAssertEqual($0 as? CollectionExport.ExportError, .nothingToExport)
+        }
+    }
+
+    func testFileOnlyReadableByOwner() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("gnotchi-export-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: url) }
+        try CollectionExport.write(Data("{}".utf8), to: url)
+        let mode = try FileManager.default.attributesOfItem(atPath: url.path)[.posixPermissions] as? Int
+        XCTAssertEqual(mode, 0o600)
+    }
+}

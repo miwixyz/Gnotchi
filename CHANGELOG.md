@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.51.0] — 2026-11-28
+
+### Neu
+- **Sammlungen auf einen anderen Mac mitnehmen.** In den Einstellungen unter Zwischenablage → Daten gibt es „Sammlungen exportieren …“. Gnotchi sagt vorher, wie viele Sammlungen und Einträge mitkommen, und speichert eine Datei an einem Ort deiner Wahl. Auf dem anderen Mac liest „Aus PastePal oder Gnotchi importieren …“ sie wieder ein, danach liegt die Datei dort im Papierkorb. Mit kommt nur reiner Text, also keine Formatierungen und keine Bilder. Der Tresor und erkannte Schlüssel bleiben immer draußen. Die Datei enthält alles im Klartext, gib sie am besten per AirDrop oder USB-Stick weiter. Nötig, weil der Verlauf mit einem Schlüssel verschlüsselt ist, der nur auf dem jeweiligen Mac liegt: Eine kopierte Verlaufsdatei wäre auf einem anderen Mac unlesbar.
+
 ## [0.50.0] — 2026-11-28
 
 ### Neu

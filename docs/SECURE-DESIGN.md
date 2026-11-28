@@ -61,6 +61,7 @@ Die Entscheidungen heißen hier **G1 …**. Wo eine aus Seam stammt, steht die a
 | G55 | – (neu, 0.30.0) | Mixer Stufe 2: Regler je App über Prozess-Taps, Freigabe „Audio-Aufnahme“ ab Werk aus, Tap nur bei Regler ≠ 100 %, Ton nur im Speicher, nie stumm hängen lassen |
 | G59 | – (neu, unveröffentlicht) | Stream Deck: G13 gelockert für genau einen Absender – eigenes Plugin (Developer ID) **und** Elternprozess Elgatos Stream Deck; feste Befehle, Titel bewusst an Elgato, gemerkte Lautstärken; Punkt 10: YouTube in Chrome, Edge, Helium und Safari gezielt per Apple Events (eigener Schalter, nur youtube.com; ab 0.45 mehrere Browser, 10g), 10e: Cover auf dem Deck (eigener Schalter, ≤ 144 px, Gnotchi skaliert) |
 | G66 | – (neu, 0.47.0) | Türklingel-Livebild: Einzelbild von einer vom Nutzer eingetragenen Adresse (ab Werk leer), nur `http`/`https`, ohne Zugangsdaten, keine Weiterleitungen, kein Cache, ≤ 4 MB und ≤ 4096 px, nur JPEG/PNG, nur solange der Hinweis zu sehen ist, Bild nur im Speicher, Adresse nie im Protokoll |
+| G67 | – (neu, unveröffentlicht) | Sammlungen exportieren: nur auf Klick, Ziel nur per Speichern-Dialog, Datei 0600, nur reiner Text, nie Tresor und nie erkannte Geheimnisse, Format für den strengen Import G41, Import legt die Datei danach in den Papierkorb |
 | G65 | – (neu, 0.44.0) | Terminalfenster: echte Shell nur im eigenen Hilfsprogramm ohne Berechtigungen (erbt nichts von Gnotchi), Schalter ab Werk aus, Start nur signaturgeprüft, OSC 52 Lesen/Schreiben aus, SwiftTerm als Quelltext ohne Paket |
 | G61 | – (neu, 0.40.0) | Schnelleingabe: kein Kalenderzugriff für Gnotchi, Eintrag nur auf ↵ an das geprüfte Kalli, Kalli prüft selbst und löscht nur Frisches, Eingaben nie im Protokoll, Zeile nicht in Bildschirmfreigaben |
 | G60 | – (neu, 0.39.0) | Reiner Text per Kürzel: eigener Schalter ab Werk aus, nur echter Tastendruck, ⌘V über G42, Original nach 1 s zurück, vertrauliche Kopien nie zurück |
@@ -1986,3 +1987,19 @@ Erweitert Punkt 10 von Helium auf Chrome, Edge, Helium und Safari. Code: `DeckBr
 - **„Insel testen“:** erfundener Hinweis mit fester Kennung `gnotchi-test-tuerklingel`; `shown`, `release` und Klick gehen dafür **nicht** ans Hilfsprogramm. Öffnet keine App von selbst.
 - **Schalter „App automatisch öffnen“** (ab Werk aus): öffnet nur die festen Kennungen Aqara Home (`com.lumiunited.pre.homekit`) oder Home, nie eine Kennung aus der Mitteilung.
 - **Gemessen 27.11. (Mac mini):** 1012 Tests grün; Bildtest über den echten Abrufweg gegen den eigenen Heimnetz-Dienst (640 × 480, etwa 5 s hinter der Kamera); Michael in der Developer-ID-Testversion: „Insel testen klappt, Bild ist da“. `/code-audit`: Pixelgrenze ergänzt, sonst ohne Fund. **Nicht gemessen:** echtes Klingeln mit dieser Version.
+
+### G67 – Sammlungen exportieren für den Umzug auf einen anderen Mac (neu, 2026-11-28, unveröffentlicht)
+- Anlass: Am MacBook war der Gnotchi-Datenordner gelöscht, die Sammlungen gab es nur noch am Mac mini. Eine Kopie der
+  Verlaufsdatei hilft nicht: Der Verlauf-Schlüssel liegt nur im Schlüsselbund des jeweiligen Macs (G38, nicht synchronisiert).
+- Nur auf Klick in den Einstellungen. Vorher eine Abfrage mit Zahlen (Sammlungen, Einträge, weggelassene) und dem Hinweis
+  „Klartext“. Ziel nur über `NSSavePanel` (Michaels Auswahl), nie ein fester Pfad.
+- Inhalt: Nicht-Tresor-Sammlungen samt „Angeheftet“ (leer → weggelassen), je Eintrag nur der reine Text. **Nie** Tresor-
+  Sammlungen oder -Einträge, **nie** erkannte Geheimnisse (G43; geprüft wird beim Export immer, auch wenn die Erkennung ausgeschaltet ist), keine Bilder/Dateien ohne Text, kein Verlauf.
+  Grenzen wie G41 (≤ 10 000 Einträge, Text ≤ 1 MB), sonst kein Export.
+- Format = Feldnamen des PastePal-Exports. Damit liest der vorhandene, strenge Import (G41) die Datei; es gibt keinen zweiten
+  Parser. Der Import legt die Datei nach Erfolg in den Papierkorb und sagt, dass sie Klartext enthält.
+- Datei zuerst leer mit `0600` angelegt, dann gefüllt: nie, auch nicht kurz, für andere lesbar. Werte nie im Protokoll, Meldung nur mit Zahlen.
+- Restrisiko: Die Datei liegt bis zum Import im Klartext dort, wo Michael sie speichert (auch in Sicherungen). Hinweis im
+  Dialog: per AirDrop oder USB-Stick weitergeben.
+- Tests: `CollectionExportTests` (Rundlauf über den Import, Tresor/Geheimnis/Verlauf nicht in der Datei, Rechte 0600,
+  leerer Export).
