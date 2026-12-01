@@ -435,6 +435,17 @@ Ab 0.44 kann Gnotchi ein Terminalfenster öffnen: **Einstellungen → Allgemein 
 - **Ordner hineinziehen (ab 0.48):** Ziehst du einen Ordner oder eine Datei aus dem Finder ins Fenster, steht der Pfad in der Eingabezeile, z. B. nach `cd `. Leerzeichen und Sonderzeichen sind geschützt. Ausgeführt wird erst mit Return.
 - Die Shell hat deine Nutzerrechte, wie in Terminal.app. Für Ordner wie Dokumente, Schreibtisch oder Downloads fragt macOS unter **„Gnotchi Terminal“** nach.
 
+## Teleprompter
+
+**Einstellungen → Allgemein → Teleprompter → „Teleprompter anbieten“** einschalten (ab Werk aus), dann im Menüleisten-Fenster unter **Funktionen → Werkzeuge** auf **„Teleprompter“**.
+- Oben fügst du deinen Text ein. Darunter läuft er von unten nach oben durch, gelb auf Sternenhimmel. Die dünne Linie in der Mitte zeigt, wo du gerade liest.
+- **Tempo** und **Schrift** stellst du mit den Reglern ein. **„Schräg“** kippt den Text nach hinten weg wie ein Weltraum-Abspann; aus ist er flach wie ein klassischer Teleprompter. **„Text ausblenden“** gibt dem Lauftext mehr Platz.
+- Das Fenster liegt **über allen anderen**, auch über Vollbild-Apps und in jedem Schreibtisch. **„Durchsichtig“** macht den Hintergrund halb durchscheinend, die Schrift bleibt voll lesbar.
+- Aus jedem Programm: **option + shift + Leertaste** startet und pausiert (ist das Fenster zu, öffnet es sich), **option + shift + Pfeil hoch** macht schneller, **option + shift + Pfeil runter** langsamer.
+- Am Textende hält er an, der nächste Start beginnt von vorn. **„Zum Anfang“** springt jederzeit zurück. Schließt du das Fenster, hält er ebenfalls an.
+- Text, Tempo, Schrift und die beiden Schalter bleiben bis zum nächsten Mal gespeichert, nur auf diesem Mac.
+- Solange der Schalter an ist, gehören die drei Kürzel Gnotchi. Brauchst du option + shift + Pfeil in einem Textprogramm zum Markieren, schalte den Teleprompter aus.
+
 ## Wetter
 
 Einstellungen → Tasten → **Wetter in der Notch** einschalten (ab Werk aus), dann unter „Stadt suchen“ deinen Ort eingeben,

@@ -73,6 +73,7 @@ App aus. Ich wollte eine Insel, die so aussieht, als hätte Apple sie gebaut, un
 - Hinter einem Symbol in der großen Insel steckt das Wetter für deinen Ort, von jetzt bis zum Ende der Woche.
 - Zieh eine Datei zur Notch, und sie wartet dort. Dann wechselst du in Ruhe die App oder den Bildschirm und ziehst sie am Ziel wieder heraus, einzeln oder alle in einem Zug. Legst du mehrere Dateien auf einmal ab, bleiben sie als Stapel zusammen und kommen auch zusammen wieder heraus. Auf Wunsch packt Gnotchi alles in ein ZIP, auch mit Passwort.
 - Machst du ein Bildschirmfoto, wartet es kurz darauf an der Notch, auch das aus CleanShot. Von dort ziehst du es in den Chat oder die Mail und musst es nicht erst auf dem Schreibtisch suchen. Nach einer halben Stunde räumt Gnotchi es wieder aus der Ablage, die Datei bleibt. Beides stellst du in den Einstellungen ein.
+- Für Videos und Vorträge gibt es einen Teleprompter. Du fügst deinen Text ein, und er läuft groß von unten nach oben, gelb auf Sternenhimmel und nach hinten gekippt wie ein Abspann im Weltall, auf Wunsch auch flach. Eine dünne Linie in der Mitte zeigt, wo du gerade liest. Das Fenster liegt über allen anderen und lässt sich halb durchsichtig schalten. option + shift + Leertaste startet und pausiert aus jedem Programm, option + shift + Pfeil hoch und runter ändern das Tempo. Das ist ab Werk aus.
 - Läuft gerade nichts, zeigt die kleine Insel die Temperatur oder wie viele Dateien warten.
 
 ## Wie von Apple

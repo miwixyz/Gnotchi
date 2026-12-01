@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.53.0] — 2026-12-01
+
+### Neu
+- **Teleprompter.** Einstellungen → Allgemein → „Teleprompter anbieten“ einschalten (ab Werk aus), dann unter „Funktionen“ auf „Teleprompter“. Oben fügst du deinen Text ein, darunter läuft er groß von unten nach oben, gelb auf Sternenhimmel und nach hinten gekippt wie ein Weltraum-Abspann. Eine dünne Linie in der Mitte zeigt, wo du gerade liest. Tempo und Schriftgröße stellst du mit Reglern ein, „Schräg“ aus macht ihn flach wie einen klassischen Teleprompter. Das Fenster liegt über allen anderen, auch über Vollbild-Apps, und „Durchsichtig“ macht den Hintergrund halb durchscheinend, die Schrift bleibt deckend. Aus jedem Programm: option + shift + Leertaste startet und pausiert, option + shift + Pfeil hoch und runter machen schneller und langsamer. Am Textende hält er an, der nächste Start beginnt von vorn. Text, Tempo und Schrift bleiben bis zum nächsten Mal gespeichert.
+
 ## [0.52.0] — 2026-12-01
 
 ### Behoben

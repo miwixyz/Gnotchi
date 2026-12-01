@@ -53,6 +53,8 @@ final class AppModel {
     private var kalliLink: KalliEventLink? { features.lazy.compactMap { $0.part as? KalliEventLink }.first }
     /// Meeting-Leiser (0.29.0, G53): Spotify/Musik leiser, solange eine Meeting-App das Mikrofon nutzt.
     @ObservationIgnored let ducker = MeetingDucker()
+    /// Teleprompter (01.12.): eigenes Fenster und drei Kürzel, unabhängig von der Insel.
+    @ObservationIgnored let teleprompter = TeleprompterController()
     /// Mixer (0.30.0) samt Tap-Motor der Regler je App: lebt so lange wie die App, nicht wie das Popover.
     var mixer: MixerModel { activity.mixer }
 
@@ -190,6 +192,7 @@ final class AppModel {
         kalliLink?.showsEvents = prefs.kalliEvents
         syncOwnUpdate()
         guard allowStart else { return }
+        teleprompter.setEnabled(prefs.teleprompter)
         activity.mic.setActive(prefs.ring && prefs.isRingButtonOn(.mic))   // Beobachter nur, solange die Taste gebraucht wird
         activity.battery.setActive(prefs.batteryIdle)
         ducker.configure(enabled: prefs.meetingDuck, percent: prefs.meetingDuckPercent, apps: Set(prefs.meetingApps))

@@ -76,6 +76,7 @@ final class Preferences {
         /// 0.9.0 Code & KI (G34/G35): Claude-Code-Sitzungen in der Notch.
         static let claudeCode = "claudeCode"
         static let terminal = "terminal"
+        static let teleprompter = "teleprompter"
         /// 0.35.0 Stream Deck (G59): Socket für das eigene Plugin. Ab Werk aus.
         static let streamDeck = "streamDeck"
         /// Stream Deck, Browser-Weg (G59 Punkt 10): YouTube in Browsern gezielt steuern (Chrome, Edge, Helium, Safari). Ab Werk aus.
@@ -267,6 +268,8 @@ final class Preferences {
     var claudeCode: Bool { didSet { defaults.set(claudeCode, forKey: Key.claudeCode) } }
     /// Terminalfenster (0.44.0, G65): Knopf in den Funktionen, der „Gnotchi Terminal“ öffnet. Ab Werk **aus**; aus = kein Knopf.
     var terminal: Bool { didSet { defaults.set(terminal, forKey: Key.terminal) } }
+    /// Teleprompter (Michael 01.12.): Knopf unter Werkzeuge und Kürzel ⌥⇧Leertaste/↑/↓. Ab Werk **aus**; aus = Kürzel frei.
+    var teleprompter: Bool { didSet { defaults.set(teleprompter, forKey: Key.teleprompter) } }
     /// Stream Deck (0.35.0, G59): Befehle vom eigenen, geprüften Plugin. Ab Werk **aus**; aus = kein Socket.
     var streamDeck: Bool { didSet { defaults.set(streamDeck, forKey: Key.streamDeck) } }
     /// Stream Deck: Play/Pause und Titel für YouTube in Browsern per Apple Events am Tab (G59 Punkt 10). Ab Werk **aus**.
@@ -422,6 +425,7 @@ final class Preferences {
         compactUnread = defaults.object(forKey: Key.compactUnread) as? Bool ?? true
         claudeCode = defaults.object(forKey: Key.claudeCode) as? Bool ?? false
         terminal = defaults.object(forKey: Key.terminal) as? Bool ?? false
+        teleprompter = defaults.object(forKey: Key.teleprompter) as? Bool ?? false
         streamDeck = defaults.object(forKey: Key.streamDeck) as? Bool ?? false
         deckBrowserTab = defaults.object(forKey: Key.deckBrowserTab) as? Bool ?? false
         deckCover = defaults.object(forKey: Key.deckCover) as? Bool ?? false

@@ -192,6 +192,9 @@ private struct FunctionsView: View {
                     if model.prefs.terminal {
                         chip("Terminal") { TerminalLauncher.open() }
                     }
+                    if model.prefs.teleprompter {
+                        chip("Teleprompter") { model.teleprompter.show() }
+                    }
                 }
                 if case .done(let r) = model.activity.speed.state {
                     Text(verbatim: "↓ \(SpeedTest.mbpsText(r.downMbps)) · ↑ \(SpeedTest.mbpsText(r.upMbps)) Mbit/s"

@@ -2010,3 +2010,10 @@ Erweitert Punkt 10 von Helium auf Chrome, Edge, Helium und Safari. Code: `DeckBr
   Dialog: per AirDrop oder USB-Stick weitergeben.
 - Tests: `CollectionExportTests` (Rundlauf über den Import, Tresor/Geheimnis/Verlauf nicht in der Datei, Rechte 0600,
   leerer Export).
+
+### G68 – Teleprompter (neu, 2026-12-01, 0.53.0)
+- **Datenfluss:** Schalter „Teleprompter anbieten“ (`Preferences.teleprompter`, ab Werk **aus**) → `AppModel.applyNotchSetting` → `TeleprompterController.setEnabled`. Nur bei an meldet Gnotchi drei Kürzel per Carbon `RegisterEventHotKey` an (⌥⇧Leertaste, ⌥⇧↑, ⌥⇧↓), wie G37/G60: **keine** Freigabe, kein Event-Tap, Gnotchi sieht nur den Druck dieser drei Kombinationen, keine anderen Tasten. Aus = alle drei sofort abgemeldet, Lauf angehalten, Fenster zu. Läuft nicht im Testlauf und nicht in der Bild-Testkopie (`allowStart`).
+- **Text:** nur, was der Nutzer selbst ins Fenster einfügt. Gespeichert unverschlüsselt in Gnotchis Einstellungen (`teleprompterText`, dazu Tempo, Schrift, zwei Schalter), damit er beim nächsten Öffnen wieder da ist. Nie im Protokoll, nie im Netz, nicht in der Zwischenablage. Restrisiko: Wer Gnotchis Einstellungen lesen kann, liest den Text; das hat ohnehin Nutzerrechte. Vertrauliches Skript → nach Gebrauch aus dem Feld löschen.
+- **Fenster:** `NSPanel` auf Ebene `.floating`, in allen Spaces und neben Vollbild-Apps. Anders als die Insel (G58) **mit** Bildschirmfreigaben sichtbar: Es ist ein normales Arbeitsfenster, das der Nutzer selbst öffnet. Keine Aktivierung anderer Apps, kein Zugriff auf deren Fenster.
+- **Debug:** Fensterbild über den Debug-Befehlskanal (`snapshot teleprompter|teleprompter-durchsichtig`) mit erfundenem Text, nur in Debug-Builds (`#if DEBUG`).
+- **Gemessen 01.12. (Mac mini):** 1049 Tests grün (7 neu: Laufposition, Tempo-Grenzen, Halt am Ende, Speichern). Echtes Fenster in der Bild-Testkopie aufgenommen (Weltraum-Look und durchsichtig). Alle drei Kürzel per Carbon frei (Messprogramm). **Nicht gemessen:** Auslösen der Kürzel aus einer anderen App in der veröffentlichten Version → Michaels Test.

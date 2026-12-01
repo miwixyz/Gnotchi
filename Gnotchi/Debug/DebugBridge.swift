@@ -24,6 +24,7 @@ struct DebugCommand: Equatable, Sendable {
     /// Fenster, von denen ein Bild erlaubt ist. Insel und Panels zeigen echte Inhalte (G16, G40) und fehlen bewusst.
     nonisolated static let snapshotWindows: Set<String> =
         Set([AppModel.WindowID.settings, AppModel.WindowID.help]).union(DebugClipboardDemo.windows)
+            .union(TeleprompterController.demoWindows)
     nonisolated static let appearances: Set<String> = ["light", "dark", "system"]
 
     /// Kennung des Steuerprogramms `gnotchictl` (Developer ID, Team LTKJ6Z2VYB) – nur es darf Befehle schicken.
@@ -140,6 +141,8 @@ final class DebugBridge {
             do { try DebugClipboardDemo.show(id, activity: activity) } catch {
                 return ["ok": false, "fehler": "Vorführung: \(error.localizedDescription)"]
             }
+        } else if TeleprompterController.demoWindows.contains(id) {
+            model?.teleprompter.showDemo(id)
         } else {
             model?.showWindow(id)
         }

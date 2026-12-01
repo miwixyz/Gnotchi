@@ -71,6 +71,16 @@ extension SettingsView {
                  + "macOS fragt für Ordner wie Dokumente oder Schreibtisch unter „Gnotchi Terminal“ nach. Ab Werk aus.",
                  symbol: "info.circle", color: FamilyTheme.textSecondary)
         }
+        card("Teleprompter") {
+            // 01.12.: eigenes Fenster über allen anderen, Kürzel nur belegt, solange der Schalter an ist.
+            toggleRow("Teleprompter anbieten", isOn: $prefs.teleprompter)
+                .onChange(of: prefs.teleprompter) { model.applyNotchSetting() }
+            note("Zeigt einen Knopf „Teleprompter“ unter „Funktionen“. Text oben einfügen, er läuft von unten nach "
+                 + "oben. Das Fenster liegt über allen anderen und lässt sich halb durchsichtig schalten. "
+                 + "option + shift + Leertaste startet und pausiert aus jedem Programm, option + shift + Pfeil hoch "
+                 + "und runter machen schneller und langsamer. Ab Werk aus.",
+                 symbol: "info.circle", color: FamilyTheme.textSecondary)
+        }
         card("Aufklappen") {
             row("Aufklappen als") {
                 Picker("Aufklappen als", selection: $prefs.bandStyle) {
