@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.54.0</title>
-            <pubDate>Tue, 01 Dec 2026 17:56:31 +0100</pubDate>
+            <title>0.55.0</title>
+            <pubDate>Tue, 01 Dec 2026 18:28:59 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>342</sparkle:version>
-            <sparkle:shortVersionString>0.54.0</sparkle:shortVersionString>
+            <sparkle:version>344</sparkle:version>
+            <sparkle:shortVersionString>0.55.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Teleprompter: Schriftfarbe wählbar.</b> Neben „Farbe“ stehen sechs Farbfelder (Gelb, Weiß, Hellblau, Grün, Orange, Rosa), dahinter öffnet das letzte Feld die freie Farbauswahl von macOS. Die gewählte Farbe hat einen weißen Ring und bleibt gespeichert. Ab Werk Gelb wie bisher.</li><li><b>Teleprompter-Taste in der Insel.</b> Unten links an der großen Insel öffnet eine Taste mit Schriftrolle den Teleprompter. Sie erscheint, solange „Teleprompter anbieten“ an ist, und lässt sich an zwei Stellen an- und abwählen: unter Einstellungen → Allgemein → Teleprompter („Taste in der großen Insel“) und unter Einstellungen → Tasten. Wer sie dort einschaltet, schaltet den Teleprompter gleich mit ein.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.54.0/Gnotchi-0.54.0.zip" length="14086447" type="application/octet-stream" sparkle:edSignature="yYfJeYKFNW7QYbXFCX8ei4pweh/3QjQsrrzvZVr6G3ggrkeoTP3yG+hw+5PUP/vPA8to5Z6cHyJXz99e69zUDw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Lautstärke einzelner Apps sprang im Lauf des Tages zurück.</b> Mit „Lautstärke je App“ hat Gnotchi bei jeder Änderung der Audiogeräte-Liste alle Regler auf 100 % zurückgesetzt, nicht nur beim echten Wechsel des Lautsprechers. Diese Liste ändert sich tagsüber ständig, ohne dass du etwas tust: Das iPhone-Mikrofon kommt und geht, Wave Link, Teams und Zoom legen virtuelle Geräte an, ein Monitor mit Lautsprecher schläft ein. Gemessen am 01.12.: 20 Rücksetzungen an einem Nachmittag. Jetzt setzt Gnotchi nur noch zurück, wenn du das Ausgabegerät wechselst oder das Gerät verschwindet, auf dem ein Regler gerade arbeitet.</li></ul><h3>Neu</h3><ul><li><b>Alle Gnotchi-Funktionen am Stream Deck.</b> Neue Aktion <b>„Gnotchi-Funktion“</b>: Rechts wählst du, was die Taste tut, und zwar jede Taste der Insel: Timer, Wach bleiben, Spiegel, Wetter, Ablage, Zwischenablage, Neuer Eintrag, Mixer, Mikrofon stumm, Bildschirmfoto, Geschwindigkeitstest, Terminal, Teleprompter, Einstellungen. Die große Insel geht dann am Bildschirm mit dem Mauszeiger auf und zeigt die Funktion, ohne Maus darin klappt sie nach sechs Sekunden wieder zu. Beim Teleprompter gibt es zusätzlich <b>Start/Pause</b>, <b>Schneller</b> und <b>Langsamer</b>. Auf einem Drehregler eines Stream Deck + ändert Drehen das Tempo des Teleprompters, Drücken startet und pausiert ihn bzw. öffnet die gewählte Funktion. Funktionen, die in Gnotchi aus sind (etwa Wetter), lösen nichts aus. Danach einmal Einstellungen → Audio → <b>„Plugin installieren“</b>.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.55.0/Gnotchi-0.55.0.zip" length="14531762" type="application/octet-stream" sparkle:edSignature="cT/iFykqnaP9kMAuxHfyPuVyieUTLw0A9ZP99CaBV7t/NfLe2AGucyfJGa3sNdpGGhqPMXu+kiH9/wygHJcyBA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: BSNp8iJ4KrU0iSpJH+ALuXxMorbpY9cjLhzaZwWBWBPrA82NZ6WyHVNPNUlgBttilTeuXYCcdxlTzBjvew8fDA==
-length: 1932
+edSignature: vuZS2365qjNL7SCe8obTdGTRmW7rywMB8nKuWagNE9pwBuwj3ytWtcqIuprrUYnoUCiMOAnWpApwc19o65emCA==
+length: 2762
 -->
