@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.53.0</title>
-            <pubDate>Tue, 01 Dec 2026 17:37:15 +0100</pubDate>
+            <title>0.54.0</title>
+            <pubDate>Tue, 01 Dec 2026 17:56:31 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>340</sparkle:version>
-            <sparkle:shortVersionString>0.53.0</sparkle:shortVersionString>
+            <sparkle:version>342</sparkle:version>
+            <sparkle:shortVersionString>0.54.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Teleprompter.</b> Einstellungen → Allgemein → „Teleprompter anbieten“ einschalten (ab Werk aus), dann unter „Funktionen“ auf „Teleprompter“. Oben fügst du deinen Text ein, darunter läuft er groß von unten nach oben, gelb auf Sternenhimmel und nach hinten gekippt wie ein Weltraum-Abspann. Eine dünne Linie in der Mitte zeigt, wo du gerade liest. Tempo und Schriftgröße stellst du mit Reglern ein, „Schräg“ aus macht ihn flach wie einen klassischen Teleprompter. Das Fenster liegt über allen anderen, auch über Vollbild-Apps, und „Durchsichtig“ macht den Hintergrund halb durchscheinend, die Schrift bleibt deckend. Aus jedem Programm: option + shift + Leertaste startet und pausiert, option + shift + Pfeil hoch und runter machen schneller und langsamer. Am Textende hält er an, der nächste Start beginnt von vorn. Text, Tempo und Schrift bleiben bis zum nächsten Mal gespeichert.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.53.0/Gnotchi-0.53.0.zip" length="14076304" type="application/octet-stream" sparkle:edSignature="49G4wpam9dvUaVPlip34VVBBRVpztuyR2aKjcW+HeNxBOaJdLHoiwgMKh6RfKI2wJ017KcD8mf1RP5x14s6PBA=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Teleprompter: Schriftfarbe wählbar.</b> Neben „Farbe“ stehen sechs Farbfelder (Gelb, Weiß, Hellblau, Grün, Orange, Rosa), dahinter öffnet das letzte Feld die freie Farbauswahl von macOS. Die gewählte Farbe hat einen weißen Ring und bleibt gespeichert. Ab Werk Gelb wie bisher.</li><li><b>Teleprompter-Taste in der Insel.</b> Unten links an der großen Insel öffnet eine Taste mit Schriftrolle den Teleprompter. Sie erscheint, solange „Teleprompter anbieten“ an ist, und lässt sich an zwei Stellen an- und abwählen: unter Einstellungen → Allgemein → Teleprompter („Taste in der großen Insel“) und unter Einstellungen → Tasten. Wer sie dort einschaltet, schaltet den Teleprompter gleich mit ein.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.54.0/Gnotchi-0.54.0.zip" length="14086447" type="application/octet-stream" sparkle:edSignature="yYfJeYKFNW7QYbXFCX8ei4pweh/3QjQsrrzvZVr6G3ggrkeoTP3yG+hw+5PUP/vPA8to5Z6cHyJXz99e69zUDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: g2J5qET//NCQ1emDJNSwyN8s/hc7vCFH9mxtHRNojJKnjKwB/phdMrxNQEEtsMlIxQ4FCdl3W81QE0F4oyh3Dg==
-length: 2127
+edSignature: BSNp8iJ4KrU0iSpJH+ALuXxMorbpY9cjLhzaZwWBWBPrA82NZ6WyHVNPNUlgBttilTeuXYCcdxlTzBjvew8fDA==
+length: 1932
 -->
