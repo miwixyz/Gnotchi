@@ -1,7 +1,7 @@
 {
   "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
   "Name": "Gnotchi",
-  "Version": "0.54.0.0",
+  "Version": "0.55.0.0",
   "Author": "MWLR",
   "Description": "Lautstärke, Wiedergabe und Lautsprecher je App über Gnotchi: Spotify, Musik, Safari, Helium, Edge, Search, Teams. Dazu Ausgabe und Mikrofon des Macs.",
   "URL": "https://github.com/miwixyz/Gnotchi",
@@ -78,6 +78,19 @@
       "Tooltip": "Play/Pause, Weiter oder Zurück für eine App",
       "Controllers": ["Keypad"],
       "States": [{ "Image": "imgs/key-play", "TitleAlignment": "top", "FontSize": 10 }]
+    },
+    {
+      "Name": "Gnotchi-Funktion",
+      "UUID": "dev.mwlr.gnotchi.deck.feature",
+      "Icon": "imgs/feature",
+      "Tooltip": "Timer, Wetter, Mixer, Teleprompter und alle anderen Tasten der Insel",
+      "Controllers": ["Encoder", "Keypad"],
+      "Encoder": {
+        "Icon": "imgs/feature-dial",
+        "layout": "layouts/volume.json",
+        "TriggerDescription": { "Rotate": "Teleprompter: Tempo", "Push": "Öffnen · Teleprompter: Start/Pause", "Touch": "Öffnen" }
+      },
+      "States": [{ "Image": "imgs/key-f-timer", "TitleAlignment": "top", "FontSize": 10 }]
     }
   ]
 }

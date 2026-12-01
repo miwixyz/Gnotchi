@@ -47,6 +47,16 @@ final class TeleprompterController {
         }
     }
 
+    /// Stream Deck (0.55): wie die Kürzel. Start/Pause öffnet ein geschlossenes Fenster.
+    func perform(_ act: DeckWire.FeatureAct) {
+        switch act {
+        case .open: show()
+        case .toggle: hotKeyToggle()
+        case .faster: model.faster()
+        case .slower: model.slower()
+        }
+    }
+
     private func hotKeyToggle() {
         if isOpen { model.toggle() } else { show() }
     }

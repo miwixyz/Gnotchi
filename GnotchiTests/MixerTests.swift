@@ -383,4 +383,23 @@ extension MixerTests {
     func testUnknownAppIsNeverAllowed() {
         XCTAssertFalse(AutomationStatus.shared.isAllowed("evil.app"))
     }
+
+    /// 01.12.2026: Geräteliste ändert sich ohne Bezug zu einem Regler (iPhone-Mikrofon, virtuelle Geräte) → nicht zurücksetzen.
+    func testDeviceListChangeOnlyResetsWhenTapDeviceIsGone() {
+        let local = AppTapEngine.Target(appID: "a", processes: [1], deviceUID: "Lautsprecher")
+        let routed = AppTapEngine.Target(appID: "b", processes: [2], deviceUID: "Lautsprecher", outputUID: "Kopfhoerer")
+        let all: Set<String> = ["Lautsprecher", "Kopfhoerer", "iPhone-Mikrofon"]
+        XCTAssertFalse(AppTapEngine.lostDevice(targets: [local, routed], present: all), "fremdes Gerät kam/ging: Regler bleiben")
+        XCTAssertFalse(AppTapEngine.lostDevice(targets: [local, routed], present: ["Lautsprecher", "Kopfhoerer"]))
+        XCTAssertTrue(AppTapEngine.lostDevice(targets: [local], present: ["Kopfhoerer"]), "Abgreif-Gerät weg: zurücksetzen")
+        XCTAssertTrue(AppTapEngine.lostDevice(targets: [routed], present: ["Lautsprecher"]), "Umleit-Ziel weg: zurücksetzen")
+        XCTAssertFalse(AppTapEngine.lostDevice(targets: [], present: []))
+    }
+
+    func testDeviceListChangeWithoutTapsDoesNothing() {
+        let engine = AppTapEngine()
+        engine.presentDeviceUIDs = { XCTFail("ohne Tap keine Geräteabfrage"); return [] }
+        engine.deviceListChanged()
+        XCTAssertFalse(engine.hasTaps)
+    }
 }

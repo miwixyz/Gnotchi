@@ -74,6 +74,9 @@ Freigabe nicht und fragt nie danach.
   Lauftext. Taste „Wiedergabe“: Play/Pause, Weiter, Zurück. Je Aktion eine App (Spotify, Musik, Safari, Chrome, Helium, Edge,
   Search, gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
   ([G59](docs/SECURE-DESIGN.md)). Ab 0.37.1 einheitliche Symbole: dunkles Glas, weiße Linien, warmes Leuchten.
+- **Gnotchi-Funktion am Stream Deck (0.55):** Jede Taste der Insel als Stream-Deck-Taste oder Regler: Timer, Wach bleiben,
+  Spiegel, Wetter, Ablage, Zwischenablage, Neuer Eintrag, Mixer, Mikrofon stumm, Bildschirmfoto, Geschwindigkeitstest, Terminal,
+  Teleprompter (auch Start/Pause und Tempo, am Regler per Drehen) und Einstellungen.
 - **YouTube im Browser und Cover am Stream Deck (0.37, beides ab Werk aus; mehrere Browser ab 0.45):** Läuft Spotify und
   daneben YouTube in Chrome, Edge, Helium oder Safari, schaltet die Taste „Wiedergabe“ mit der App dieses Browsers gezielt nur
   den YouTube-Tab (im Browser muss „JavaScript von Apple Events“ an sein, z. B. Edge: „Ansicht → Entwickler“; Gnotchi führt

@@ -34,7 +34,8 @@ func streamDeckArguments(_ argv: [String]) -> (port: Int, uuid: String, register
 /// Eine Aktion auf dem Gerät.
 struct DeckAction {
     /// `device` = Taste „Ausgabe“ bzw. „Mikrofon“ des ganzen Macs (0.38); `app` ist dann `DeckWire.systemOutput`/`systemInput`.
-    enum Kind { case volume, play, output, device }
+    /// `feature` = „Gnotchi-Funktion“ (0.55): Insel-Taste bzw. Teleprompter; `app` bleibt unbenutzt (nicht beobachtet).
+    enum Kind { case volume, play, output, device, feature }
     let kind: Kind
     /// Auf einem Drehregler (Leiste mit Layout) oder einer Taste. „App-Lautstärke“ geht auf beides: Aktionen nur für Regler
     /// zeigte Stream Deck 7.6.1 bei Michael gar nicht in der Liste (gemessen 17.11., Test A/B/C).
@@ -52,6 +53,9 @@ struct DeckAction {
     /// „Ausgabe“/„Mikrofon“: festes Gerät (UID) und sein zuletzt bekannter Name; nil = jeder Druck schaltet zum nächsten Gerät.
     var device: String?
     var deviceName: String?
+    /// „Gnotchi-Funktion“: Kennung aus `DeckWire.features` und was die Taste tut.
+    var feature = "timer"
+    var act: DeckWire.FeatureAct = .open
 }
 
 enum KeyStep: String { case mute, up, down }
@@ -64,6 +68,24 @@ final class Plugin {
     static let outputAction = "dev.mwlr.gnotchi.deck.output"
     static let systemOutputAction = "dev.mwlr.gnotchi.deck.system-output"
     static let systemInputAction = "dev.mwlr.gnotchi.deck.system-input"
+    static let featureAction = "dev.mwlr.gnotchi.deck.feature"
+
+    /// „Gnotchi-Funktion“: nur bekannte Kennung und erlaubte Kombination, sonst Timer öffnen. Rein, getestet.
+    nonisolated static func featureSettings(_ settings: [String: Any]) -> (id: String, act: DeckWire.FeatureAct) {
+        let id = (settings["feature"] as? String).flatMap { f in DeckWire.features.contains { $0.id == f } ? f : nil } ?? "timer"
+        let act = (settings["act"] as? String).flatMap(DeckWire.FeatureAct.init(rawValue:)) ?? .open
+        return (id, DeckWire.isValidFeature(id, act) ? act : .open)
+    }
+
+    /// Bild der Taste: je Funktion eins, beim Teleprompter je Befehl (Start/Pause zeigt den Zustand nicht, Gnotchi meldet ihn nicht).
+    nonisolated static func featureImage(_ id: String, _ act: DeckWire.FeatureAct) -> String {
+        switch act {
+        case .open: "key-f-\(id)"
+        case .toggle: "key-f-teleprompter-play"
+        case .faster: "key-f-teleprompter-faster"
+        case .slower: "key-f-teleprompter-slower"
+        }
+    }
 
     /// Nächstes Gerät in der Liste, ringförmig, ab `current` (unbekannt → Anfang). Rein, für den Regler und die Taste.
     nonisolated static func step(_ outputs: [DeckWire.Output], from current: String?, by ticks: Int) -> String? {
@@ -161,6 +183,7 @@ final class Plugin {
             let system = action == Self.systemOutputAction ? DeckWire.systemOutput
                 : action == Self.systemInputAction ? DeckWire.systemInput : nil
             let kind: DeckAction.Kind = system != nil ? .device
+                : action == Self.featureAction ? .feature
                 : action == Self.playAction ? .play : action == Self.outputAction ? .output : .volume
             let settings = payload["settings"] as? [String: Any] ?? [:]
             // Nur die feste Auswahl (17.11.); alles andere → „gerade spielend“. Hält auch `watch` sicher unter 512 Byte.
@@ -176,6 +199,7 @@ final class Plugin {
             a.what = what
             a.keyStep = keyStep
             (a.device, a.deviceName) = DeviceKey.fixed(settings)
+            (a.feature, a.act) = Self.featureSettings(settings)
             a.lastFeedback = [:]
             actions[ctx] = a
             sendWatch()
@@ -192,6 +216,14 @@ final class Plugin {
             updateTickTimer()
         case "dialRotate":
             guard let ctx, let a = actions[ctx], let ticks = payload["ticks"] as? Int, ticks != 0 else { return }
+            if a.kind == .feature {
+                // Drehen: nur der Teleprompter hat etwas zu drehen (Tempo, je Raste eine Stufe, höchstens 5 je Ereignis).
+                guard a.feature == DeckWire.teleprompter else { return }
+                for _ in 0..<min(5, abs(ticks)) {
+                    gnotchi.send(.feature(id: a.feature, act: ticks > 0 ? .faster : .slower))
+                }
+                return
+            }
             if a.kind == .output || a.kind == .device {
                 // Drehen wählt nur vor (Umschalten stört kurz den Ton); übernommen wird beim Drücken.
                 let s = status[a.app]
@@ -213,6 +245,11 @@ final class Plugin {
         case "dialUp":
             // Stumm erst beim Loslassen – und nur, wenn nicht gedrückt gedreht (= Titel gesprungen) wurde.
             guard let ctx, let a = actions[ctx] else { return }
+            if a.kind == .feature {
+                // Drücken: Teleprompter Start/Pause, sonst die Funktion öffnen.
+                gnotchi.send(.feature(id: a.feature, act: a.feature == DeckWire.teleprompter ? .toggle : .open))
+                return
+            }
             if a.kind == .output || a.kind == .device {
                 if let p = a.preview, p != status[a.app]?.output { gnotchi.send(.route(app: a.app, device: p)) }
                 actions[ctx]?.preview = nil
@@ -222,6 +259,7 @@ final class Plugin {
             if skippedWhilePressed.remove(ctx) == nil { gnotchi.send(.mute(app: a.app)) }
         case "touchTap":
             guard let ctx, let a = actions[ctx] else { return }
+            if a.kind == .feature { gnotchi.send(.feature(id: a.feature, act: .open)); return }
             if a.kind == .device {
                 // Tippen: auf das feste Gerät (falls gewählt).
                 if let d = a.device { gnotchi.send(.route(app: a.app, device: d)) }
@@ -249,6 +287,7 @@ final class Plugin {
                 case .down: gnotchi.send(.gain(app: a.app, delta: -5))
                 }
             case .play: gnotchi.send(.play(app: a.app, what: a.what))
+            case .feature: gnotchi.send(.feature(id: a.feature, act: a.act))
             case .output:
                 // Taste: jedes Drücken legt die App auf das nächste Gerät.
                 let s = status[a.app]
@@ -286,13 +325,13 @@ final class Plugin {
     }
 
     private func sendWatch() {
-        let apps = Array(NSOrderedSet(array: actions.values.map(\.app))) as? [String] ?? []
+        let apps = Array(NSOrderedSet(array: actions.values.filter { $0.kind != .feature }.map(\.app))) as? [String] ?? []
         if gnotchi.isConnected { gnotchi.send(.watch(Array(apps.prefix(DeckWire.maxWatched)))) } else { tryConnect() }
     }
 
     private func received(_ s: DeckWire.Status) {
         status[s.app] = s
-        for (ctx, a) in actions where a.app == s.app { render(ctx) }
+        for (ctx, a) in actions where a.kind != .feature && a.app == s.app { render(ctx) }
         if let ctx = inspector, actions[ctx]?.app == s.app { sendDevices(ctx) }
     }
 
@@ -300,7 +339,7 @@ final class Plugin {
         covers[app] = jpeg
         coverGen[app, default: 0] += 1
         coverCache = [:]
-        for (ctx, a) in actions where a.app == app { render(ctx) }
+        for (ctx, a) in actions where a.kind != .feature && a.app == app { render(ctx) }
     }
 
     /// Geräteliste ans offene Einstellungsfeld von „Ausgabe“/„Mikrofon“ (Auswahl des festen Geräts).
@@ -375,6 +414,7 @@ final class Plugin {
             }
         case .output: "key-output"
         case .device: "key-sysout"
+        case .feature: "key-f-timer"   // eigentliches Bild über `featureImage`; hier nur, damit die Liste vollständig ist
         }
     }
 
@@ -493,6 +533,19 @@ final class Plugin {
                 var payload: [String: Any] = ["name": name, "pct": "", "bar": ["value": 0]]
                 if fb["track"] != a.lastFeedback["track"], let img = a.track?.frame(offset: a.marquee.offset) { payload["track"] = img }
                 sendDeck(["event": "setFeedback", "context": ctx, "payload": payload])
+                a.lastFeedback = fb
+            }
+        case .feature where !a.onDial:
+            let name = DeckWire.featureName(a.feature) ?? "Gnotchi"
+            let title = !connected ? "Gnotchi aus" : a.act == .open ? name : a.act.name
+            renderKey(ctx, &a, image: Self.featureImage(a.feature, a.act), title: title)
+        case .feature:
+            let name = DeckWire.featureName(a.feature) ?? "Gnotchi"
+            let hint = a.feature == DeckWire.teleprompter ? "Tempo" : ""
+            let fb: [String: String] = ["name": name, "pct": hint, "conn": connected ? "1" : "0"]
+            if fb != a.lastFeedback {
+                sendDeck(["event": "setFeedback", "context": ctx,
+                          "payload": ["name": connected ? name : "Gnotchi aus", "pct": hint, "bar": ["value": 0]]])
                 a.lastFeedback = fb
             }
         case .play:

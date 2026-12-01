@@ -2018,3 +2018,14 @@ Erweitert Punkt 10 von Helium auf Chrome, Edge, Helium und Safari. Code: `DeckBr
 - **Ab 0.54.0:** Schriftfarbe gespeichert als `#RRGGBB` (`teleprompterTextColor`), beim Lesen streng geprüft (6 Hex-Zeichen, sonst Gelb), Werte auf 0…1 begrenzt. Ring-Taste `teleprompter` öffnet nur das eigene Fenster, keine neue Fläche.
 - **Debug:** Fensterbild über den Debug-Befehlskanal (`snapshot teleprompter|teleprompter-durchsichtig`) mit erfundenem Text, nur in Debug-Builds (`#if DEBUG`).
 - **Gemessen 01.12. (Mac mini):** 1049 Tests grün (7 neu: Laufposition, Tempo-Grenzen, Halt am Ende, Speichern). Echtes Fenster in der Bild-Testkopie aufgenommen (Weltraum-Look und durchsichtig). Alle drei Kürzel per Carbon frei (Messprogramm). **Nicht gemessen:** Auslösen der Kürzel aus einer anderen App in der veröffentlichten Version → Michaels Test.
+
+### G59-Nachtrag – „Gnotchi-Funktion“ (0.55, 2026-12-01)
+- **Neuer Befehl** `{"v":1,"cmd":"feature","feature":<id>,"act":<open|toggle|faster|slower>}` über denselben geprüften Socket (Absender-Signatur und Elternprozess Stream Deck wie G59). `feature` nur aus der festen Liste `DeckWire.features` (= Insel-Tasten ohne „Anheften“, Test hält sie gleich), `act` nur aus `FeatureAct`; alles außer `open` nur beim Teleprompter. Sonst `nil` → Verbindung zu.
+- **Wirkung = Klick auf die Insel-Taste** (`ActivityModel.runDeckFeature` → `IslandController.openFeature` → `ringTap`/`ringAction`), keine neue Fähigkeit: Fenster öffnen (Einstellungen, Terminal, Teleprompter, Bildschirmfoto-App), Inhalte der Insel zeigen, Mikrofon stumm/laut. Nur, was die Insel gerade anbietet (Schalter aus → nichts, protokolliert). Spiegel startet die Kamera wie in der Insel sichtbar (G27); Terminal öffnet nur ein Fenster, führt nichts aus.
+- **Einstellungsseite:** zwei feste Auswahllisten, Werte im Plugin erneut gegen die Listen geprüft; Texte nur per `textContent`.
+- **Protokoll:** nur Kennung und Befehl, keine Inhalte.
+- **Gemessen 01.12. (Mac mini):** Tests `DeckFeatureTests` (Rundlauf, Grenzen, nur verfügbare Funktionen, Listen gleich). `/code-audit` 01.12.: ein Fund (Mikrofon-Taste außerhalb von Meetings still wirkungslos) behoben, sonst ohne Fund. **Nicht gemessen:** echtes Stream Deck mit dieser Version → Michaels Test.
+
+### G55-Nachtrag – Mixer setzt bei fremden Geräteänderungen nicht mehr zurück (0.55, 2026-12-01)
+- Vorher: jede Änderung von `kAudioHardwarePropertyDevices` → alle Taps abgebaut. Jetzt: nur, wenn ein Gerät eines laufenden Taps (Abgriff oder Umleitziel) in der frischen Liste fehlt (`AppTapEngine.lostDevice`); Wechsel der Standard-Ausgabe weiter sofort. Schutz „nie stumm hängen“ bleibt: Fehlt das Gerät, wird abgebaut; liefert die Geräteabfrage nichts, gilt das als „fehlt“.
+

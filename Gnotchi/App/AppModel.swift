@@ -185,6 +185,7 @@ final class AppModel {
         activity.terminalAvailable = prefs.terminal
         activity.teleprompterAvailable = prefs.teleprompter
         activity.openTeleprompter = prefs.teleprompter ? { [weak teleprompter] in teleprompter?.show() } : nil
+        activity.teleprompterCommand = prefs.teleprompter ? { [weak teleprompter] in teleprompter?.perform($0) } : nil
         activity.ringMicAlways = prefs.ringMicAlways
         activity.batteryIdle = prefs.batteryIdle
         activity.quietIsland = prefs.quietIsland

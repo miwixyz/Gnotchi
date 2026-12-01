@@ -92,6 +92,7 @@ final class IslandController {
         generation += 1
         rebuild()
         activity.startRotation()
+        activity.openFeature = { [weak self] in self?.openFeature($0) }
         appObservers.append(NotificationCenter.default.addObserver(
             forName: NSApplication.didChangeScreenParametersNotification, object: nil, queue: .main
         ) { [weak self] _ in
@@ -117,6 +118,7 @@ final class IslandController {
     func stop() {
         guard running else { return }
         running = false
+        activity.openFeature = nil
         appObservers.forEach { NotificationCenter.default.removeObserver($0) }
         workspaceObservers.forEach { NSWorkspace.shared.notificationCenter.removeObserver($0) }
         appObservers.removeAll()
@@ -464,6 +466,9 @@ extension IslandController {
     static func collapseDelay(shrankAwayFromPointer: Bool) -> Duration {
         shrankAwayFromPointer ? collapseDelayAfterBandShrink : collapseDelay
     }
+
+    /// Stream Deck (0.55, `IslandController+Deck`): laufendes Aufklappen per Maus abbrechen.
+    func cancelExpand(_ id: CGDirectDisplayID) { expandTasks[id]?.cancel(); expandTasks[id] = nil }
 
     /// Klick auf das Band: zur vollen Insel (Leiste mit Timer, Spiegel, Stecknadel).
     func expandFromBand(_ displayID: CGDirectDisplayID) {

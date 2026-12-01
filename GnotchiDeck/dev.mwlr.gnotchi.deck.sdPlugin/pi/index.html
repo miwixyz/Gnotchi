@@ -18,6 +18,32 @@
   <div class="row hidden" id="deviceRow"><label for="device">Gerät</label>
     <select id="device"><option value="">Nächstes je Druck</option></select>
   </div>
+  <div class="row hidden" id="featureRow"><label for="feature">Funktion</label>
+    <select id="feature">
+      <option value="timer">Timer</option>
+      <option value="awake">Wach bleiben</option>
+      <option value="mirror">Spiegel</option>
+      <option value="weather">Wetter</option>
+      <option value="shelf">Ablage</option>
+      <option value="clipboard">Zwischenablage</option>
+      <option value="quickEntry">Neuer Eintrag</option>
+      <option value="mixer">Mixer</option>
+      <option value="mic">Mikrofon stumm</option>
+      <option value="screenshot">Bildschirmfoto</option>
+      <option value="speedtest">Geschwindigkeitstest</option>
+      <option value="terminal">Terminal</option>
+      <option value="teleprompter">Teleprompter</option>
+      <option value="settings">Einstellungen</option>
+    </select>
+  </div>
+  <div class="row hidden" id="actRow"><label for="act">Befehl</label>
+    <select id="act">
+      <option value="open">Öffnen</option>
+      <option value="toggle">Start/Pause</option>
+      <option value="faster">Schneller</option>
+      <option value="slower">Langsamer</option>
+    </select>
+  </div>
   <div class="row" id="appRow"><label for="app">App</label>
     <select id="app">
       <option value="current">Gerade spielend</option>
@@ -52,6 +78,15 @@
   const allowedApps = Array.from(document.querySelectorAll('#app option')).map(o => o.value);
   const allowedWhat = ['toggle', 'next', 'previous'];
   const allowedKey = ['mute', 'up', 'down'];
+  const allowedFeatures = Array.from(document.querySelectorAll('#feature option')).map(o => o.value);
+  const allowedAct = ['open', 'toggle', 'faster', 'slower'];
+  let featureAction = false;
+  // Befehl nur beim Teleprompter; sonst immer „Öffnen“.
+  function syncAct() {
+    const tp = document.getElementById('feature').value === 'teleprompter';
+    document.getElementById('actRow').classList.toggle('hidden', !tp);
+    if (!tp) document.getElementById('act').value = 'open';
+  }
 
   // „Ausgabe“/„Mikrofon“: festes Gerät. Liste kommt vom Plugin (sendToPropertyInspector); Texte nur per textContent.
   let deviceAction = false, savedDevice = '', savedName = '';
@@ -81,6 +116,10 @@
   function save() {
     settings = { app: document.getElementById('app').value, what: document.getElementById('what').value,
                  key: document.getElementById('key').value };
+    if (featureAction) {
+      syncAct();
+      settings = { feature: document.getElementById('feature').value, act: document.getElementById('act').value };
+    }
     if (deviceAction) {
       const sel = document.getElementById('device');
       savedDevice = sel.value;
@@ -105,6 +144,17 @@
     // „App-Lautstärke“ auf einer Taste (Stream Deck ohne Regler): Stumm, Lauter oder Leiser.
     const onKey = action.payload && action.payload.controller === 'Keypad';
     if (action.action === 'dev.mwlr.gnotchi.deck.volume' && onKey) document.getElementById('keyRow').classList.remove('hidden');
+    featureAction = action.action === 'dev.mwlr.gnotchi.deck.feature';
+    if (featureAction) {
+      document.getElementById('feature').value = allowedFeatures.includes(s.feature) ? s.feature : 'timer';
+      document.getElementById('act').value = allowedAct.includes(s.act) ? s.act : 'open';
+      syncAct();
+      document.getElementById('featureRow').classList.remove('hidden');
+      document.getElementById('appRow').classList.add('hidden');
+      document.getElementById('hint').textContent = 'Wirkt wie die Taste an der Insel: Die große Insel geht auf und zeigt die Funktion. '
+        + 'Funktionen, die in Gnotchi aus sind (Wetter, Zwischenablage, Teleprompter …), lösen nichts aus. '
+        + 'Auf einem Drehregler: Drücken öffnet, beim Teleprompter startet und pausiert es, Drehen ändert das Tempo.';
+    }
     deviceAction = action.action === 'dev.mwlr.gnotchi.deck.system-output' || action.action === 'dev.mwlr.gnotchi.deck.system-input';
     if (deviceAction) {
       savedDevice = typeof s.device === 'string' && s.device.length <= 200 ? s.device : '';
@@ -129,6 +179,8 @@
   document.getElementById('what').addEventListener('change', save);
   document.getElementById('key').addEventListener('change', save);
   document.getElementById('device').addEventListener('change', save);
+  document.getElementById('feature').addEventListener('change', save);
+  document.getElementById('act').addEventListener('change', save);
 </script>
 </body>
 </html>

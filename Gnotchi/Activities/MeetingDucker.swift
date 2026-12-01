@@ -1,4 +1,5 @@
 import Foundation
+import OSLog
 
 /// Meeting-Leiser (0.29.0, SECURE-DESIGN G53, specs/2026-11-15-gnotchi-lautstaerkemixer-meeting-leiser.md Stufe 1): Nutzt eine
 /// gewählte Meeting-App das Mikrofon, senkt Gnotchi die Lautstärke von Spotify und Musik auf einen Anteil und blendet sie
@@ -97,6 +98,9 @@ final class MeetingDucker {
     private var meetingActive = false
     private(set) var saved: [String: DuckLogic.Saved]
 
+    /// Messpunkt (01.12.2026, Michael: „Tonlautstärke ändert sich immer wieder“): Bis dahin schrieb der Leiser nichts mit, ob er
+    /// gesenkt hatte, war nicht feststellbar. Nur Ereignis und Prozent, keine Titel (G8).
+    private static let log = Logger(subsystem: "dev.mwlr.gnotchi", category: "meetingleiser")
     private var watcher: Task<Void, Never>?
     private var current: Task<Void, Never>?
     private var running = false
@@ -125,6 +129,7 @@ final class MeetingDucker {
         let now = DuckLogic.isMeeting(micApps: names, meetingApps: meetingApps)
         guard now != meetingActive else { return }
         meetingActive = now
+        Self.log.notice("Meeting-App am Mikrofon: \(now ? "ja" : "nein", privacy: .public) (Leiser \(self.enabled ? "an" : "aus", privacy: .public))")
         reconcile()
     }
 
@@ -194,6 +199,7 @@ final class MeetingDucker {
         // Erst merken, dann senken: Stürzt Gnotchi dazwischen ab, kennt der nächste Start den ursprünglichen Wert.
         saved[id] = DuckLogic.Saved(original: original, ducked: target)
         persist()
+        Self.log.notice("Leiser: \(original, privacy: .public) → \(target, privacy: .public) %")
         await fade(id, from: original, to: target)
     }
 
@@ -201,14 +207,20 @@ final class MeetingDucker {
     private func dropUserOverrides() async {
         for (id, s) in saved {
             guard let cur = await player.volume(.read, bundleID: id) else { continue }
-            if !DuckLogic.shouldRestore(current: cur, ducked: s.ducked) { saved[id] = nil; persist() }
+            if !DuckLogic.shouldRestore(current: cur, ducked: s.ducked) {
+                saved[id] = nil; persist()
+                Self.log.notice("Leiser: eigene Änderung auf \(cur, privacy: .public) %, bleibt so")
+            }
         }
     }
 
     private func restoreAll() async {
         for (id, s) in saved {
             guard let cur = await player.volume(.read, bundleID: id) else { continue }   // läuft nicht: später noch einmal
-            if DuckLogic.shouldRestore(current: cur, ducked: s.ducked) { await fade(id, from: cur, to: s.original) }
+            if DuckLogic.shouldRestore(current: cur, ducked: s.ducked) {
+                Self.log.notice("Leiser vorbei: \(cur, privacy: .public) → \(s.original, privacy: .public) %")
+                await fade(id, from: cur, to: s.original)
+            }
             saved[id] = nil
             persist()
         }

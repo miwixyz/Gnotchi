@@ -17,6 +17,8 @@ final class DeckController {
     /// Browser-Weg (G59 Punkt 10), je Browser eine Instanz. Leer = Einstellung „Browser-Tab steuern“ aus: Kein Browser bekommt
     /// dann je ein Apple Event.
     var browsers: [String: BrowserTab] = [:]
+    /// 0.55: Gnotchi-Funktion vom Deck (geprüft in `DeckWire.parse`); ausgeführt von der Insel bzw. dem Teleprompter.
+    var onFeature: ((String, DeckWire.FeatureAct) -> Void)?
 
     init(mixer: MixerModel, media: NowPlayingModel) {
         self.mixer = mixer
@@ -62,6 +64,9 @@ final class DeckController {
         switch c {
         case .hello:
             break
+        case .feature(let id, let act):
+            Self.log.notice("Stream Deck: Funktion \(id, privacy: .public) – \(act.rawValue, privacy: .public)")
+            onFeature?(id, act)
         case .watch(let apps):
             watched = apps
         case .gain(let app, let delta):

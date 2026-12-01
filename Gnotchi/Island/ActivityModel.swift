@@ -170,6 +170,10 @@ final class ActivityModel {
     @ObservationIgnored var openTeleprompter: (() -> Void)?
     /// Beobachtet, damit der Ring die Taste ein- und ausblendet (der Abschluss selbst ist nicht beobachtbar).
     var teleprompterAvailable = false
+    /// Stream Deck (0.55): Insel aufklappen und die Taste ausführen; gesetzt, solange die Insel läuft.
+    @ObservationIgnored var openFeature: ((RingButton) -> Void)?
+    /// Stream Deck (0.55): Teleprompter steuern (Start/Pause, Tempo); gesetzt nur bei „Teleprompter anbieten“.
+    @ObservationIgnored var teleprompterCommand: ((DeckWire.FeatureAct) -> Void)?
     var clipboardActive = false
     /// Geschwindigkeitstest (0.28.0, G51): Ergebnis groß gezeigt, Zustand in `speed`.
     var speedtestActive = false

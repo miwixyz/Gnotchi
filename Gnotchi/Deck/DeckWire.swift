@@ -69,6 +69,36 @@ enum DeckWire {
 
     enum Play: String, Sendable, CaseIterable { case toggle, next, previous }
 
+    /// Gnotchi-Funktionen am Stream Deck (0.55, Michael 01.12.: „auf dem Stream Deck habe ich keine Taste für die ganzen
+    /// Funktionen“). Kennungen = `RingButton.rawValue` der Insel-Tasten ohne „Anheften“; ein Test hält beide Listen gleich, damit
+    /// jede neue Insel-Taste auch hier ankommt (Dauerregel 01.12.). Feste Liste: Das Plugin kann nur diese auslösen.
+    nonisolated static let features: [(id: String, name: String)] = [
+        ("timer", "Timer"), ("awake", "Wach bleiben"), ("mirror", "Spiegel"), ("weather", "Wetter"), ("shelf", "Ablage"),
+        ("clipboard", "Zwischenablage"), ("quickEntry", "Neuer Eintrag"), ("mixer", "Mixer"), ("mic", "Mikrofon stumm"),
+        ("screenshot", "Bildschirmfoto"), ("speedtest", "Geschwindigkeitstest"), ("terminal", "Terminal"),
+        ("teleprompter", "Teleprompter"), ("settings", "Einstellungen"),
+    ]
+    nonisolated static let teleprompter = "teleprompter"
+    nonisolated static func featureName(_ id: String) -> String? { features.first { $0.id == id }?.name }
+
+    /// `open` = wie ein Klick auf die Insel-Taste. Die übrigen nur beim Teleprompter: Start/Pause, schneller, langsamer.
+    enum FeatureAct: String, Sendable, CaseIterable {
+        case open, toggle, faster, slower
+        nonisolated var name: String {
+            switch self {
+            case .open: "Öffnen"
+            case .toggle: "Start/Pause"
+            case .faster: "Schneller"
+            case .slower: "Langsamer"
+            }
+        }
+    }
+
+    /// Erlaubt: jede Funktion mit `open`, der Teleprompter zusätzlich mit allen anderen.
+    nonisolated static func isValidFeature(_ id: String, _ act: FeatureAct) -> Bool {
+        features.contains { $0.id == id } && (act == .open || id == teleprompter)
+    }
+
     enum Command: Equatable, Sendable {
         /// `cover`: Plugin kann Cover-Nachrichten lesen (ab Plugin 0.36.0.3; fehlt das Feld → nein).
         case hello(version: String, cover: Bool = false)
@@ -78,6 +108,8 @@ enum DeckWire {
         case play(app: String, what: Play)
         /// Stufe 2 (0.36.0): App auf ein Ausgabegerät legen; `nil` = zurück auf ihr eigenes.
         case route(app: String, device: String?)
+        /// 0.55: Gnotchi-Funktion auslösen (Insel-Taste, Teleprompter steuern).
+        case feature(id: String, act: FeatureAct)
     }
 
     /// Ein Ausgabegerät für die Auswahl am Regler.
@@ -143,15 +175,7 @@ enum DeckWire {
         guard payload.count <= maxCommandBytes,
               let obj = try? JSONSerialization.jsonObject(with: payload) as? [String: Any],
               let v = obj["v"] as? NSNumber, CFGetTypeID(v) != CFBooleanGetTypeID(), v.doubleValue == 1 else { return nil }
-        if let version = obj["hello"] as? String {
-            guard version.count <= 32 else { return nil }
-            return .hello(version: version, cover: obj["cover"] as? Bool ?? false)
-        }
-        if let list = obj["watch"] as? [Any] {
-            let apps = list.compactMap { $0 as? String }
-            guard apps.count == list.count, apps.count <= maxWatched, apps.allSatisfy(isValidApp) else { return nil }
-            return .watch(Array(NSOrderedSet(array: apps)) as? [String] ?? apps)
-        }
+        if obj["hello"] != nil || obj["watch"] != nil || obj["cmd"] as? String == "feature" { return parseWithoutApp(obj) }
         guard let cmd = obj["cmd"] as? String, let app = obj["app"] as? String, isValidApp(app) else { return nil }
         switch cmd {
         case "gain":
@@ -172,6 +196,23 @@ enum DeckWire {
         }
     }
 
+    /// Nachrichten ohne `app`: Begrüßung, Beobachtungsliste und „Gnotchi-Funktion“ (nur Kennungen und Befehle aus den festen
+    /// Listen, Tempo nur beim Teleprompter). Ausgelagert aus `parse`, damit beide übersichtlich bleiben.
+    private nonisolated static func parseWithoutApp(_ obj: [String: Any]) -> Command? {
+        if let version = obj["hello"] as? String {
+            guard version.count <= 32 else { return nil }
+            return .hello(version: version, cover: obj["cover"] as? Bool ?? false)
+        }
+        if let list = obj["watch"] as? [Any] {
+            let apps = list.compactMap { $0 as? String }
+            guard apps.count == list.count, apps.count <= maxWatched, apps.allSatisfy(isValidApp) else { return nil }
+            return .watch(Array(NSOrderedSet(array: apps)) as? [String] ?? apps)
+        }
+        guard obj["cmd"] as? String == "feature", let id = obj["feature"] as? String, let a = obj["act"] as? String,
+              let act = FeatureAct(rawValue: a), isValidFeature(id, act) else { return nil }
+        return .feature(id: id, act: act)
+    }
+
     nonisolated static func encode(_ c: Command) -> [String: Any] {
         switch c {
         case .hello(let version, let cover): cover ? ["v": 1, "hello": version, "cover": true] : ["v": 1, "hello": version]
@@ -180,6 +221,7 @@ enum DeckWire {
         case .mute(let app): ["v": 1, "cmd": "mute", "app": app]
         case .play(let app, let what): ["v": 1, "cmd": "play", "app": app, "what": what.rawValue]
         case .route(let app, let device): ["v": 1, "cmd": "route", "app": app, "device": device ?? NSNull()]
+        case .feature(let id, let act): ["v": 1, "cmd": "feature", "feature": id, "act": act.rawValue]
         }
     }
 

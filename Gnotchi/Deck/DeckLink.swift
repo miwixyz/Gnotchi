@@ -38,6 +38,7 @@ final class DeckLink: NotchPart {
         self.activity = activity
         self.prefs = prefs
         controller = DeckController(mixer: activity.mixer, media: activity.media)
+        controller.onFeature = { [weak activity] id, act in activity?.runDeckFeature(id, act) }
         for tab in browserTabs.values { tab.onChange = { [weak self] in self?.push(all: false) } }
     }
 
@@ -93,6 +94,7 @@ final class DeckLink: NotchPart {
             activity.deckPluginOutdated = DeckWire.isOutdated(plugin: version, current: own) ? version : nil
         case .watch: push(all: true)
         case .gain, .mute, .play, .route: push(all: false)
+        case .feature: break   // keine Rückmeldung nötig: Die Taste zeigt ein festes Bild
         }
     }
 

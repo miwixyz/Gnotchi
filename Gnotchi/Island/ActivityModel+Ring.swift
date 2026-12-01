@@ -1,7 +1,9 @@
 import Foundation
+import OSLog
 
 /// Tasten-Ring (0.28.0): Verfügbarkeit, Zustand und Aktionen der Ring-Tasten. Reine Rechnungen in `RingButtons.swift`.
 extension ActivityModel {
+    nonisolated static let deckLog = Logger(subsystem: "dev.mwlr.gnotchi", category: "streamdeck")
 
     /// Funktionen, die gerade etwas anbieten – dieselben Bedingungen wie früher in der Leiste: Wetter nur mit
     /// Vorhersage, Ablage nur mit Inhalt, Zwischenablage nur eingeschaltet, Spiegel nur mit Schalter.
@@ -19,6 +21,25 @@ extension ActivityModel {
         if terminalAvailable { s.insert(.terminal) }
         if teleprompterAvailable { s.insert(.teleprompter) }
         return s
+    }
+
+    /// Stream Deck (0.55): Funktion wie ein Klick auf ihre Insel-Taste. Nur, was die Insel gerade auch anbietet (Wetter aus →
+    /// nichts); unabhängig davon, ob die Taste im Ring eingeblendet ist. Teleprompter-Steuerung geht direkt ans Fenster.
+    func runDeckFeature(_ id: String, _ act: DeckWire.FeatureAct) {
+        guard let b = RingButton(rawValue: id), b != .pin else { return }
+        if b == .teleprompter, act != .open {
+            guard let teleprompterCommand else {
+                return Self.deckLog.notice("Stream Deck: Teleprompter ist aus, nichts ausgelöst")
+            }
+            teleprompterCommand(act)
+            return
+        }
+        // Mikrofon: am Deck immer, sobald stummschaltbar (im Ring nur im Meeting, sonst täte die Taste still nichts).
+        let available = b == .settings || (b == .mic ? mic.isSupported : ringAvailable.contains(b))
+        guard available, let openFeature else {
+            return Self.deckLog.notice("Stream Deck: \(id, privacy: .public) gerade nicht verfügbar, nichts ausgelöst")
+        }
+        openFeature(b)
     }
 
     /// Tasten im Ring, in fester Reihenfolge. Leer, wenn der Ring aus ist.

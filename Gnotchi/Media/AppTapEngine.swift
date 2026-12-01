@@ -95,6 +95,11 @@ final class AppTapEngine {
     /// Zustand für die Oberfläche: App → Verstärkung (nur laufende Taps) und letzter Fehler je App.
     private(set) var gains: [String: Float] = [:]
     private(set) var failures: [String: Failure] = [:]
+    /// UIDs aller Audiogeräte jetzt. Austauschbar für Tests.
+    var presentDeviceUIDs: () -> Set<String> = {
+        Set(AudioRoute.objectList(AudioObjectID(kAudioObjectSystemObject), kAudioHardwarePropertyDevices)
+            .compactMap(MixerAudio.deviceUID))
+    }
     /// Ist die Prozessliste noch gültig? Austauschbar für Tests.
     var processExists: (AudioObjectID) -> Bool = { AudioRoute.scalar($0, kAudioProcessPropertyPID) as pid_t? != nil }
 
@@ -173,12 +178,15 @@ final class AppTapEngine {
         let on: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.devicesChanged() } }
         }
+        let list: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.deviceListChanged() } }
+        }
         let proc: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
             DispatchQueue.main.async { MainActor.assumeIsolated { self?.processesChanged() } }
         }
         listeners = [
             Listener(system, kAudioHardwarePropertyDefaultOutputDevice, on),
-            Listener(system, kAudioHardwarePropertyDevices, on),
+            Listener(system, kAudioHardwarePropertyDevices, list),
             Listener(system, kAudioHardwarePropertyProcessObjectList, proc),
         ]
         let ok = listeners.allSatisfy { ($0 as? Listener)?.registered == true }
@@ -192,6 +200,23 @@ final class AppTapEngine {
         let ids = Array(live.keys)
         releaseAll()
         for id in ids { failures[id] = .reset }   // sichtbar, nicht still: Der Regler springt auf 100 %
+    }
+
+    /// Geräteliste geändert (01.12.2026, Michael: „Tonlautstärke ändert sich immer wieder“): Sie ändert sich tagsüber ständig,
+    /// ohne dass ein Regler betroffen ist – iPhone-Mikrofon kommt und geht, virtuelle Geräte (Wave Link, Teams, Zoom), ein Test
+    /// legt kurz ein Gerät an. Gemessen 01.12.: 20 Rücksetzungen an einem Nachmittag. Zurückgesetzt wird nur noch, wenn ein Gerät
+    /// fehlt, auf dem ein Regler arbeitet; ein echter Wechsel der Standard-Ausgabe geht weiter über `devicesChanged`.
+    func deviceListChanged(now: Date = Date()) {
+        if live.isEmpty || !Self.shouldReact(now: now, lastOwnChange: lastOwnChange) { return }
+        guard Self.lostDevice(targets: live.values.map(\.target), present: presentDeviceUIDs()) else {
+            return Self.log.notice("Geräteliste geändert, Regler-Geräte alle da: nichts zurückgesetzt")
+        }
+        devicesChanged(now: now)
+    }
+
+    /// Fehlt ein Gerät, auf dem ein Tap abgreift oder auf das umgeleitet ist?
+    nonisolated static func lostDevice(targets: [Target], present: Set<String>) -> Bool {
+        targets.contains { !present.contains($0.deviceUID) || !present.contains($0.outputUID) }
     }
 
     func processesChanged() {

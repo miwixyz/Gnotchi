@@ -2,6 +2,18 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.55.0] — 2026-12-01
+
+### Behoben
+- **Lautstärke einzelner Apps sprang im Lauf des Tages zurück.** Mit „Lautstärke je App“ hat Gnotchi bei jeder Änderung der Audiogeräte-Liste alle Regler auf 100 % zurückgesetzt, nicht nur beim echten Wechsel des Lautsprechers. Diese Liste ändert sich tagsüber ständig, ohne dass du etwas tust: Das iPhone-Mikrofon kommt und geht, Wave Link, Teams und Zoom legen virtuelle Geräte an, ein Monitor mit Lautsprecher schläft ein. Gemessen am 01.12.: 20 Rücksetzungen an einem Nachmittag. Jetzt setzt Gnotchi nur noch zurück, wenn du das Ausgabegerät wechselst oder das Gerät verschwindet, auf dem ein Regler gerade arbeitet.
+
+### Neu
+- **Alle Gnotchi-Funktionen am Stream Deck.** Neue Aktion **„Gnotchi-Funktion“**: Rechts wählst du, was die Taste tut, und zwar jede Taste der Insel: Timer, Wach bleiben, Spiegel, Wetter, Ablage, Zwischenablage, Neuer Eintrag, Mixer, Mikrofon stumm, Bildschirmfoto, Geschwindigkeitstest, Terminal, Teleprompter, Einstellungen. Die große Insel geht dann am Bildschirm mit dem Mauszeiger auf und zeigt die Funktion, ohne Maus darin klappt sie nach sechs Sekunden wieder zu. Beim Teleprompter gibt es zusätzlich **Start/Pause**, **Schneller** und **Langsamer**. Auf einem Drehregler eines Stream Deck + ändert Drehen das Tempo des Teleprompters, Drücken startet und pausiert ihn bzw. öffnet die gewählte Funktion. Funktionen, die in Gnotchi aus sind (etwa Wetter), lösen nichts aus. Danach einmal Einstellungen → Audio → **„Plugin installieren“**.
+
+### Intern
+- Meeting-Leiser schreibt ins Protokoll (Kategorie `meetingleiser`), wann er senkt, zurückstellt oder eine eigene Änderung respektiert. Vorher war nicht feststellbar, ob er im Spiel war.
+- Test hält Insel-Tasten und Stream-Deck-Funktionen gleich (Liste, Einstellungsseite, Tastenbild).
+
 ## [0.54.0] — 2026-12-01
 
 ### Neu
