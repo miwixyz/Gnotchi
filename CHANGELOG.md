@@ -2,6 +2,14 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.52.0] — 2026-12-01
+
+### Behoben
+- **Search, Mail, Outlook und andere WebKit-Apps fehlten im Mixer.** Ihr Ton kommt aus einem Hilfsprozess von macOS (WebKit), der in keiner App liegt, und Gnotchi hat ihn deshalb still übergangen. Jetzt fragt Gnotchi macOS, für welche App der Prozess arbeitet, und zeigt ihn unter deren Namen, mit Regler und Lautsprecherwahl wie bei jeder anderen App. Nur WebKit-Prozesse werden so zugeordnet, andere Systemdienste bleiben draußen.
+
+### Neu
+- **Stream Deck: Search in der App-Auswahl.** Drehregler „App-Lautstärke“, „App-Lautsprecher“ und die Taste „Wiedergabe“ lassen sich jetzt fest auf den Browser Search legen. Die Lautstärke braucht wie bei allen Browsern „Lautstärke je App“ (Einstellungen → Audio). YouTube-Tabs gezielt steuern geht bei Search weiterhin nicht: Search lässt Skripte nur Adresse und Titel lesen.
+
 ## [0.51.0] — 2026-11-28
 
 ### Neu

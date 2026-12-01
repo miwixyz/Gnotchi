@@ -131,10 +131,18 @@ enum MixerAudio {
         let path: String?
         let outputting: Bool
         let devices: [AudioObjectID]
+        /// Für WebKit-Prozesse (Search, Mail, Outlook …): die App, für die macOS den Prozess führt (0.52, gemessen 01.12.:
+        /// WebKit.GPU liegt in keiner .app, der Mixer verwarf den Ton still). Sonst nil.
+        var owner: AudioOwner?
+    }
+
+    struct AudioOwner: Equatable, Sendable {
+        let pid: pid_t
+        let path: String
     }
 
     static func audioProcesses() -> [AudioApp] {
-        AudioRoute.objectList(system, kAudioHardwarePropertyProcessObjectList).compactMap { id in
+        AudioRoute.objectList(system, kAudioHardwarePropertyProcessObjectList).compactMap { id -> AudioApp? in
             guard let pid: pid_t = AudioRoute.scalar(id, kAudioProcessPropertyPID) else { return nil }
             let running: UInt32 = AudioRoute.scalar(id, kAudioProcessPropertyIsRunningOutput) ?? 0
             var a = address(kAudioProcessPropertyDevices, kAudioObjectPropertyScopeOutput)
@@ -144,9 +152,35 @@ enum MixerAudio {
                 devices = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
                 if AudioObjectGetPropertyData(id, &a, 0, nil, &size, &devices) != noErr { devices = [] }
             }
-            return AudioApp(object: id, pid: pid, bundleID: AudioRoute.string(id, kAudioProcessPropertyBundleID),
-                           path: executablePath(pid), outputting: running != 0, devices: devices)
+            let bundleID = AudioRoute.string(id, kAudioProcessPropertyBundleID)
+            let path = executablePath(pid)
+            var app = AudioApp(object: id, pid: pid, bundleID: bundleID, path: path, outputting: running != 0, devices: devices)
+            if running != 0, needsOwner(bundleID: bundleID, path: path),
+               let r = responsiblePID(pid), r != pid, let ownerPath = executablePath(r) {
+                app.owner = AudioOwner(pid: r, path: ownerPath)
+            }
+            return app
         }
+    }
+
+    /// Nur WebKit-Prozesse außerhalb einer App bekommen eine verantwortliche App. Andere Systemdienste bleiben draußen,
+    /// damit kein fremder Ton einer App zugeschlagen wird.
+    nonisolated static func needsOwner(bundleID: String?, path: String?) -> Bool {
+        guard let bundleID, bundleID.hasPrefix("com.apple.WebKit.") else { return false }
+        return PrivacyMonitor.outermostApp(path: path) == nil
+    }
+
+    /// `responsibility_get_pid_responsible_for_pid` (libSystem, nicht dokumentiert, Entscheidung Michael 01.12.). Fehlt das
+    /// Symbol in einer künftigen macOS-Version, gibt es nil und der Prozess bleibt wie vor 0.52 unsichtbar – kein Absturz.
+    private static let responsible: (@convention(c) (pid_t) -> pid_t)? = {
+        guard let sym = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid") else { return nil }
+        return unsafeBitCast(sym, to: (@convention(c) (pid_t) -> pid_t).self)
+    }()
+
+    private static func responsiblePID(_ pid: pid_t) -> pid_t? {
+        guard let f = responsible else { return nil }
+        let r = f(pid)
+        return r > 0 ? r : nil
     }
 
     /// Eindeutige Kennung eines Geräts (für den Geräte-Tap).

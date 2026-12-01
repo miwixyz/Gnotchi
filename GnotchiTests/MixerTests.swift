@@ -33,6 +33,27 @@ final class MixerTests: XCTestCase {
         XCTAssertEqual(r.map(\.name), ["Musik"])
     }
 
+    // 0.52: WebKit-Ton (Search, Mail) liegt in keiner .app und zählt für die verantwortliche App (gemessen 01.12.).
+    func testWebKitProcessCountsForItsOwnerApp() {
+        let gpuPath = "/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/"
+            + "com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU"
+        var gpu = proc(20, gpuPath, bundle: "com.apple.WebKit.GPU")
+        XCTAssertTrue(rows([gpu]).isEmpty, "ohne verantwortliche App unsichtbar wie bisher")
+        gpu.owner = .init(pid: 21, path: "/Applications/Search.app/Contents/MacOS/Search")
+        XCTAssertEqual(rows([gpu]).map(\.name), ["Search"])
+        XCTAssertEqual(rows([gpu]).first?.bundleID, "id.Search.app")
+        gpu.owner = .init(pid: 999, path: "/Applications/Gnotchi.app/Contents/MacOS/Gnotchi")
+        XCTAssertTrue(rows([gpu]).isEmpty, "Gnotchis eigener WebKit-Ton bleibt draußen")
+    }
+
+    func testOnlyWebKitOutsideAnAppNeedsOwner() {
+        XCTAssertTrue(MixerAudio.needsOwner(bundleID: "com.apple.WebKit.GPU",
+                                            path: "/System/Library/Frameworks/WebKit.framework/X/com.apple.WebKit.GPU"))
+        XCTAssertFalse(MixerAudio.needsOwner(bundleID: "com.apple.WebKit.GPU", path: "/Applications/Safari.app/Contents/X"))
+        XCTAssertFalse(MixerAudio.needsOwner(bundleID: "com.apple.audiomxd", path: "/usr/libexec/audiomxd"), "Systemdienst: nie")
+        XCTAssertFalse(MixerAudio.needsOwner(bundleID: nil, path: "/usr/libexec/x"))
+    }
+
     func testOwnProcessIsLeftOut() {
         XCTAssertTrue(rows([proc(999, "/Applications/Gnotchi.app/Contents/MacOS/Gnotchi")]).isEmpty)
     }

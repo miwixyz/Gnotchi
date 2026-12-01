@@ -64,7 +64,7 @@ Freigabe nicht und fragt nie danach.
   **Funktionen** (Timer, Wach bleiben, Bildschirmfoto, Geschwindigkeitstest, Status). Nur Standard-Core-Audio, ohne
   Freigabe; der Mixer fragt nur ab, solange das Fenster offen ist.
 - **Lautstärke je App (0.30, ab Werk aus):** Im Mixer bekommt jede App mit Ton einen Regler von 0 bis 200 %, auch Browser,
-  FaceTime oder Teams (über einen Prozess-Tap, Freigabe „Audio-Aufnahme“). Gnotchi hört nur mit, solange ein Regler nicht auf 100 %
+  FaceTime oder Teams, ab 0.52 auch WebKit-Apps wie Search und Mail (über einen Prozess-Tap, Freigabe „Audio-Aufnahme“). Gnotchi hört nur mit, solange ein Regler nicht auf 100 %
   steht; sonst spielt die App direkt. Der Ton bleibt im Arbeitsspeicher, nichts wird gespeichert, gesendet oder protokolliert
   ([G55](docs/SECURE-DESIGN.md)). Seit 0.35 merkt sich Gnotchi den Wert je App und stellt ihn wieder ein, sobald die App
   erneut Ton ausgibt (nie Werte bis 5 %).
@@ -72,7 +72,7 @@ Freigabe nicht und fragt nie danach.
   Lautstärke per Taste: Stumm, Lauter, Leiser). Regler „App-Lautstärke“: drehen = Lautstärke,
   drücken = stumm, gedrückt drehen = Titel vor/zurück, auf die Leiste tippen = Play/Pause; die Leiste zeigt den Titel als
   Lauftext. Taste „Wiedergabe“: Play/Pause, Weiter, Zurück. Je Aktion eine App (Spotify, Musik, Safari, Chrome, Helium, Edge,
-  gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
+  Search, gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
   ([G59](docs/SECURE-DESIGN.md)). Ab 0.37.1 einheitliche Symbole: dunkles Glas, weiße Linien, warmes Leuchten.
 - **YouTube im Browser und Cover am Stream Deck (0.37, beides ab Werk aus; mehrere Browser ab 0.45):** Läuft Spotify und
   daneben YouTube in Chrome, Edge, Helium oder Safari, schaltet die Taste „Wiedergabe“ mit der App dieses Browsers gezielt nur

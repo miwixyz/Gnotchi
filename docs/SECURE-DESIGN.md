@@ -1768,6 +1768,13 @@ Spezifikation und Messungen: `specs/2026-11-17-gnotchi-stream-deck-plus.md` (M1,
   in Stream Decks eigenen Einstellungen (das Plugin prüft beides beim Lesen erneut).
 - Feste App-Auswahl um Teams (`com.microsoft.teams2`) erweitert: nur Lautstärke und Umleiten über den Prozess-Tap (G55);
   Teams bekommt keine Apple Events (die gehen weiter nur an Spotify und Musik, G7).
+- 2026-12-01: ebenso um Search (`com.officecommun.search`) erweitert: Lautstärke und Umleiten über den Prozess-Tap,
+  Play/Pause über macOS. Kein Apple Event, nicht in der Browser-Tab-Tabelle (G59 Punkt 10, sdef nur lesend).
+- 2026-12-01 (G55, Zuordnung): WebKit-Prozesse (`com.apple.WebKit.*`) außerhalb einer .app zählen für die App, die macOS über
+  `responsibility_get_pid_responsible_for_pid` (libSystem, nicht dokumentiert, per `dlsym`; fehlt es → wie vorher unsichtbar)
+  als verantwortlich führt. Nur WebKit, damit kein Systemdienst einer App zugeschlagen wird; Gnotchis eigener WebKit-Ton
+  bleibt draußen. Gemessen am Mac mini: je App ein eigener WebKit.GPU-Prozess (Search, Mail, Outlook, Google Drive), ein Tap
+  trifft also nur diese App. Kein neuer Datenfluss: nur PID und Programmpfad, wie bei allen anderen Zeilen.
 
 #### G59 Punkt 10 – Browser-Tab als eigene Quelle (neu, 2026-11-17, unveröffentlicht)
 

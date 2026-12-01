@@ -33,8 +33,10 @@ enum MixerRows {
         var order: [String] = []
         // swiftlint:disable:next large_tuple
         var byApp: [String: (path: String, devices: [AudioObjectID], processes: [AudioObjectID])] = [:]
-        for p in processes where p.outputting && p.pid != ownPID {
-            guard let app = PrivacyMonitor.outermostApp(path: p.path) else { continue }
+        for p in processes where p.outputting && p.pid != ownPID && p.owner?.pid != ownPID {
+            // WebKit-Ton (Search, Mail …) zählt für die App, die macOS als verantwortlich führt (0.52).
+            guard let app = PrivacyMonitor.outermostApp(path: p.path) ?? PrivacyMonitor.outermostApp(path: p.owner?.path)
+            else { continue }
             if byApp[app] == nil { order.append(app); byApp[app] = (app, [], []) }
             byApp[app]?.processes.append(p.object)
             for d in p.devices where !(byApp[app]?.devices.contains(d) ?? false) { byApp[app]?.devices.append(d) }

@@ -49,6 +49,9 @@ enum DeckWire {
         ("com.google.Chrome", "Chrome"),
         ("net.imput.helium", "Helium"),
         ("com.microsoft.edgemac", "Edge"),
+        // 0.52: Search (Michael 01.12.). Nur Lautstärke, Umleiten und Play/Pause über macOS, kein YouTube-Tab-Weg
+        // (sdef nur lesend, siehe BrowserTab.swift).
+        ("com.officecommun.search", "Search"),
         // 0.38: Teams für „App-Lautsprecher“ (Michael 18.11.: Teams bietet keinen Systemstandard, die Taste „Ausgabe“ erreicht
         // es nicht). Helfer-Prozesse (WebView, ModuleHost) fasst der Mixer unter der Haupt-App zusammen.
         ("com.microsoft.teams2", "Teams"),
