@@ -92,7 +92,7 @@ final class TeleprompterController {
 #if DEBUG
 extension TeleprompterController {
     /// Fensterbilder über den Debug-Befehlskanal (Bild-Testkopie): ERFUNDENER Text, läuft, damit Schräglage und
-    /// Lese-Linie sichtbar sind. „…-durchsichtig“ schaltet den halb durchsichtigen Hintergrund ein.
+    /// Lese-Linie sichtbar sind. „…-durchsichtig“ schaltet den halb durchsichtigen Hintergrund und Hellblau ein.
     nonisolated static let demoWindows: Set<String> = ["teleprompter", "teleprompter-durchsichtig"]
 
     func showDemo(_ id: String) {
@@ -106,6 +106,7 @@ extension TeleprompterController {
             Mit option, shift und Leertaste hältst du ihn an, mit den Pfeiltasten wird er schneller oder langsamer.
             """
         model.translucent = id.hasSuffix("durchsichtig")
+        model.textColor = id.hasSuffix("durchsichtig") ? TeleprompterModel.TextColor.presets[2].color : .crawlYellow
         model.tilted = true
         model.pause()
         model.rewind()

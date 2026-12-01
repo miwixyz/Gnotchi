@@ -205,6 +205,11 @@ extension IslandController {
             collapseTasks[id]?.cancel()
             Task { await self.collapse(id) }
             TerminalLauncher.open()
+        case .teleprompter:
+            // Teleprompter: Insel zu, Fenster auf.
+            collapseTasks[id]?.cancel()
+            Task { await self.collapse(id) }
+            activity.openTeleprompter?()
         case .quickEntry:
             // Schnelleingabe (G61): Insel zu, Zeile aus der Notch auf.
             collapseTasks[id]?.cancel()

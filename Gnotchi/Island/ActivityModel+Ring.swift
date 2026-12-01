@@ -17,6 +17,7 @@ extension ActivityModel {
         if clipboard != nil { s.insert(.clipboard) }
         if openQuickEntry != nil { s.insert(.quickEntry) }
         if terminalAvailable { s.insert(.terminal) }
+        if teleprompterAvailable { s.insert(.teleprompter) }
         return s
     }
 
@@ -40,7 +41,7 @@ extension ActivityModel {
         case .pin: pinned
         case .speedtest: speedtestActive
         case .mixer: mixerActive
-        case .mic, .screenshot, .settings, .quickEntry, .terminal: false
+        case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter: false
         }
     }
 
@@ -52,7 +53,7 @@ extension ActivityModel {
         case .mirror: mirrorActive
         case .mic: mic.isMuted
         case .speedtest: speed.state == .running
-        case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal: false
+        case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal, .teleprompter: false
         }
     }
 
@@ -71,7 +72,7 @@ extension ActivityModel {
         case .mic: mic.toggle()
         case .speedtest: selectSpeedtest()
         case .mixer: selectMixer()
-        case .screenshot, .settings, .quickEntry, .terminal: break   // öffnen Fenster bzw. Apps: der Controller führt sie aus
+        case .screenshot, .settings, .quickEntry, .terminal, .teleprompter: break   // öffnen Fenster bzw. Apps: der Controller führt sie aus
         }
     }
 

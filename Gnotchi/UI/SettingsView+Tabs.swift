@@ -75,6 +75,11 @@ extension SettingsView {
             // 01.12.: eigenes Fenster über allen anderen, Kürzel nur belegt, solange der Schalter an ist.
             toggleRow("Teleprompter anbieten", isOn: $prefs.teleprompter)
                 .onChange(of: prefs.teleprompter) { model.applyNotchSetting() }
+            if prefs.teleprompter {
+                toggleRow("Taste in der großen Insel", isOn: Binding(
+                    get: { prefs.isRingButtonOn(.teleprompter) },
+                    set: { prefs.setRingButton(.teleprompter, on: $0); model.applyNotchSetting() }))
+            }
             note("Zeigt einen Knopf „Teleprompter“ unter „Funktionen“. Text oben einfügen, er läuft von unten nach "
                  + "oben. Das Fenster liegt über allen anderen und lässt sich halb durchsichtig schalten. "
                  + "option + shift + Leertaste startet und pausiert aus jedem Programm, option + shift + Pfeil hoch "
@@ -412,6 +417,7 @@ extension SettingsView {
                             // (liest mit) schaltest du bewusst in ihrem Reiter ein.
                             if on, b == .mirror { prefs.mirror = true }
                             if on, b == .shelf { prefs.shelf = true }
+                            if on, b == .teleprompter { prefs.teleprompter = true }
                             model.applyNotchSetting()
                         }))
                 }

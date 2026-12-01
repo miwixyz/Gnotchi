@@ -166,6 +166,10 @@ final class ActivityModel {
     var openQuickEntry: (() -> Void)?
     /// Terminal-Taste im Ring (G65): an, solange „Terminal-Fenster anbieten“ an ist.
     var terminalAvailable = false
+    /// Teleprompter-Fenster öffnen; gesetzt nur bei Schalter „Teleprompter anbieten“ (Taste im Ring).
+    @ObservationIgnored var openTeleprompter: (() -> Void)?
+    /// Beobachtet, damit der Ring die Taste ein- und ausblendet (der Abschluss selbst ist nicht beobachtbar).
+    var teleprompterAvailable = false
     var clipboardActive = false
     /// Geschwindigkeitstest (0.28.0, G51): Ergebnis groß gezeigt, Zustand in `speed`.
     var speedtestActive = false

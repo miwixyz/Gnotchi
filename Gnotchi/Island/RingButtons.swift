@@ -17,6 +17,9 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     /// Terminalfenster (0.44.1, G65): öffnet „Gnotchi Terminal“. Nur sichtbar mit Schalter „Terminal-Fenster anbieten“;
     /// folgt diesem Schalter, hat keinen eigenen in „Tasten“.
     case terminal
+    /// Teleprompter (0.54.0): öffnet das Teleprompter-Fenster. Nur sichtbar mit Schalter „Teleprompter anbieten“,
+    /// anders als Terminal in „Tasten“ einzeln abwählbar.
+    case teleprompter
     case settings
 
     enum Side: Sendable { case left, right, bottomLeading, bottomTrailing }
@@ -26,7 +29,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         switch self {
         case .timer, .awake, .mirror, .quickEntry: .left
         case .weather, .shelf, .clipboard, .mixer: .right
-        case .pin, .mic, .screenshot, .speedtest, .terminal: .bottomLeading
+        case .pin, .mic, .screenshot, .speedtest, .terminal, .teleprompter: .bottomLeading
         case .settings: .bottomTrailing
         }
     }
@@ -47,6 +50,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         case .screenshot: "Bildschirmfoto"
         case .speedtest: "Geschwindigkeitstest"
         case .terminal: "Terminal"
+        case .teleprompter: "Teleprompter"
         case .settings: "Einstellungen"
         }
     }

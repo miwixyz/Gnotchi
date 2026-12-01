@@ -440,10 +440,12 @@ Ab 0.44 kann Gnotchi ein Terminalfenster öffnen: **Einstellungen → Allgemein 
 **Einstellungen → Allgemein → Teleprompter → „Teleprompter anbieten“** einschalten (ab Werk aus), dann im Menüleisten-Fenster unter **Funktionen → Werkzeuge** auf **„Teleprompter“**.
 - Oben fügst du deinen Text ein. Darunter läuft er von unten nach oben durch, gelb auf Sternenhimmel. Die dünne Linie in der Mitte zeigt, wo du gerade liest.
 - **Tempo** und **Schrift** stellst du mit den Reglern ein. **„Schräg“** kippt den Text nach hinten weg wie ein Weltraum-Abspann; aus ist er flach wie ein klassischer Teleprompter. **„Text ausblenden“** gibt dem Lauftext mehr Platz.
+- **Farbe:** Klick auf eines der sechs Farbfelder färbt den Lauftext (Gelb, Weiß, Hellblau, Grün, Orange, Rosa). Das letzte, breitere Feld öffnet die freie Farbauswahl von macOS.
+- **Taste in der Insel:** Unten links an der großen Insel öffnet die Taste mit der Schriftrolle den Teleprompter. An- und abwählen unter **Teleprompter → „Taste in der großen Insel“** oder unter **Einstellungen → Tasten**.
 - Das Fenster liegt **über allen anderen**, auch über Vollbild-Apps und in jedem Schreibtisch. **„Durchsichtig“** macht den Hintergrund halb durchscheinend, die Schrift bleibt voll lesbar.
 - Aus jedem Programm: **option + shift + Leertaste** startet und pausiert (ist das Fenster zu, öffnet es sich), **option + shift + Pfeil hoch** macht schneller, **option + shift + Pfeil runter** langsamer.
 - Am Textende hält er an, der nächste Start beginnt von vorn. **„Zum Anfang“** springt jederzeit zurück. Schließt du das Fenster, hält er ebenfalls an.
-- Text, Tempo, Schrift und die beiden Schalter bleiben bis zum nächsten Mal gespeichert, nur auf diesem Mac.
+- Text, Tempo, Schrift, Farbe und die beiden Schalter bleiben bis zum nächsten Mal gespeichert, nur auf diesem Mac.
 - Solange der Schalter an ist, gehören die drei Kürzel Gnotchi. Brauchst du option + shift + Pfeil in einem Textprogramm zum Markieren, schalte den Teleprompter aus.
 
 ## Wetter

@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 /// Teleprompter-Fenster: oben Text und Regler, darunter der Lauftext im Weltraum-Look (Sternenhimmel, gelbe Schrift,
@@ -5,9 +6,6 @@ import SwiftUI
 struct TeleprompterView: View {
     @Bindable var model: TeleprompterModel
     @State private var editing = true
-
-    /// Gelb des Weltraum-Abspanns.
-    static let crawlYellow = Color(red: 1.0, green: 0.91, blue: 0.12)
 
     var body: some View {
         VStack(spacing: 0) {
@@ -39,6 +37,10 @@ struct TeleprompterView: View {
                 }
             }
             HStack(spacing: 18) {
+                colorRow
+                Spacer(minLength: 0)
+            }
+            HStack(spacing: 18) {
                 slider("Tempo", value: Binding(get: { model.speed }, set: { model.setSpeed($0) }),
                        range: TeleprompterModel.speedRange, symbol: "hare")
                 slider("Schrift", value: $model.fontSize, range: TeleprompterModel.fontRange, symbol: "textformat.size")
@@ -47,6 +49,37 @@ struct TeleprompterView: View {
         .padding(.horizontal, 14)
         .padding(.top, 30)   // Platz für die Fensterknöpfe (durchgehender Inhalt unter der Titelleiste)
         .padding(.bottom, 10)
+    }
+
+    static func color(_ c: TeleprompterModel.TextColor) -> Color { Color(red: c.red, green: c.green, blue: c.blue) }
+
+    /// Schriftfarbe: Schnellwahl als runde Felder, dazu die freie Farbauswahl von macOS.
+    private var colorRow: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "paintpalette").foregroundStyle(.secondary).frame(width: 18)
+            Text("Farbe").foregroundStyle(.secondary)
+            ForEach(TeleprompterModel.TextColor.presets, id: \.name) { preset in
+                Button { model.textColor = preset.color } label: {
+                    Circle()
+                        .fill(Self.color(preset.color))
+                        .frame(width: 18, height: 18)
+                        .overlay(Circle().strokeBorder(Color.white.opacity(model.textColor == preset.color ? 0.95 : 0.2),
+                                                       lineWidth: model.textColor == preset.color ? 2 : 1))
+                }
+                .buttonStyle(.plain)
+                .help(preset.name)
+                .accessibilityLabel(preset.name)
+            }
+            ColorPicker("Eigene Farbe", selection: Binding(
+                get: { Self.color(model.textColor) },
+                set: { picked in
+                    guard let rgb = NSColor(picked).usingColorSpace(.sRGB) else { return }
+                    model.textColor = .init(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
+                }), supportsOpacity: false)
+                .labelsHidden()
+                .help("Eigene Farbe")
+        }
+        .font(.system(size: 12))
     }
 
     private func slider(_ title: String, value: Binding<Double>, range: ClosedRange<Double>, symbol: String) -> some View {
@@ -91,7 +124,7 @@ struct TeleprompterView: View {
                         .font(.system(size: model.fontSize, weight: .bold))
                         .multilineTextAlignment(.center)
                         .lineSpacing(model.fontSize * 0.15)
-                        .foregroundStyle(Self.crawlYellow)
+                        .foregroundStyle(Self.color(model.textColor))
                         .shadow(color: .black.opacity(0.6), radius: 2)
                         .frame(width: size.width * (model.tilted ? 0.62 : 0.8))
                         .fixedSize(horizontal: false, vertical: true)

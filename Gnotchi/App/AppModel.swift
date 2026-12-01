@@ -183,6 +183,8 @@ final class AppModel {
         activity.ringEnabled = prefs.ring
         activity.ringOn = prefs.ringButtons
         activity.terminalAvailable = prefs.terminal
+        activity.teleprompterAvailable = prefs.teleprompter
+        activity.openTeleprompter = prefs.teleprompter ? { [weak teleprompter] in teleprompter?.show() } : nil
         activity.ringMicAlways = prefs.ringMicAlways
         activity.batteryIdle = prefs.batteryIdle
         activity.quietIsland = prefs.quietIsland

@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.54.0] — 2026-12-01
+
+### Neu
+- **Teleprompter: Schriftfarbe wählbar.** Neben „Farbe“ stehen sechs Farbfelder (Gelb, Weiß, Hellblau, Grün, Orange, Rosa), dahinter öffnet das letzte Feld die freie Farbauswahl von macOS. Die gewählte Farbe hat einen weißen Ring und bleibt gespeichert. Ab Werk Gelb wie bisher.
+- **Teleprompter-Taste in der Insel.** Unten links an der großen Insel öffnet eine Taste mit Schriftrolle den Teleprompter. Sie erscheint, solange „Teleprompter anbieten“ an ist, und lässt sich an zwei Stellen an- und abwählen: unter Einstellungen → Allgemein → Teleprompter („Taste in der großen Insel“) und unter Einstellungen → Tasten. Wer sie dort einschaltet, schaltet den Teleprompter gleich mit ein.
+
 ## [0.53.0] — 2026-12-01
 
 ### Neu

@@ -90,4 +90,32 @@ final class TeleprompterModelTests: XCTestCase {
         XCTAssertTrue(again.translucent)
         XCTAssertFalse(again.tilted)
     }
+
+    func testTextColorDefaultHexAndInvalid() {
+        let m = model()
+        XCTAssertEqual(m.textColor, .crawlYellow)
+        m.textColor = TeleprompterModel.TextColor(hex: "#7fd4ff")!
+        XCTAssertEqual(TeleprompterModel(defaults: defaults).textColor.hex, "#7FD4FF")
+        defaults.set("kein Hex", forKey: TeleprompterModel.Key.textColor)
+        XCTAssertEqual(TeleprompterModel(defaults: defaults).textColor, .crawlYellow)
+        XCTAssertNil(TeleprompterModel.TextColor(hex: "#12345"))
+        XCTAssertNil(TeleprompterModel.TextColor(hex: "#GG0000"))
+        XCTAssertEqual(TeleprompterModel.TextColor(red: 2, green: -1, blue: .nan).hex, "#FF0000")
+    }
+
+    func testRingButtonOnlyWhenTeleprompterAvailable() {
+        let enabled: Set<RingButton> = [.teleprompter]
+        XCTAssertFalse(Ring.visible(enabled: enabled, available: []).contains(.teleprompter))
+        XCTAssertTrue(Ring.visible(enabled: enabled, available: [.teleprompter]).contains(.teleprompter))
+        XCTAssertFalse(Ring.visible(enabled: [], available: [.teleprompter]).contains(.teleprompter))
+        XCTAssertEqual(RingButton.teleprompter.side, .bottomLeading)
+        // Am echten Insel-Modell: Taste erscheint genau, solange der Teleprompter angeboten wird.
+        let activity = ActivityModel(media: NowPlayingModel())
+        activity.ringOn = [.teleprompter]
+        XCTAssertFalse(activity.ringButtons.contains(.teleprompter))
+        activity.teleprompterAvailable = true
+        XCTAssertTrue(activity.ringButtons.contains(.teleprompter))
+        activity.ringOn = []
+        XCTAssertFalse(activity.ringButtons.contains(.teleprompter))
+    }
 }
