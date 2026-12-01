@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.52.0</title>
-            <pubDate>Tue, 01 Dec 2026 14:20:09 +0100</pubDate>
+            <title>0.53.0</title>
+            <pubDate>Tue, 01 Dec 2026 17:37:15 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>338</sparkle:version>
-            <sparkle:shortVersionString>0.52.0</sparkle:shortVersionString>
+            <sparkle:version>340</sparkle:version>
+            <sparkle:shortVersionString>0.53.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Search, Mail, Outlook und andere WebKit-Apps fehlten im Mixer.</b> Ihr Ton kommt aus einem Hilfsprozess von macOS (WebKit), der in keiner App liegt, und Gnotchi hat ihn deshalb still übergangen. Jetzt fragt Gnotchi macOS, für welche App der Prozess arbeitet, und zeigt ihn unter deren Namen, mit Regler und Lautsprecherwahl wie bei jeder anderen App. Nur WebKit-Prozesse werden so zugeordnet, andere Systemdienste bleiben draußen.</li></ul><h3>Neu</h3><ul><li><b>Stream Deck: Search in der App-Auswahl.</b> Drehregler „App-Lautstärke“, „App-Lautsprecher“ und die Taste „Wiedergabe“ lassen sich jetzt fest auf den Browser Search legen. Die Lautstärke braucht wie bei allen Browsern „Lautstärke je App“ (Einstellungen → Audio). YouTube-Tabs gezielt steuern geht bei Search weiterhin nicht: Search lässt Skripte nur Adresse und Titel lesen.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.52.0/Gnotchi-0.52.0.zip" length="14044396" type="application/octet-stream" sparkle:edSignature="Z9FMz8mNloTu12Nbs0w33/z7HwWDNcHUOKgX63/8iM4Ti++J8gRcrs+fFi+rxxZtPNxHK3FY5JKV1b8CYtexBQ=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Teleprompter.</b> Einstellungen → Allgemein → „Teleprompter anbieten“ einschalten (ab Werk aus), dann unter „Funktionen“ auf „Teleprompter“. Oben fügst du deinen Text ein, darunter läuft er groß von unten nach oben, gelb auf Sternenhimmel und nach hinten gekippt wie ein Weltraum-Abspann. Eine dünne Linie in der Mitte zeigt, wo du gerade liest. Tempo und Schriftgröße stellst du mit Reglern ein, „Schräg“ aus macht ihn flach wie einen klassischen Teleprompter. Das Fenster liegt über allen anderen, auch über Vollbild-Apps, und „Durchsichtig“ macht den Hintergrund halb durchscheinend, die Schrift bleibt deckend. Aus jedem Programm: option + shift + Leertaste startet und pausiert, option + shift + Pfeil hoch und runter machen schneller und langsamer. Am Textende hält er an, der nächste Start beginnt von vorn. Text, Tempo und Schrift bleiben bis zum nächsten Mal gespeichert.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.53.0/Gnotchi-0.53.0.zip" length="14076304" type="application/octet-stream" sparkle:edSignature="49G4wpam9dvUaVPlip34VVBBRVpztuyR2aKjcW+HeNxBOaJdLHoiwgMKh6RfKI2wJ017KcD8mf1RP5x14s6PBA=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 0mR0mbzIrnKtlDNgVowWwk3C8TP/Q/Mdveg+VU2odswRbXX4ssIiudbO3pVMmevTG/Eyk26sHwzBIfHyD1zbAw==
-length: 2077
+edSignature: g2J5qET//NCQ1emDJNSwyN8s/hc7vCFH9mxtHRNojJKnjKwB/phdMrxNQEEtsMlIxQ4FCdl3W81QE0F4oyh3Dg==
+length: 2127
 -->
