@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.51.0</title>
-            <pubDate>Sat, 28 Nov 2026 19:22:41 +0100</pubDate>
+            <title>0.52.0</title>
+            <pubDate>Tue, 01 Dec 2026 14:20:09 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>336</sparkle:version>
-            <sparkle:shortVersionString>0.51.0</sparkle:shortVersionString>
+            <sparkle:version>338</sparkle:version>
+            <sparkle:shortVersionString>0.52.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>Sammlungen auf einen anderen Mac mitnehmen.</b> In den Einstellungen unter Zwischenablage → Daten gibt es „Sammlungen exportieren …“. Gnotchi sagt vorher, wie viele Sammlungen und Einträge mitkommen, und speichert eine Datei an einem Ort deiner Wahl. Auf dem anderen Mac liest „Aus PastePal oder Gnotchi importieren …“ sie wieder ein, danach liegt die Datei dort im Papierkorb. Mit kommt nur reiner Text, also keine Formatierungen und keine Bilder. Der Tresor und erkannte Schlüssel bleiben immer draußen. Die Datei enthält alles im Klartext, gib sie am besten per AirDrop oder USB-Stick weiter. Nötig, weil der Verlauf mit einem Schlüssel verschlüsselt ist, der nur auf dem jeweiligen Mac liegt: Eine kopierte Verlaufsdatei wäre auf einem anderen Mac unlesbar.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.51.0/Gnotchi-0.51.0.zip" length="14043624" type="application/octet-stream" sparkle:edSignature="OeH+kUwBbEmEuYQFPpx9teFSPjwuoHB6xSxveodzt5vLFiCbd8zY9UOkXPdDfdo7nk6DA1VBfF4BKQdIq736CA=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Search, Mail, Outlook und andere WebKit-Apps fehlten im Mixer.</b> Ihr Ton kommt aus einem Hilfsprozess von macOS (WebKit), der in keiner App liegt, und Gnotchi hat ihn deshalb still übergangen. Jetzt fragt Gnotchi macOS, für welche App der Prozess arbeitet, und zeigt ihn unter deren Namen, mit Regler und Lautsprecherwahl wie bei jeder anderen App. Nur WebKit-Prozesse werden so zugeordnet, andere Systemdienste bleiben draußen.</li></ul><h3>Neu</h3><ul><li><b>Stream Deck: Search in der App-Auswahl.</b> Drehregler „App-Lautstärke“, „App-Lautsprecher“ und die Taste „Wiedergabe“ lassen sich jetzt fest auf den Browser Search legen. Die Lautstärke braucht wie bei allen Browsern „Lautstärke je App“ (Einstellungen → Audio). YouTube-Tabs gezielt steuern geht bei Search weiterhin nicht: Search lässt Skripte nur Adresse und Titel lesen.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.52.0/Gnotchi-0.52.0.zip" length="14044396" type="application/octet-stream" sparkle:edSignature="Z9FMz8mNloTu12Nbs0w33/z7HwWDNcHUOKgX63/8iM4Ti++J8gRcrs+fFi+rxxZtPNxHK3FY5JKV1b8CYtexBQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: YPPn2LCY6ZibbFpCKfpJxQ9kQSbQp3xazk3x8v6sRYCBbgDWyz9gWVonmxeBtLVoK2o0VEvMxCXriec8Mk6/AA==
-length: 1994
+edSignature: 0mR0mbzIrnKtlDNgVowWwk3C8TP/Q/Mdveg+VU2odswRbXX4ssIiudbO3pVMmevTG/Eyk26sHwzBIfHyD1zbAw==
+length: 2077
 -->
