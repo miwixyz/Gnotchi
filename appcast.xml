@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.55.1</title>
-            <pubDate>Wed, 02 Dec 2026 11:05:11 +0100</pubDate>
+            <title>0.56.0</title>
+            <pubDate>Wed, 02 Dec 2026 20:38:03 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>348</sparkle:version>
-            <sparkle:shortVersionString>0.55.1</sparkle:shortVersionString>
+            <sparkle:version>352</sparkle:version>
+            <sparkle:shortVersionString>0.56.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><p>Wartungs-Release: Der Baustein für Updates (Sparkle) ist auf Version 2.10.1 aktualisiert.</p><h3>Behoben</h3><ul><li>In seltenen Fällen konnte ein Update zu früh installiert werden, wenn der Ordner mit dem Update Umlaute im Namen hatte. Der Fehler lag in Sparkle und ist dort behoben.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.55.1/Gnotchi-0.55.1.zip" length="14537418" type="application/octet-stream" sparkle:edSignature="LB3gOsPhfB1rYQteHDzuW9WE+KSxe9/VODMF7Vre7QfyVHIs3k9pQ5ayt73QmkW9Sj+02FIpTcRx7NcZNRk+Dw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Geändert</h3><ul><li><b>Farbwerte ohne # werden erkannt.</b> Ein kopierter Hexwert wie <code>EEEEEE</code> oder <code>FEBF14</code> erscheint jetzt wie <code>#EEEEEE</code> als Farbfläche (Kachel, Liste, große Vorschau). Farbwähler und Design-Tools kopieren den Wert oft ohne Raute. Erkannt werden genau 6 Stellen mit mindestens einem Buchstaben A–F. Reine Zahlen wie ein 2FA-Code <code>482913</code> und 8-stellige Kennungen wie <code>c41701f8</code> bleiben Text, Werte mit Durchsichtigkeit brauchen weiter das <code>#</code>.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.56.0/Gnotchi-0.56.0.zip" length="14537921" type="application/octet-stream" sparkle:edSignature="m5TnH+7qloFGPTdmqXzMDGVtBoVQsVI+piI6Ot3sKFWch+LLBgq1DFRU02OwkIUiPDDC+e22X7mft1f6DJJSAQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: 3eal0WZLBp1KZuZ5c3u+W2M1H8I0hfOLGESEYDU1mewXp2fhTX/dGm9+mAU5GQSqFNIq2C7m6WuSPUK0k/9aAw==
-length: 1478
+edSignature: 94q0Dc9VX4czKVYTqi154081FaQM56ra9MgYM0TvQAZwT/jnyxsb51uwpgSNRzFtuNpS2FDQ764wdmuuHvd6AQ==
+length: 1726
 -->
