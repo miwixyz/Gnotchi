@@ -16,7 +16,7 @@ GATE_TOLERATED="com.apple.application-identifier com.apple.developer.team-identi
 
 # Erlaubte Berechtigungen je eingebettetem Teil (Pfad relativ zur App). Alles, was hier nicht steht,
 # darf KEINE haben (Adapter-Framework und Test-Programm laufen unter /usr/bin/perl).
-# Sparkle: gemessen 18.10. an Sparkle 2.10.0, wie es ausgeliefert wird (Release-Build, vor dem
+# Sparkle: gemessen 18.10. an Sparkle 2.10.0, erneut 02.12. an 2.10.1 (Release 0.55.1, Gate grün), wie es ausgeliefert wird (Release-Build, vor dem
 # Signieren): Downloader.xpc, Installer.xpc, Updater.app ohne; Autoupdate nur
 # com.apple.application-identifier (ohnehin geduldet). Neue Sparkle-Fassung → neu messen, hier
 # eintragen.
