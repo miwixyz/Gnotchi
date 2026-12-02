@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.57.0</title>
-            <pubDate>Wed, 02 Dec 2026 20:58:11 +0100</pubDate>
+            <title>0.58.0</title>
+            <pubDate>Wed, 02 Dec 2026 21:14:59 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>355</sparkle:version>
-            <sparkle:shortVersionString>0.57.0</sparkle:shortVersionString>
+            <sparkle:version>358</sparkle:version>
+            <sparkle:shortVersionString>0.58.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>webwlr auf dem Stream Deck.</b> In der App-Auswahl der Gnotchi-Tasten steht jetzt auch webwlr. Wie bei Search gehen Lautstärke, Stumm und Umleiten; Play/Pause nur, solange webwlr gerade spielt.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.57.0/Gnotchi-0.57.0.zip" length="14537998" type="application/octet-stream" sparkle:edSignature="7I1Liw1q590apP7eUbR8frdMqkkzXZBDrqj+HP8ipsQl6P3polrXpMc4ZMhJt3ns+o4PMqx67HwbejOQus5WCw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Schrittweite am Drehregler.</b> Für „App-Lautstärke“ auf einem Drehregler wählst du in der Stream-Deck-App unter „Schritt“, wie stark eine Raste die Lautstärke ändert: Fein (2 %, wie bisher und Voreinstellung), Mittel (5 %) oder Stark (10 %). Einstellbar je Regler. Nach dem Update das Plugin einmal neu installieren.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.58.0/Gnotchi-0.58.0.zip" length="14539034" type="application/octet-stream" sparkle:edSignature="Sv5d08edkMGd66He0+Fo7mZ+GXe8b/10WMB99+55AMtFp+mtTtFEk9SDw1cuzb5UrKn8hh5SYksW7Sovp3/2BQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: dL6BztY5vzBYbmnkdyP4fBz50Rz/ljBY/Crlw1WzEwz4iAomE2lSz8Lw4vb2wzU/1s6yOA/MQVYSR0oZQgytDg==
-length: 1414
+edSignature: sbqJKP+Zsfv3PoZagevZCkTreN7R/6V7a7TWY15UCn1BiMIav3BIbj1B/mhEjnEdy6RGyIIxPp78E64e5gnrAg==
+length: 1550
 -->
