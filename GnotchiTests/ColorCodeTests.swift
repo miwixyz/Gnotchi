@@ -11,6 +11,16 @@ final class ColorCodeTests: XCTestCase {
         XCTAssertEqual(ColorCode.parse("#0008")?.hex, "#000000")
     }
 
+    /// Ohne Raute (Wunsch 02.12.): nur 6 Stellen, mindestens ein Buchstabe A–F.
+    func testBareHex() {
+        XCTAssertEqual(ColorCode.parse("E50914")?.hex, "#E50914")
+        XCTAssertEqual(ColorCode.parse("eeeeee\n")?.hex, "#EEEEEE")
+        // 8 Stellen ohne # = kurze Commit-Kennung im Vault, keine Farbe.
+        for s in ["c41701f8", "FEBF1480", "482913", "20261202", "FFF", "E5091", "E509140", "GGGGGG", "E5 09 14"] {
+            XCTAssertNil(ColorCode.parse(s), s)
+        }
+    }
+
     func testFunctionalForms() {
         XCTAssertEqual(ColorCode.parse("rgb(229, 9, 20)")?.hex, "#E50914")
         XCTAssertEqual(ColorCode.parse("rgb(229 9 20)")?.hex, "#E50914", "CSS-4-Schreibweise")
@@ -30,7 +40,6 @@ final class ColorCodeTests: XCTestCase {
             "rgb(1, 2)",
             "hsl(400, 10%, 10%)",
             "rgb(1, 2, 3, 4, 5)",
-            "E50914",                      // ohne #
             "#hashtag",
             String(repeating: "#FFF", count: 40),
         ]

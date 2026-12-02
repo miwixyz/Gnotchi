@@ -3,6 +3,7 @@ import Foundation
 /// Farbcode in einer Kopie erkennen (0.14.0, specs/2026-10-26-gnotchi-0.14.0-kartenbild.md). Rein, getestet.
 ///
 /// Nur wenn die **ganze** Kopie (nach Trimmen) ein Farbcode ist: `#RGB`, `#RGBA`, `#RRGGBB`, `#RRGGBBAA`,
+/// `RRGGBB` ohne Raute (mit mindestens einem Buchstaben A–F),
 /// `rgb(…)`, `rgba(…)`, `hsl(…)`, `hsla(…)`. Höchstens 64 Zeichen, verankerte einfache Muster (Fremdtext).
 struct ColorCode: Equatable {
     /// Komponenten 0…1.
@@ -27,12 +28,21 @@ struct ColorCode: Equatable {
         let s = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         guard !s.isEmpty, s.count <= maxLength else { return nil }
         if s.hasPrefix("#") { return hex(String(s.dropFirst())) }
+        if let bare = bareHex(s) { return bare }
         if let args = arguments(s, names: ["rgba", "rgb"]) { return rgb(args) }
         if let args = arguments(s, names: ["hsla", "hsl"]) { return hsl(args) }
         return nil
     }
 
     // MARK: - Intern
+
+    /// Hex ohne `#` (Wunsch Michael 02.12.: aus Farbwählern/Design-Tools oft ohne Raute kopiert). Nur 6 Stellen und
+    /// mindestens ein Buchstabe A–F – reine Ziffern (2FA-Codes, PINs) bleiben Text. Keine 8 Stellen: kurze
+    /// Commit-Kennungen im Vault sind 8 Zeichen (`c41701f8`, gemessen 02.12.) und wären sonst eine Farbe.
+    private static func bareHex(_ s: String) -> ColorCode? {
+        guard s.count == 6, s.contains(where: { "abcdef".contains($0) }) else { return nil }
+        return hex(s)
+    }
 
     private static func hex(_ h: String) -> ColorCode? {
         guard [3, 4, 6, 8].contains(h.count), h.allSatisfy(\.isHexDigit) else { return nil }
