@@ -2,9 +2,15 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unveröffentlicht]
+## [0.55.1] — 2026-12-02
+
+Wartungs-Release: Der Baustein für Updates (Sparkle) ist auf Version 2.10.1 aktualisiert.
+
+### Behoben
+- In seltenen Fällen konnte ein Update zu früh installiert werden, wenn der Ordner mit dem Update Umlaute im Namen hatte. Der Fehler lag in Sparkle und ist dort behoben.
 
 ### Intern
+- Sparkle 2.10.0 → 2.10.1 (`project.yml`, `Package.resolved`).
 - Mixer schreibt ins Protokoll, wenn ein Regler je App aufgebaut wird und wenn nicht, mit Grund (keine Freigabe, Aufbau gescheitert mit Code, zu viele Regler, App spielt nicht mehr, Regler abgelehnt). Vorher stand ein gescheiterter Aufbau nur als Hinweis unter der Zeile. Anlass: Michael 01.12., „Die Lautstärkeregler gehen gerade gar nicht mehr“, ohne Spur im Protokoll.
 
 ## [0.55.0] — 2026-12-01
