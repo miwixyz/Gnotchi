@@ -17,6 +17,26 @@ enum DeckWire {
     nonisolated static let maxCommandBytes = 512
     nonisolated static let maxWatched = 8
     nonisolated static let maxDelta = 20
+
+    /// Schrittweite der App-Lautstärke je Raste am Drehregler (0.58, Michael 02.12.: Fein 2 %, Mittel 5 %, Stark 10 %).
+    /// Einstellung je Regler (`dial`); Unbekanntes → Fein, wie vor 0.58.
+    enum DialStep: String, Sendable, CaseIterable {
+        case fine, medium, strong
+        var percent: Int {
+            switch self {
+            case .fine: 2
+            case .medium: 5
+            case .strong: 10
+            }
+        }
+        nonisolated static func from(_ setting: Any?) -> DialStep { (setting as? String).flatMap(DialStep.init(rawValue:)) ?? .fine }
+    }
+
+    /// Lautstärke-Änderung für `ticks` Rasten, auf ±`maxDelta` begrenzt (mehr nimmt Gnotchi nicht an).
+    nonisolated static func dialDelta(ticks: Int, step: DialStep) -> Int {
+        let t = min(maxDelta, max(-maxDelta, ticks))   // erst begrenzen: kein Überlauf bei absurden Werten
+        return min(maxDelta, max(-maxDelta, t * step.percent))
+    }
     nonisolated static let maxTextChars = 200
     /// Höchstens so viele Befehle je Sekunde (M4: normal gedreht bis 9 Ereignisse/s).
     nonisolated static let maxPerSecond = 50

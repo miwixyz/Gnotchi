@@ -118,7 +118,7 @@ Mit einem Elgato Stream Deck steuerst du Lautstärke, Wiedergabe und Lautspreche
 3. Stream Deck bietet beim Installieren das fertige Profil **„Gnotchi“** an (Stream Deck + und Neo), mit allen Funktionen. Oder du ziehst die Aktionen aus der Gruppe **„Gnotchi“** selbst auf Regler oder Tasten und wählst rechts die App.
 
 **App-Lautstärke** (Regler oder Taste)
-- Drehen: lauter oder leiser
+- Drehen: lauter oder leiser. Wie stark, stellst du je Regler in der Stream-Deck-App unter „Schritt“ ein: Fein (2 % je Raste, Voreinstellung), Mittel (5 %) oder Stark (10 %), ab 0.58.
 - Drücken: stumm, noch einmal drücken: alte Lautstärke zurück
 - Gedrückt halten und drehen: nächster (rechts) oder vorheriger Titel (links)
 - Auf die Leiste tippen: Play/Pause

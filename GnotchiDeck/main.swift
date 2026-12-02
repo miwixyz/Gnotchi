@@ -50,6 +50,8 @@ struct DeckAction {
     var preview: String?
     /// „App-Lautstärke“ auf einer Taste (alle Stream Decks ohne Regler, Michael 17.11.): Stumm, Lauter oder Leiser.
     var keyStep: KeyStep = .mute
+    /// „App-Lautstärke“ auf einem Drehregler: Fein, Mittel oder Stark je Raste (0.58).
+    var dialStep: DeckWire.DialStep = .fine
     /// „Ausgabe“/„Mikrofon“: festes Gerät (UID) und sein zuletzt bekannter Name; nil = jeder Druck schaltet zum nächsten Gerät.
     var device: String?
     var deviceName: String?
@@ -198,6 +200,7 @@ final class Plugin {
             a.app = app
             a.what = what
             a.keyStep = keyStep
+            a.dialStep = DeckWire.DialStep.from(settings["dial"])
             (a.device, a.deviceName) = DeviceKey.fixed(settings)
             (a.feature, a.act) = Self.featureSettings(settings)
             a.lastFeedback = [:]
@@ -238,7 +241,7 @@ final class Plugin {
                 if let what = gesture { gnotchi.send(.play(app: a.app, what: what)) }
                 return
             }
-            gnotchi.send(.gain(app: a.app, delta: min(DeckWire.maxDelta, max(-DeckWire.maxDelta, ticks * 2))))
+            gnotchi.send(.gain(app: a.app, delta: DeckWire.dialDelta(ticks: ticks, step: a.dialStep)))
         case "dialDown":
             guard let ctx else { return }
             skippedWhilePressed.remove(ctx)

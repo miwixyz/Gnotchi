@@ -81,6 +81,24 @@ final class DeckTests: XCTestCase {
         XCTAssertTrue(DeckWire.choices.allSatisfy { DeckWire.isValidApp($0.id) })
     }
 
+    /// 0.58: Schrittweite am Drehregler (Michael 02.12.: Fein 2 %, Mittel 5 %, Stark 10 %).
+    func testDialStep() {
+        XCTAssertEqual(DeckWire.DialStep.allCases.map(\.percent), [2, 5, 10])
+        XCTAssertEqual(DeckWire.DialStep.from(nil), .fine, "ohne Einstellung wie vor 0.58")
+        XCTAssertEqual(DeckWire.DialStep.from("strong"), .strong)
+        XCTAssertEqual(DeckWire.DialStep.from("STRONG"), .fine, "Unbekanntes → Fein")
+        XCTAssertEqual(DeckWire.DialStep.from(10), .fine)
+        XCTAssertEqual(DeckWire.dialDelta(ticks: 1, step: .fine), 2)
+        XCTAssertEqual(DeckWire.dialDelta(ticks: -1, step: .medium), -5)
+        XCTAssertEqual(DeckWire.dialDelta(ticks: 2, step: .strong), 20)
+        XCTAssertEqual(DeckWire.dialDelta(ticks: 3, step: .strong), DeckWire.maxDelta, "begrenzt")
+        XCTAssertEqual(DeckWire.dialDelta(ticks: Int.min, step: .strong), -DeckWire.maxDelta, "kein Überlauf")
+        // Aus 100 % heraus (Einrasten ±3): Mittel und Stark kommen direkt weg, Fein über den Sprung auf 104.
+        XCTAssertEqual(DeckController.nextTapPercent(100, delta: DeckWire.dialDelta(ticks: 1, step: .medium)), 105)
+        XCTAssertEqual(DeckController.nextTapPercent(100, delta: DeckWire.dialDelta(ticks: -1, step: .strong)), 90)
+        XCTAssertEqual(DeckController.nextTapPercent(100, delta: DeckWire.dialDelta(ticks: 1, step: .fine)), 104)
+    }
+
     // MARK: Gemerkte Lautstärken
 
     func testMemoryValidation() {

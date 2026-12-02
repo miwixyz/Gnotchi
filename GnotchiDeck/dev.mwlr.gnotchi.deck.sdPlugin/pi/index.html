@@ -73,12 +73,20 @@
       <option value="down">Leiser (−5 %)</option>
     </select>
   </div>
+  <div class="row hidden" id="dialRow"><label for="dial">Schritt</label>
+    <select id="dial">
+      <option value="fine">Fein (2 % je Raste)</option>
+      <option value="medium">Mittel (5 % je Raste)</option>
+      <option value="strong">Stark (10 % je Raste)</option>
+    </select>
+  </div>
   <p id="hint">Browser lassen sich nur steuern, solange sie gerade spielen. Für die Lautstärke von Browsern muss in Gnotchi „Lautstärke je App“ an sein.</p>
 <script>
   let socket = null, uuid = null, settings = {};
   const allowedApps = Array.from(document.querySelectorAll('#app option')).map(o => o.value);
   const allowedWhat = ['toggle', 'next', 'previous'];
   const allowedKey = ['mute', 'up', 'down'];
+  const allowedDial = ['fine', 'medium', 'strong'];
   const allowedFeatures = Array.from(document.querySelectorAll('#feature option')).map(o => o.value);
   const allowedAct = ['open', 'toggle', 'faster', 'slower'];
   let featureAction = false;
@@ -116,7 +124,7 @@
 
   function save() {
     settings = { app: document.getElementById('app').value, what: document.getElementById('what').value,
-                 key: document.getElementById('key').value };
+                 key: document.getElementById('key').value, dial: document.getElementById('dial').value };
     if (featureAction) {
       syncAct();
       settings = { feature: document.getElementById('feature').value, act: document.getElementById('act').value };
@@ -145,6 +153,10 @@
     // „App-Lautstärke“ auf einer Taste (Stream Deck ohne Regler): Stumm, Lauter oder Leiser.
     const onKey = action.payload && action.payload.controller === 'Keypad';
     if (action.action === 'dev.mwlr.gnotchi.deck.volume' && onKey) document.getElementById('keyRow').classList.remove('hidden');
+    // „App-Lautstärke“ auf einem Drehregler: Schrittweite je Raste (0.58).
+    document.getElementById('dial').value = allowedDial.includes(s.dial) ? s.dial : 'fine';
+    const onEncoder = action.payload && action.payload.controller === 'Encoder';
+    if (action.action === 'dev.mwlr.gnotchi.deck.volume' && onEncoder) document.getElementById('dialRow').classList.remove('hidden');
     featureAction = action.action === 'dev.mwlr.gnotchi.deck.feature';
     if (featureAction) {
       document.getElementById('feature').value = allowedFeatures.includes(s.feature) ? s.feature : 'timer';
@@ -179,6 +191,7 @@
   document.getElementById('app').addEventListener('change', save);
   document.getElementById('what').addEventListener('change', save);
   document.getElementById('key').addEventListener('change', save);
+  document.getElementById('dial').addEventListener('change', save);
   document.getElementById('device').addEventListener('change', save);
   document.getElementById('feature').addEventListener('change', save);
   document.getElementById('act').addEventListener('change', save);
