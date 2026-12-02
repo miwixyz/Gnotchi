@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unreleased]
+
+### Hinzugefügt
+- **webwlr auf dem Stream Deck.** In der App-Auswahl der Gnotchi-Tasten steht jetzt auch webwlr. Wie bei Search gehen Lautstärke, Stumm und Umleiten; Play/Pause nur, solange webwlr gerade spielt.
+
 ## [0.56.0] — 2026-12-02
 
 ### Geändert
