@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unreleased]
+## [0.56.0] — 2026-12-02
 
 ### Geändert
 - **Farbwerte ohne # werden erkannt.** Ein kopierter Hexwert wie `EEEEEE` oder `FEBF14` erscheint jetzt wie `#EEEEEE` als Farbfläche (Kachel, Liste, große Vorschau). Farbwähler und Design-Tools kopieren den Wert oft ohne Raute. Erkannt werden genau 6 Stellen mit mindestens einem Buchstaben A–F. Reine Zahlen wie ein 2FA-Code `482913` und 8-stellige Kennungen wie `c41701f8` bleiben Text, Werte mit Durchsichtigkeit brauchen weiter das `#`.

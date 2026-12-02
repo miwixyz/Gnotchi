@@ -2029,3 +2029,7 @@ Erweitert Punkt 10 von Helium auf Chrome, Edge, Helium und Safari. Code: `DeckBr
 ### G55-Nachtrag – Mixer setzt bei fremden Geräteänderungen nicht mehr zurück (0.55, 2026-12-01)
 - Vorher: jede Änderung von `kAudioHardwarePropertyDevices` → alle Taps abgebaut. Jetzt: nur, wenn ein Gerät eines laufenden Taps (Abgriff oder Umleitziel) in der frischen Liste fehlt (`AppTapEngine.lostDevice`); Wechsel der Standard-Ausgabe weiter sofort. Schutz „nie stumm hängen“ bleibt: Fehlt das Gerät, wird abgebaut; liefert die Geräteabfrage nichts, gilt das als „fehlt“.
 
+### Nachtrag 0.14 – Farbcode ohne Raute (0.56, 2026-12-02)
+- `ColorCode.bareHex`: Fremdtext aus der Zwischenablage, weiter nach Trimmen ≤ 64 Zeichen; genau 6 Hex-Stellen mit mindestens einem Buchstaben A–F, jede Stelle per `isHexDigit` + `UInt8(radix: 16)` (breite Unicode-Ziffern → keine Farbe). Keine neue Fläche: kein Netz, keine Berechtigung, keine Datenhaltung; erkannte Geheimnisse bleiben verdeckt (Farbe nur für nicht verdeckte Einträge).
+- **Gemessen 02.12. (Mac mini):** `ColorCodeTests.testBareHex`, `make test` 1057 grün. `/code-audit` 02.12.: ein Fund (8-stellige Commit-Kennungen wie `c41701f8` als Farbe) behoben, Werkzeuge sauber.
+
