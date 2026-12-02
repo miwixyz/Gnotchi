@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unreleased]
+## [0.58.0] — 2026-12-02
 
 ### Hinzugefügt
 - **Schrittweite am Drehregler.** Für „App-Lautstärke“ auf einem Drehregler wählst du in der Stream-Deck-App unter „Schritt“, wie stark eine Raste die Lautstärke ändert: Fein (2 %, wie bisher und Voreinstellung), Mittel (5 %) oder Stark (10 %). Einstellbar je Regler. Nach dem Update das Plugin einmal neu installieren.

@@ -69,7 +69,7 @@ Freigabe nicht und fragt nie danach.
   ([G55](docs/SECURE-DESIGN.md)). Seit 0.35 merkt sich Gnotchi den Wert je App und stellt ihn wieder ein, sobald die App
   erneut Ton ausgibt (nie Werte bis 5 %).
 - **Stream Deck (0.35, ab Werk aus):** Eigenes Plugin für Elgatos Stream Deck, auf jedem Modell mit Tasten (ab 0.36 auch
-  Lautstärke per Taste: Stumm, Lauter, Leiser). Regler „App-Lautstärke“: drehen = Lautstärke,
+  Lautstärke per Taste: Stumm, Lauter, Leiser). Regler „App-Lautstärke“: drehen = Lautstärke (ab 0.58 je Regler Fein 2 %, Mittel 5 % oder Stark 10 % je Raste),
   drücken = stumm, gedrückt drehen = Titel vor/zurück, auf die Leiste tippen = Play/Pause; die Leiste zeigt den Titel als
   Lauftext. Taste „Wiedergabe“: Play/Pause, Weiter, Zurück. Je Aktion eine App (Spotify, Musik, Safari, Chrome, Helium, Edge,
   Search, webwlr, Teams, gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
