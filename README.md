@@ -72,7 +72,7 @@ Freigabe nicht und fragt nie danach.
   Lautstärke per Taste: Stumm, Lauter, Leiser). Regler „App-Lautstärke“: drehen = Lautstärke,
   drücken = stumm, gedrückt drehen = Titel vor/zurück, auf die Leiste tippen = Play/Pause; die Leiste zeigt den Titel als
   Lauftext. Taste „Wiedergabe“: Play/Pause, Weiter, Zurück. Je Aktion eine App (Spotify, Musik, Safari, Chrome, Helium, Edge,
-  Search, gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
+  Search, webwlr, Teams, gerade spielend). Gnotchi nimmt Befehle nur vom eigenen, signierten Plugin an, gestartet von Elgatos Stream Deck
   ([G59](docs/SECURE-DESIGN.md)). Ab 0.37.1 einheitliche Symbole: dunkles Glas, weiße Linien, warmes Leuchten.
 - **Gnotchi-Funktion am Stream Deck (0.55):** Jede Taste der Insel als Stream-Deck-Taste oder Regler: Timer, Wach bleiben,
   Spiegel, Wetter, Ablage, Zwischenablage, Neuer Eintrag, Mixer, Mikrofon stumm, Bildschirmfoto, Geschwindigkeitstest, Terminal,

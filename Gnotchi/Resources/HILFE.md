@@ -123,6 +123,7 @@ Mit einem Elgato Stream Deck steuerst du Lautstärke, Wiedergabe und Lautspreche
 - Gedrückt halten und drehen: nächster (rechts) oder vorheriger Titel (links)
 - Auf die Leiste tippen: Play/Pause
 - Die Leiste zeigt App, Prozent und den laufenden Titel; lange Titel laufen durch.
+- Wählbare Apps: Gerade spielend, Spotify, Musik, Podcasts, Safari, Chrome, Helium, Edge, Search, webwlr (ab 0.57) und Teams. Nach einem Gnotchi-Update das Plugin einmal neu installieren, sonst fehlen neue Apps in der Auswahl.
 - Auf einer **Taste** (jedes Stream Deck): rechts unter „Taste“ Stumm, Lauter oder Leiser wählen; je Druck 5 %.
 
 **Wiedergabe** (Taste): Play/Pause, Weiter oder Zurück, je Taste einstellbar.
