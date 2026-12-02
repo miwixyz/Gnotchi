@@ -412,7 +412,10 @@ final class MixerModel {
     /// Regler je App (Stufe 2): `percent` 0…200, 100 = kein Tap. Nur mit eingeschalteter Einstellung und für Apps auf genau einem Gerät.
     /// `remember: false` für Stummschalten am Stream Deck: Stumm wird nie gemerkt.
     func setAppGain(_ row: MixerAppRow, percent: Int, remember shouldRemember: Bool = true) {
-        guard appVolumeEnabled, row.canTap, let uid = row.deviceUID else { return }
+        guard appVolumeEnabled, row.canTap, let uid = row.deviceUID else {
+            // Nie still (01.12.2026): Grund ins Protokoll, nur Zahlen (G8).
+            return Self.log.notice("Regler abgelehnt: je App \(self.appVolumeEnabled, privacy: .public), Prozesse \(row.processes.count, privacy: .public), Geräte \(row.devices.count, privacy: .public), UID \(row.deviceUID != nil, privacy: .public)")
+        }
         touch()
         let snapped = MixerRows.snap(percent)   // nahe 100 %: genau 100 %, dann gibt es keinen Tap
         engine.setGain(Float(snapped) / 100, for: target(row, uid))

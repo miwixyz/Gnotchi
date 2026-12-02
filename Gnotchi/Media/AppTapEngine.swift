@@ -115,30 +115,39 @@ final class AppTapEngine {
     func setGain(_ raw: Float, for target: Target) {
         let g = TapMixer.clamp(raw)
         guard TapMixer.needsTap(g) || target.isRouted else { release(target.appID); failures[target.appID] = nil; return }
-        guard !target.processes.isEmpty else { release(target.appID); failures[target.appID] = .noTarget; return }
+        guard !target.processes.isEmpty else { release(target.appID); fail(target.appID, .noTarget); return }
         if let l = live[target.appID], l.target == target {
             l.cell.set(g)
             gains[target.appID] = g
             return
         }
         release(target.appID)   // Ziel hat sich geändert (Prozesse, Gerät): neu aufbauen
-        guard live.count < Self.maxTaps else { failures[target.appID] = .tooMany; return }
+        guard live.count < Self.maxTaps else { fail(target.appID, .tooMany); return }
         lastOwnChange = Date()
         switch Self.build(target, gain: g) {
         case .success(let l):
             live[target.appID] = l
             gains[target.appID] = g
             failures[target.appID] = nil
+            Self.log.notice("Regler aufgebaut: \(Int((g * 100).rounded()), privacy: .public) %, \(target.processes.count, privacy: .public) Prozesse, umgeleitet \(target.isRouted, privacy: .public)")
             watch(target.appID, l)
             // Ohne Beobachter für Gerätewechsel gäbe es keinen Schutz vor stumm hängenden Apps: dann lieber gar kein Tap.
             guard startListeners() else {
                 release(target.appID)
-                failures[target.appID] = .setup(-1)
+                fail(target.appID, .setup(-1))
                 return
             }
         case .failure(let f):
-            failures[target.appID] = f
+            fail(target.appID, f)
         }
+    }
+
+    /// Messpunkt (01.12.2026, Michael: „Die Lautstärkeregler gehen gar nicht mehr“): Bis dahin stand ein gescheiterter Aufbau nur
+    /// als Hinweis unter der Zeile, nie im Protokoll. Nur Grund und Zahl, keine App-Namen (G8); nur bei neuem Grund, damit Ziehen
+    /// am Regler das Protokoll nicht flutet.
+    private func fail(_ appID: String, _ f: Failure) {
+        if failures[appID] != f { Self.log.error("Regler nicht aufgebaut: \(String(describing: f), privacy: .public)") }
+        failures[appID] = f
     }
 
     func release(_ appID: String) {
