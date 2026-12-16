@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.58.0</title>
-            <pubDate>Wed, 02 Dec 2026 21:14:59 +0100</pubDate>
+            <title>0.59.0</title>
+            <pubDate>Wed, 16 Dec 2026 12:56:41 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>358</sparkle:version>
-            <sparkle:shortVersionString>0.58.0</sparkle:shortVersionString>
+            <sparkle:version>360</sparkle:version>
+            <sparkle:shortVersionString>0.59.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Schrittweite am Drehregler.</b> Für „App-Lautstärke“ auf einem Drehregler wählst du in der Stream-Deck-App unter „Schritt“, wie stark eine Raste die Lautstärke ändert: Fein (2 %, wie bisher und Voreinstellung), Mittel (5 %) oder Stark (10 %). Einstellbar je Regler. Nach dem Update das Plugin einmal neu installieren.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.58.0/Gnotchi-0.58.0.zip" length="14539034" type="application/octet-stream" sparkle:edSignature="Sv5d08edkMGd66He0+Fo7mZ+GXe8b/10WMB99+55AMtFp+mtTtFEk9SDw1cuzb5UrKn8hh5SYksW7Sovp3/2BQ=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Klang.</b> Fünf Regler für die Musik, die gerade in der Insel läuft (Spotify, Musik, YouTube im Browser …): <b>Bass, Wärme, Stimme, Helligkeit</b> und <b>Impact</b> (breiter, druckvoller, lauter). Eine Kurve zeigt, was du gerade veränderst. Ein Begrenzer hält jeden Ton unter −1 dBFS, damit nichts übersteuert. Wechselt die Musik-App, wandert der Klang mit, auch nach einem Gerätewechsel. Einschalten unter Einstellungen → Audio → „Klang“, danach die neue Taste „Klang“ rechts an der großen Insel. Ab Werk aus. Braucht dieselbe Freigabe „Aufnahme von Bildschirm &amp; Systemaudio“ wie der Regler je App; der Ton bleibt im Arbeitsspeicher. Farbe der Kurve wählbar. Auch am Stream Deck unter „Gnotchi-Funktion“ (Plugin einmal neu installieren).</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.59.0/Gnotchi-0.59.0.zip" length="14601897" type="application/octet-stream" sparkle:edSignature="aSMUrHlAbhgcVoijxk9CtCd1cZ3OOsOfnfNXAsnwEI6lvDFfmQjznWCdR84t/a2b97Z+0M8yzMW9W3yFXh3jBg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: sbqJKP+Zsfv3PoZagevZCkTreN7R/6V7a7TWY15UCn1BiMIav3BIbj1B/mhEjnEdy6RGyIIxPp78E64e5gnrAg==
-length: 1550
+edSignature: i/IVWmNbn9e65xSXZHYmxjO9ic9rVaYRSq/JTQLvc65RijAh7dNNph+hnHjRcGrTWXFIF52ljsZ67752nsMSCA==
+length: 1996
 -->
