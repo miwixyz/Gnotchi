@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unreleased]
+## [0.60.1] — 2026-12-16
 
 ### Geändert
 - **Freigabe-Name ab macOS 27.3.** Einstellungen, Insel-Hinweis und Hilfe nennen die Liste „Umgehen von Schutzfunktionen für System und Apps“ (bis 27.2 „Gerätesteuerung und Datenzugriff“). Die Hilfe rät, dem Hilfsprogramm „Schutzfunktionen des Systems umgehen“ zu geben statt nur einzelne Apps.
