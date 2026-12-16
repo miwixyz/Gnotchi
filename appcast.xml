@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.59.0</title>
-            <pubDate>Wed, 16 Dec 2026 12:56:41 +0100</pubDate>
+            <title>0.60.0</title>
+            <pubDate>Wed, 16 Dec 2026 16:04:22 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>360</sparkle:version>
-            <sparkle:shortVersionString>0.59.0</sparkle:shortVersionString>
+            <sparkle:version>362</sparkle:version>
+            <sparkle:shortVersionString>0.60.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Klang.</b> Fünf Regler für die Musik, die gerade in der Insel läuft (Spotify, Musik, YouTube im Browser …): <b>Bass, Wärme, Stimme, Helligkeit</b> und <b>Impact</b> (breiter, druckvoller, lauter). Eine Kurve zeigt, was du gerade veränderst. Ein Begrenzer hält jeden Ton unter −1 dBFS, damit nichts übersteuert. Wechselt die Musik-App, wandert der Klang mit, auch nach einem Gerätewechsel. Einschalten unter Einstellungen → Audio → „Klang“, danach die neue Taste „Klang“ rechts an der großen Insel. Ab Werk aus. Braucht dieselbe Freigabe „Aufnahme von Bildschirm &amp; Systemaudio“ wie der Regler je App; der Ton bleibt im Arbeitsspeicher. Farbe der Kurve wählbar. Auch am Stream Deck unter „Gnotchi-Funktion“ (Plugin einmal neu installieren).</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.59.0/Gnotchi-0.59.0.zip" length="14601897" type="application/octet-stream" sparkle:edSignature="aSMUrHlAbhgcVoijxk9CtCd1cZ3OOsOfnfNXAsnwEI6lvDFfmQjznWCdR84t/a2b97Z+0M8yzMW9W3yFXh3jBg=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>AirPods-Akku.</b> Verbinden sich AirPods oder andere Bluetooth-Kopfhörer, zeigt der Kopfhörer-Hinweis den Akkustand, etwa „Verbunden · L 81 % · R 82 % · Etui 31 %“. Gnotchi liest ihn nur beim Verbinden, ohne neue Freigabe, und zeigt nur aktuelle Werte. Eine neue Taste „AirPods-Akku“ an der großen Insel (und am Stream Deck) zeigt den Akku jederzeit, solange die Kopfhörer verbunden sind. Die Farbe der Werte ist wählbar. Einstellungen → Aktivitäten, ab Werk aus.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.60.0/Gnotchi-0.60.0.zip" length="14641717" type="application/octet-stream" sparkle:edSignature="chEfqxDfF0M3vws9enfRbDp/5f7FspXiOg9LOTCNsleQJG9H7dK1r9kCNR1Lf2/bvfnvTTPPouO3E/NL3zq2Bw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: i/IVWmNbn9e65xSXZHYmxjO9ic9rVaYRSq/JTQLvc65RijAh7dNNph+hnHjRcGrTWXFIF52ljsZ67752nsMSCA==
-length: 1996
+edSignature: P5YK5K0++fDa84sKdJ69kDze6+KSpsRUzZkQHJj9behEKUJvKtW8qmT81bZTMqllSzpbSIDa9//flvNAyuwaBg==
+length: 1702
 -->
