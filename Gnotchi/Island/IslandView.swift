@@ -263,7 +263,7 @@ struct IslandView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text(verbatim: n.title).font(.system(size: 13, weight: .semibold)).foregroundStyle(.white)
-                Text(verbatim: n.subtitle).font(.system(size: 11)).foregroundStyle(.secondary)
+                NoticeSubtitle(text: n.subtitle, tint: n.tint)
             }
             .lineLimit(1).truncationMode(.tail)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -662,6 +662,21 @@ extension IslandView {
         case .expanded, .message: 22
         case .notice, .live, .call, .shelfDrop: 16
         case .hidden, .compact, .wide, .band: 10
+        }
+    }
+}
+
+/// Untertitel eines Hinweises: grau, mit Farbe (AirPods-Akku, 0.60) etwas kräftiger in der gewählten Farbe.
+struct NoticeSubtitle: View {
+    let text: String
+    let tint: TeleprompterModel.TextColor?
+
+    var body: some View {
+        if let tint {
+            Text(verbatim: text).font(.system(size: 11, weight: .medium))
+                .foregroundStyle(Color(red: tint.red, green: tint.green, blue: tint.blue))
+        } else {
+            Text(verbatim: text).font(.system(size: 11)).foregroundStyle(.secondary)
         }
     }
 }

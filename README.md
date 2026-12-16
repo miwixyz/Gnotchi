@@ -186,6 +186,9 @@ Freigabe nicht und fragt nie danach.
   erscheint (ab zwei Bildschirmen, ab Werk überall, ein Bildschirm bleibt immer an).
 - **Audio-Ausgang wählen:** Oben rechts in der großen Insel sitzt das Ausgabe-Symbol. Ein Klick
   zeigt alle Ausgabegeräte; die Auswahl setzt den Ausgang von macOS (wie Systemeinstellungen → Ton).
+- **AirPods-Akku (0.60, ab Werk aus):** Beim Verbinden zeigt der Kopfhörer-Hinweis links, rechts und Etui in
+  Prozent (bzw. einen Wert bei Kopfhörern mit einem Akku), nur aktuelle Werte, ohne neue Freigabe. Taste „AirPods-Akku“
+  an der großen Insel und am Stream Deck, Farbe der Werte wählbar.
 - **Kopfhörer-Hinweis:** Wechselt der Ton auf Bluetooth-Kopfhörer oder zurück, zeigt die Insel
   3 Sekunden Gerät und „Verbunden“ bzw. „Kopfhörer getrennt“.
 - **Mikrofon und Kamera:** Solange eine App sie nutzt, sitzt ein oranger bzw. grüner Punkt an der

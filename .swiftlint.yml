@@ -87,8 +87,10 @@ custom_rules:
     # 0.6.0: auch im Hilfsprogramm (G28) – das startet gar keine Prozesse.
     included: '(Gnotchi|GnotchiMitteilungen)/.*\.swift'
     # SpeedTest.swift (G51): ein festes Systemprogramm (networkQuality), feste Argumente, keine Shell, Zeit- und Ausgabegrenze.
+    # HeadphoneBattery.swift (G70): fester Pfad /usr/sbin/system_profiler, feste Argumente und Umgebung, keine Shell,
+    # Zeit- und Ausgabegrenze, nur beim Verbinden von Kopfhörern.
     # Tests ausgenommen: BundleIntegrityTests ruft codesign für ein Probe-Bundle auf.
-    excluded: 'GnotchiTests/|Gnotchi/Media/MediaAdapter\.swift|Gnotchi/Activities/SpeedTest\.swift'
+    excluded: 'GnotchiTests/|Gnotchi/Media/MediaAdapter\.swift|Gnotchi/Activities/SpeedTest\.swift|Gnotchi/Media/HeadphoneBattery\.swift'
     excluded_match_kinds:
       - comment
       - doccomment

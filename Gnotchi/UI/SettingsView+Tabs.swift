@@ -256,6 +256,7 @@ extension SettingsView {
                 .onChange(of: prefs.headphoneNotice) { model.applyNotchSetting() }
             toggleRow("Kopfhörer-Aktivität", isOn: $prefs.headphoneActivity)
                 .onChange(of: prefs.headphoneActivity) { model.applyNotchSetting() }
+            headphoneBatteryRows
             toggleRow("Mikrofon & Kamera anzeigen", isOn: $prefs.micCamera)
                 .onChange(of: prefs.micCamera) { model.applyNotchSetting() }
             toggleRow("Tippi-Aufnahme anzeigen", isOn: $prefs.tippiRecording)
@@ -612,25 +613,30 @@ extension SettingsView {
 
     /// Farbe der Klangkurve (Dauerregel 01.12.: Gestaltung wählbar): Schnellwahl wie beim Teleprompter plus freie Farbe.
     @ViewBuilder var soundColorRow: some View {
-        row("Farbe der Kurve") {
+        colorRow("Farbe der Kurve", color: Binding(get: { prefs.soundColor }, set: { prefs.soundColor = $0 }))
+    }
+
+    /// Farbwahl wie beim Teleprompter: Schnellwahl plus freie Farbe (Dauerregel 01.12.).
+    @ViewBuilder func colorRow(_ title: String, color: Binding<TeleprompterModel.TextColor>) -> some View {
+        row(title) {
             HStack(spacing: 8) {
                 ForEach(TeleprompterModel.TextColor.presets, id: \.name) { preset in
                     Button {
-                        prefs.soundColor = preset.color
+                        color.wrappedValue = preset.color
                         model.applyNotchSetting()
                     } label: {
                         Circle().fill(Color(red: preset.color.red, green: preset.color.green, blue: preset.color.blue))
                             .frame(width: 16, height: 16)
-                            .overlay(Circle().strokeBorder(Color.primary.opacity(prefs.soundColor == preset.color ? 0.9 : 0.2),
-                                                           lineWidth: prefs.soundColor == preset.color ? 2 : 1))
+                            .overlay(Circle().strokeBorder(Color.primary.opacity(color.wrappedValue == preset.color ? 0.9 : 0.2),
+                                                           lineWidth: color.wrappedValue == preset.color ? 2 : 1))
                     }
                     .buttonStyle(.plain).help(preset.name).accessibilityLabel(preset.name)
                 }
                 ColorPicker("Eigene Farbe", selection: Binding(
-                    get: { Color(red: prefs.soundColor.red, green: prefs.soundColor.green, blue: prefs.soundColor.blue) },
+                    get: { Color(red: color.wrappedValue.red, green: color.wrappedValue.green, blue: color.wrappedValue.blue) },
                     set: { picked in
                         guard let rgb = NSColor(picked).usingColorSpace(.sRGB) else { return }
-                        prefs.soundColor = .init(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
+                        color.wrappedValue = .init(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
                         model.applyNotchSetting()
                     }), supportsOpacity: false)
                     .labelsHidden().help("Eigene Farbe")

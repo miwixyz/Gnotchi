@@ -39,6 +39,7 @@ der Maus auf der Insel, wechselt sie nicht weiter. Gibt es nur eine Aktivität, 
 
 - **Musik:** Cover und Pegel wie gewohnt. Beginnt ein neuer Titel, wird die Insel 3 Sekunden breiter und zeigt Titel und Interpret. Pausieren und Weiterspielen lösen das nicht aus.
 - **Kopfhörer:** Solange der Ton über Bluetooth läuft, zeigt die Insel ein Kopfhörer-Symbol, ohne Notch auch den Namen.
+- **AirPods-Akku (ab Werk aus):** Beim Verbinden zeigt der Kopfhörer-Hinweis links, rechts und Etui in Prozent. Die Taste „AirPods-Akku“ an der großen Insel zeigt ihn jederzeit, solange die Kopfhörer verbunden sind. Einstellungen → Aktivitäten, dort auch die Farbe der Werte.
 - **Claude:** Arbeitet eine Claude-Code-Sitzung oder wartet sie auf deine Erlaubnis, zeigt die Insel ✦ mit einem Punkt (orange arbeitet, gelb wartet), ohne Notch auch den Projektnamen. Siehe „Claude Code“.
 - **Updates:** Meldet eine App der Familie ein bereites Update, zeigt die Insel ihr Symbol, ohne Notch auch „Kalli 0.11.0 bereit“. Das bleibt so, bis das Update installiert ist. Ein Klick öffnet die App bei ihrem Update-Fenster. Gnotchi öffnet dabei nur die echte, von Michael signierte App.
 

@@ -32,6 +32,8 @@ final class Preferences {
         /// 0.4.0 Live-Aktivitäten.
         static let liveRotation = "liveRotation"
         static let headphoneActivity = "headphoneActivity"
+        static let headphoneBattery = "headphoneBattery"
+        static let headphoneBatteryColor = "headphoneBatteryColor"
         /// Familien-Apps lesen diesen Schlüssel (CFPreferences, Domäne dev.mwlr.gnotchi) – nicht umbenennen.
         static let familyUpdates = "familyUpdates"
         /// 0.5.0 Termine aus Kalli (G26).
@@ -182,6 +184,12 @@ final class Preferences {
 
     /// Solange der Ton über Bluetooth läuft, ist das eine eigene Aktivität (0.4.0). Ab Werk an.
     var headphoneActivity: Bool { didSet { defaults.set(headphoneActivity, forKey: Key.headphoneActivity) } }
+    /// AirPods-Akku im Kopfhörer-Hinweis (0.60, ab Werk aus, G70).
+    var headphoneBattery: Bool { didSet { defaults.set(headphoneBattery, forKey: Key.headphoneBattery) } }
+    var headphoneBatteryColor: TeleprompterModel.TextColor {
+        didSet { defaults.set(headphoneBatteryColor.hex, forKey: Key.headphoneBatteryColor) }
+    }
+    static let batteryColorDefault = TeleprompterModel.TextColor(hex: "#7CFC9A")!
 
     /// Updates der App-Familie in der Insel (0.4.0, G23). Ab Werk an.
     var familyUpdates: Bool { didSet { defaults.set(familyUpdates, forKey: Key.familyUpdates) } }
@@ -409,6 +417,9 @@ final class Preferences {
         tippiDevice = defaults.object(forKey: Key.tippiDevice) as? Bool ?? false
         liveRotation = defaults.object(forKey: Key.liveRotation) as? Bool ?? true
         headphoneActivity = defaults.object(forKey: Key.headphoneActivity) as? Bool ?? true
+        headphoneBattery = defaults.object(forKey: Key.headphoneBattery) as? Bool ?? false
+        headphoneBatteryColor = defaults.string(forKey: Key.headphoneBatteryColor)
+            .flatMap(TeleprompterModel.TextColor.init(hex:)) ?? Self.batteryColorDefault
         familyUpdates = defaults.object(forKey: Key.familyUpdates) as? Bool ?? true
         kalliEvents = defaults.object(forKey: Key.kalliEvents) as? Bool ?? true
         mirror = defaults.object(forKey: Key.mirror) as? Bool ?? true

@@ -13,6 +13,9 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     case mixer
     /// Klang (0.59.0, G69): Klangregler groß in der Insel. Nur sichtbar mit Schalter „Klang verbessern“.
     case sound
+    /// AirPods-Akku (0.60, G70): zeigt den Akku verbundener Bluetooth-Kopfhörer. Nur sichtbar mit Schalter
+    /// „AirPods-Akku im Kopfhörer-Hinweis“ und solange Bluetooth-Kopfhörer der Ausgang sind.
+    case battery
     case pin
     /// Neue Tasten mit Nebenwirkung (0.28.0): ab Werk aus.
     case mic, screenshot, speedtest
@@ -30,7 +33,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     var side: Side {
         switch self {
         case .timer, .awake, .mirror, .quickEntry: .left
-        case .weather, .shelf, .clipboard, .mixer, .sound: .right
+        case .weather, .shelf, .clipboard, .mixer, .sound, .battery: .right
         case .pin, .mic, .screenshot, .speedtest, .terminal, .teleprompter: .bottomLeading
         case .settings: .bottomTrailing
         }
@@ -48,6 +51,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         case .quickEntry: "Neuer Eintrag"
         case .mixer: "Mixer"
         case .sound: "Klang"
+        case .battery: "AirPods-Akku"
         case .pin: "Anheften"
         case .mic: "Mikrofon stumm"
         case .screenshot: "Bildschirmfoto"

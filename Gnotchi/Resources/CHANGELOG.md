@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.60.0] — 2026-12-16
+
+### Hinzugefügt
+- **AirPods-Akku.** Verbinden sich AirPods oder andere Bluetooth-Kopfhörer, zeigt der Kopfhörer-Hinweis den Akkustand, etwa „Verbunden · L 81 % · R 82 % · Etui 31 %“. Gnotchi liest ihn nur beim Verbinden, ohne neue Freigabe, und zeigt nur aktuelle Werte. Eine neue Taste „AirPods-Akku“ an der großen Insel (und am Stream Deck) zeigt den Akku jederzeit, solange die Kopfhörer verbunden sind. Die Farbe der Werte ist wählbar. Einstellungen → Aktivitäten, ab Werk aus.
+
 ## [0.59.0] — 2026-12-16
 
 ### Hinzugefügt

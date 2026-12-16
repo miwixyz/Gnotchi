@@ -15,6 +15,8 @@ final class ActivityModel {
         let subtitle: String
         /// Knopf im Hinweis (0.18). Nur mit Knopf ist der Hinweis anklickbar, sonst gehen Klicks durch.
         var action: NoticeAction? = nil
+        /// Farbe des Untertitels (0.60, AirPods-Akku, wählbar); nil = grau wie bisher.
+        var tint: TeleprompterModel.TextColor? = nil
     }
 
     /// Was der Knopf im Hinweis tut. Eine feste Liste statt Closure, damit `Notice` vergleichbar bleibt.
@@ -186,6 +188,12 @@ final class ActivityModel {
     var soundAvailable = false
     /// Farbe der Klangkurve (Einstellungen).
     var soundColor = Preferences.soundColorDefault
+    /// AirPods-Akku (0.60, G70): Taste verfügbar, solange Bluetooth-Kopfhörer der Ausgang sind und der Schalter an ist.
+    var batteryAvailable = false
+    /// Farbe der Akkuwerte im Hinweis.
+    var batteryColor = Preferences.batteryColorDefault
+    /// Taste „AirPods-Akku“: Akku jetzt lesen und als Hinweis zeigen (setzt der Kopfhörer-Wächter).
+    @ObservationIgnored var showBattery: (() -> Void)?
 
     // MARK: Mitteilungen und Anrufe (0.6.0, G29/G30) – Logik in ActivityModel+Notify.swift. Nie protokollieren.
 

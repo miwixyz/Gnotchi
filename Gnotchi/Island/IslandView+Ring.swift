@@ -37,6 +37,7 @@ extension IslandView {
         case .speedtest: "speedometer"
         case .terminal: "terminal"
         case .teleprompter: "scroll"
+        case .battery: "airpodspro"
         case .settings: "gearshape"
         }
     }

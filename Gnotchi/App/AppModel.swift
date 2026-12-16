@@ -89,8 +89,9 @@ final class AppModel {
         let extras = extraFeatures ?? (source == nil ? [
             // Ein Beobachter für Hinweis und Aktivität (G19: einmal angemeldet).
             NotchFeature(part: HeadphoneWatcher(activity: activity, noticeOn: { [prefs] in prefs.headphoneNotice },
-                                                activityOn: { [prefs] in prefs.headphoneActivity })) {
-                $0.headphoneNotice || $0.headphoneActivity
+                                                // swiftlint:disable:next line_length
+                                                activityOn: { [prefs] in prefs.headphoneActivity }, batteryOn: { [prefs] in prefs.headphoneBattery })) {
+                $0.headphoneNotice || $0.headphoneActivity || $0.headphoneBattery
             },
             // swiftlint:disable:next line_length
             NotchFeature(part: PrivacyMonitor(activity: activity)) { $0.micCamera || $0.meetingDuck },   // der Meeting-Leiser braucht die Mikrofon-Erkennung
@@ -189,6 +190,7 @@ final class AppModel {
         activity.playerFirst = prefs.playerFirst
         activity.soundAvailable = prefs.sound
         activity.soundColor = prefs.soundColor
+        activity.batteryColor = prefs.headphoneBatteryColor
         activity.compactControls = prefs.compactControls
         activity.ringEnabled = prefs.ring
         activity.ringOn = prefs.ringButtons
