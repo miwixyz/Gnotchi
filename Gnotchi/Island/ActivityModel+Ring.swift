@@ -20,6 +20,7 @@ extension ActivityModel {
         if openQuickEntry != nil { s.insert(.quickEntry) }
         if terminalAvailable { s.insert(.terminal) }
         if teleprompterAvailable { s.insert(.teleprompter) }
+        if soundAvailable { s.insert(.sound) }
         return s
     }
 
@@ -62,6 +63,7 @@ extension ActivityModel {
         case .pin: pinned
         case .speedtest: speedtestActive
         case .mixer: mixerActive
+        case .sound: soundActive
         case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter: false
         }
     }
@@ -74,6 +76,7 @@ extension ActivityModel {
         case .mirror: mirrorActive
         case .mic: mic.isMuted
         case .speedtest: speed.state == .running
+        case .sound: mixer.soundStatus.isActive
         case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal, .teleprompter: false
         }
     }
@@ -93,6 +96,7 @@ extension ActivityModel {
         case .mic: mic.toggle()
         case .speedtest: selectSpeedtest()
         case .mixer: selectMixer()
+        case .sound: selectSound()
         case .screenshot, .settings, .quickEntry, .terminal, .teleprompter: break   // öffnen Fenster bzw. Apps: der Controller führt sie aus
         }
     }
@@ -100,6 +104,7 @@ extension ActivityModel {
     /// Mixer groß in der Insel (G54): derselbe wie im Popover.
     func selectMixer() {
         mixerActive = true
+        soundActive = false
         speedtestActive = false
         mirrorActive = false
         timerPickerActive = false
@@ -113,6 +118,7 @@ extension ActivityModel {
     func selectSpeedtest() {
         speedtestActive = true
         mixerActive = false
+        soundActive = false
         mirrorActive = false
         timerPickerActive = false
         awakePageActive = false
@@ -120,5 +126,18 @@ extension ActivityModel {
         shelfActive = false
         clipboardActive = false
         speed.start()
+    }
+
+    /// Klang groß in der Insel (0.59.0, G69).
+    func selectSound() {
+        soundActive = true
+        mixerActive = false
+        speedtestActive = false
+        mirrorActive = false
+        timerPickerActive = false
+        awakePageActive = false
+        weatherActive = false
+        shelfActive = false
+        clipboardActive = false
     }
 }

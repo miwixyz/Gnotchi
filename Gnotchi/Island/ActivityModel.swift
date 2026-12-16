@@ -181,6 +181,11 @@ final class ActivityModel {
     /// Mixer (0.30.0) groß in der Insel: derselbe Mixer wie im Popover, eine Instanz für die ganze App (Regler je App überdauern beides).
     let mixer = MixerModel()
     var mixerActive = false { didSet { mixer.setVisible("insel", mixerActive) } }
+    /// Klang (0.59.0, G69) groß in der Insel; die Taste gibt es nur mit Schalter „Klang verbessern“.
+    var soundActive = false { didSet { if soundActive, !oldValue { Task { await mixer.applySound() } } } }
+    var soundAvailable = false
+    /// Farbe der Klangkurve (Einstellungen).
+    var soundColor = Preferences.soundColorDefault
 
     // MARK: Mitteilungen und Anrufe (0.6.0, G29/G30) – Logik in ActivityModel+Notify.swift. Nie protokollieren.
 

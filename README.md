@@ -56,6 +56,8 @@ Freigabe nicht und fragt nie danach.
   wählbar) das Mikrofon, wird **Spotify und Musik** leiser und danach wieder auf die alte Lautstärke zurückgeblendet.
   Die ursprüngliche Lautstärke bleibt gemerkt, auch über Abstürze; eigene Änderungen während des Meetings gelten.
   Braucht die Automation-Erlaubnis für Spotify bzw. Musik, die Gnotchi nie mitten im Meeting erfragt.
+- **Klang (0.59, ab Werk aus):** Bass, Wärme, Stimme, Helligkeit und Impact für die Musik-App der Insel, mit Kurve und
+  Begrenzer (−1 dBFS). Läuft über denselben Abgriff wie der Regler je App, im Arbeitsspeicher, ohne Netz.
 - **Mixer in der Insel (0.30):** Ring-Taste „Mixer“ zeigt dieselbe Ansicht groß in der Insel, in zwei Spalten (Ausgabe und Mikrofon links, Apps rechts).
 - **Warnton-Lautstärke (0.33):** Unter „Systemtöne“ im Mixer steht ein Regler für die Warntonlautstärke des Systems (wie in Systemeinstellungen → Ton), ohne neue Freigabe.
 - **Favoriten im Mixer (0.31):** Im Auswahlfeld für Ausgabe und Mikrofon setzt „Favoriten …“ je Gerät einen Stern. Favoriten stehen als Tasten direkt darunter, ein Klick schaltet um (bis zu 6 je Liste; abgesteckte Geräte fehlen in der Reihe, bleiben aber Favorit).

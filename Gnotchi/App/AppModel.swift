@@ -144,8 +144,16 @@ final class AppModel {
         // Einen Takt später, nicht im init: AppModel entsteht INNERHALB von SwiftUIs Aktualisierung der App (@State-
         // Startwert). Startet die Insel hier, zeichnet sich ihr NSHostingView mitten darin → Absturz „precondition
         // failure: setting value during update“ (24.10. im Debugger gemessen, traf auch das veröffentlichte 0.10.0).
-        DispatchQueue.main.async { [weak self] in self?.applyNotchSetting() }
+        DispatchQueue.main.async { [weak self] in self?.applyNotchSetting(); self?.watchSoundSource() }
         installQuitHandling()
+    }
+
+    /// Klang (0.59.0): Musik-App der Insel an den Mixer melden, bei jeder Änderung von „Jetzt läuft“.
+    private func watchSoundSource() {
+        mixer.setSoundSource(nowPlaying.info?.appBundleID, playing: nowPlaying.info?.isPlaying == true)
+        withObservationTracking { _ = nowPlaying.info } onChange: { [weak self] in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.watchSoundSource() } }
+        }
     }
 
     /// Beim Beenden den perl-Kindprozess und den Rückfall sauber stoppen, nicht verwaisen lassen.
@@ -179,6 +187,8 @@ final class AppModel {
         activity.setMirrorEnabled(prefs.mirror)
         activity.timerAlarmEnabled = prefs.timerAlarm
         activity.playerFirst = prefs.playerFirst
+        activity.soundAvailable = prefs.sound
+        activity.soundColor = prefs.soundColor
         activity.compactControls = prefs.compactControls
         activity.ringEnabled = prefs.ring
         activity.ringOn = prefs.ringButtons
@@ -200,6 +210,7 @@ final class AppModel {
         activity.battery.setActive(prefs.batteryIdle)
         ducker.configure(enabled: prefs.meetingDuck, percent: prefs.meetingDuckPercent, apps: Set(prefs.meetingApps))
         mixer.setAppVolumeEnabled(prefs.appVolume)
+        mixer.setSoundEnabled(prefs.sound)
         AutomationStatus.shared.refresh()   // Zwischenspeicher füllen, bevor ein Hauptthread-Aufruf ihn braucht (nie blockierend)
         let wanted = Set(features.indices.filter { features[$0].isOn(prefs) })
         guard !wanted.isEmpty else { return stopNotch() }

@@ -360,6 +360,25 @@ extension SettingsView {
                     .buttonStyle(CardButtonStyle())
             }
         }
+        // 0.59.0 Klang (G69): Klangregler für die Musik-App der Insel, über denselben Abgriff wie der Mixer. Ab Werk aus.
+        card("Klang") {
+            toggleRow("Klang verbessern (Audio-Aufnahme)", isOn: Binding(
+                get: { prefs.sound },
+                set: { on in
+                    prefs.sound = on
+                    if on { prefs.setRingButton(.sound, on: true) }   // bestehende Installationen kennen die Taste noch nicht
+                    model.applyNotchSetting()
+                }))
+            if prefs.sound {
+                toggleRow("Taste in der großen Insel", isOn: Binding(
+                    get: { prefs.isRingButtonOn(.sound) },
+                    set: { prefs.setRingButton(.sound, on: $0); model.applyNotchSetting() }))
+                soundColorRow
+            }
+            // swiftlint:disable:next line_length
+            note("Bass, Wärme, Stimme, Helligkeit und Impact für die App, deren Musik gerade in der Insel läuft (Spotify, Musik, YouTube im Browser …). Regler über die Taste „Klang“ an der großen Insel. Dafür hört Gnotchi den Ton dieser App im Arbeitsspeicher mit, wie beim Regler je App; nichts wird gespeichert oder gesendet. Braucht die Freigabe „Aufnahme von Bildschirm & Systemaudio“. Ein Begrenzer hält jeden Ton unter −1 dBFS, damit nichts übersteuert. Ab Werk aus.",
+                 symbol: "info.circle", color: FamilyTheme.textSecondary)
+        }
         // 0.35.0 Stream Deck (G59): Befehle nur vom eigenen, signierten Plugin, gestartet von Elgatos Stream Deck.
         card("Stream Deck") {
             toggleRow("Steuerung über Stream Deck", isOn: $prefs.streamDeck)
@@ -429,6 +448,10 @@ extension SettingsView {
                 }
                 if prefs.isRingButtonOn(.weather) && !prefs.weather {
                     note("Wetter ist aus: Die Taste erscheint, sobald du es weiter unten bei „Wetter“ einschaltest.",
+                         symbol: "info.circle", color: FamilyTheme.textSecondary)
+                }
+                if prefs.isRingButtonOn(.sound) && !prefs.sound {
+                    note("Klang ist aus: Die Taste erscheint, sobald du ihn im Reiter „Audio“ unter „Klang“ einschaltest.",
                          symbol: "info.circle", color: FamilyTheme.textSecondary)
                 }
                 if prefs.isRingButtonOn(.clipboard) && !prefs.clipboard {
@@ -585,5 +608,33 @@ extension SettingsView {
     var mediaApps: [(id: String, name: String)] {
         NowPlayingModel.filterApps(known: NowPlayingModel.knownPlayers, seen: model.nowPlaying.seenApps,
                                    excluded: prefs.mediaExcluded, name: AppIcons.name(for:))
+    }
+
+    /// Farbe der Klangkurve (Dauerregel 01.12.: Gestaltung wählbar): Schnellwahl wie beim Teleprompter plus freie Farbe.
+    @ViewBuilder var soundColorRow: some View {
+        row("Farbe der Kurve") {
+            HStack(spacing: 8) {
+                ForEach(TeleprompterModel.TextColor.presets, id: \.name) { preset in
+                    Button {
+                        prefs.soundColor = preset.color
+                        model.applyNotchSetting()
+                    } label: {
+                        Circle().fill(Color(red: preset.color.red, green: preset.color.green, blue: preset.color.blue))
+                            .frame(width: 16, height: 16)
+                            .overlay(Circle().strokeBorder(Color.primary.opacity(prefs.soundColor == preset.color ? 0.9 : 0.2),
+                                                           lineWidth: prefs.soundColor == preset.color ? 2 : 1))
+                    }
+                    .buttonStyle(.plain).help(preset.name).accessibilityLabel(preset.name)
+                }
+                ColorPicker("Eigene Farbe", selection: Binding(
+                    get: { Color(red: prefs.soundColor.red, green: prefs.soundColor.green, blue: prefs.soundColor.blue) },
+                    set: { picked in
+                        guard let rgb = NSColor(picked).usingColorSpace(.sRGB) else { return }
+                        prefs.soundColor = .init(red: rgb.redComponent, green: rgb.greenComponent, blue: rgb.blueComponent)
+                        model.applyNotchSetting()
+                    }), supportsOpacity: false)
+                    .labelsHidden().help("Eigene Farbe")
+            }
+        }
     }
 }

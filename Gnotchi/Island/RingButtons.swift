@@ -11,6 +11,8 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     case quickEntry
     /// Mixer groß in der Insel (0.30.0), ab Werk an.
     case mixer
+    /// Klang (0.59.0, G69): Klangregler groß in der Insel. Nur sichtbar mit Schalter „Klang verbessern“.
+    case sound
     case pin
     /// Neue Tasten mit Nebenwirkung (0.28.0): ab Werk aus.
     case mic, screenshot, speedtest
@@ -28,7 +30,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     var side: Side {
         switch self {
         case .timer, .awake, .mirror, .quickEntry: .left
-        case .weather, .shelf, .clipboard, .mixer: .right
+        case .weather, .shelf, .clipboard, .mixer, .sound: .right
         case .pin, .mic, .screenshot, .speedtest, .terminal, .teleprompter: .bottomLeading
         case .settings: .bottomTrailing
         }
@@ -45,6 +47,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         case .clipboard: "Zwischenablage"
         case .quickEntry: "Neuer Eintrag"
         case .mixer: "Mixer"
+        case .sound: "Klang"
         case .pin: "Anheften"
         case .mic: "Mikrofon stumm"
         case .screenshot: "Bildschirmfoto"

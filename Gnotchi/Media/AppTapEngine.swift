@@ -81,9 +81,11 @@ final class AppTapEngine {
         let aggID: AudioObjectID
         let proc: AudioDeviceIOProcID
         let cell: GainCell
+        /// Klang (0.59.0, G69): läuft nur bei der Klang-App, sonst durchlässig.
+        let sound: SoundCell
         let target: Target
-        init(tapID: AudioObjectID, aggID: AudioObjectID, proc: AudioDeviceIOProcID, cell: GainCell, target: Target) {
-            self.tapID = tapID; self.aggID = aggID; self.proc = proc; self.cell = cell; self.target = target
+        init(tapID: AudioObjectID, aggID: AudioObjectID, proc: AudioDeviceIOProcID, cell: GainCell, sound: SoundCell, target: Target) {
+            self.tapID = tapID; self.aggID = aggID; self.proc = proc; self.cell = cell; self.sound = sound; self.target = target
         }
     }
 
@@ -104,6 +106,46 @@ final class AppTapEngine {
     var processExists: (AudioObjectID) -> Bool = { AudioRoute.scalar($0, kAudioProcessPropertyPID) as pid_t? != nil }
 
     var hasTaps: Bool { !live.isEmpty }
+    /// Klang (0.59.0, G69): App, deren Ton gerade den Klang bekommt (nil = Klang aus). Ihr Tap lebt auch bei 100 %.
+    private(set) var soundApp: String?
+    private var soundSettings = SoundSettings.neutral
+    /// Gerätewechsel hat alle Taps abgebaut: Der Mixer baut den Klang danach neu auf.
+    var onReset: (() -> Void)?
+
+    /// Braucht dieses Ziel einen Tap? Regler ≠ 100 %, umgeleitet, oder Klang-App.
+    func keepsTap(_ g: Float, _ target: Target) -> Bool {
+        TapMixer.needsTap(g) || target.isRouted || target.appID == soundApp
+    }
+
+    /// Klang setzen. `target` nil = Klang aus. Wechselt die App, verliert die alte ihren Klang (und ihren Tap, wenn
+    /// sie ihn sonst nicht braucht); die neue bekommt einen Tap, auch bei 100 %.
+    func setSound(_ s: SoundSettings, for target: Target?) {
+        soundSettings = s.clamped()
+        let old = soundApp
+        soundApp = target?.appID
+        if let old, old != soundApp, let l = live[old] {
+            l.sound.set(soundSettings, enabled: false)
+            if !keepsTap(gains[old] ?? 1, l.target) { release(old) }
+        }
+        guard let target else { return }
+        if let l = live[target.appID], l.target == target {
+            l.sound.set(soundSettings, enabled: true)
+            return
+        }
+        setGain(gains[target.appID] ?? 1, for: target)
+    }
+
+    /// Nur neue Werte für die laufende Klang-App (Ziehen am Regler): kein Neuaufbau.
+    func updateSound(_ s: SoundSettings) {
+        soundSettings = s.clamped()
+        if let id = soundApp { live[id]?.sound.set(soundSettings, enabled: true) }
+    }
+
+    /// Läuft für diese App gerade ein Tap?
+    func isLive(_ appID: String) -> Bool { live[appID] != nil }
+
+    /// Nach „Erneut versuchen“: alten Fehler vergessen, damit der Mixer neu aufbaut.
+    func clearFailure(_ appID: String) { failures[appID] = nil }
     /// Die Prozessliste hat sich geändert, ein Tap lebt noch: Der Mixer prüft, ob die App neue Audio-Prozesse bekommen hat (Browser-Helfer).
     var onProcessListChanged: (() -> Void)?
 
@@ -114,7 +156,7 @@ final class AppTapEngine {
     /// Regler gesetzt. 100 % ohne Umleitung = kein Tap (und ein vorhandener wird zerstört).
     func setGain(_ raw: Float, for target: Target) {
         let g = TapMixer.clamp(raw)
-        guard TapMixer.needsTap(g) || target.isRouted else { release(target.appID); failures[target.appID] = nil; return }
+        guard keepsTap(g, target) else { release(target.appID); failures[target.appID] = nil; return }
         guard !target.processes.isEmpty else { release(target.appID); fail(target.appID, .noTarget); return }
         if let l = live[target.appID], l.target == target {
             l.cell.set(g)
@@ -124,7 +166,7 @@ final class AppTapEngine {
         release(target.appID)   // Ziel hat sich geändert (Prozesse, Gerät): neu aufbauen
         guard live.count < Self.maxTaps else { fail(target.appID, .tooMany); return }
         lastOwnChange = Date()
-        switch Self.build(target, gain: g) {
+        switch Self.build(target, gain: g, sound: soundSettings, soundOn: target.appID == soundApp) {
         case .success(let l):
             live[target.appID] = l
             gains[target.appID] = g
@@ -209,6 +251,7 @@ final class AppTapEngine {
         let ids = Array(live.keys)
         releaseAll()
         for id in ids { failures[id] = .reset }   // sichtbar, nicht still: Der Regler springt auf 100 %
+        onReset?()
     }
 
     /// Geräteliste geändert (01.12.2026, Michael: „Tonlautstärke ändert sich immer wieder“): Sie ändert sich tagsüber ständig,
@@ -263,7 +306,7 @@ final class AppTapEngine {
 
     // MARK: Tap bauen und zerstören
 
-    private nonisolated static func build(_ target: Target, gain: Float) -> Result<Live, Failure> {
+    private nonisolated static func build(_ target: Target, gain: Float, sound: SoundSettings, soundOn: Bool) -> Result<Live, Failure> {
         let desc = CATapDescription(__processes: target.processes.map { NSNumber(value: $0) }, andDeviceUID: target.deviceUID, withStream: 0)
         desc.name = "Gnotchi Mixer"
         desc.uuid = UUID()
@@ -290,12 +333,16 @@ final class AppTapEngine {
 
         let cell = GainCell()
         cell.set(gain)
+        let rate: Float64 = AudioRoute.scalar(aggID, kAudioDevicePropertyNominalSampleRate) ?? 48_000
+        let soundCell = SoundCell(sampleRate: rate)
+        soundCell.set(sound, enabled: soundOn)
         var proc: AudioDeviceIOProcID?
         let queue = DispatchQueue(label: "dev.mwlr.gnotchi.mixer", qos: .userInteractive)
         st = AudioDeviceCreateIOProcIDWithBlock(&proc, aggID, queue) { _, inData, _, outData, _ in
             // Echtzeit: keine Speicherzuweisung, keine Sperre, kein Protokoll. Nur kopieren und multiplizieren.
             let (g0, g1) = cell.ramp()
             TapMixer.render(input: inData, output: outData, gainStart: g0, gainEnd: g1)
+            soundCell.process(outData)
             if !cell.sawSignal, TapMixer.hasSignal(inData) { cell.noteSignal() }
         }
         guard st == noErr, let proc else {
@@ -308,7 +355,7 @@ final class AppTapEngine {
             _ = AudioHardwareDestroyProcessTap(tapID)
             return .failure(.setup(st))
         }
-        return .success(Live(tapID: tapID, aggID: aggID, proc: proc, cell: cell, target: target))
+        return .success(Live(tapID: tapID, aggID: aggID, proc: proc, cell: cell, sound: soundCell, target: target))
     }
 
     private nonisolated static func destroy(_ l: Live) {

@@ -63,13 +63,13 @@ extension ActivityModel {
     /// die (pausierte) Musik.
     enum BigContent: Equatable {
         case media, event, timer, timerPicker, awake, alarm, headphones, claude, update(FamilyApp), privacy, mirror, weather, shelf,
-             clipboard, speedtest, mixer, none
+             clipboard, speedtest, mixer, sound, none
     }
 
     nonisolated static func bigContent(current: LiveActivity?, privacy: Bool, hasMediaInfo: Bool,
                                        mirror: Bool = false, timerPicker: Bool = false, alarm: Bool = false,
                                        weather: Bool = false, shelf: Bool = false, clipboard: Bool = false,
-                                       awake: Bool = false, speedtest: Bool = false, mixer: Bool = false,
+                                       awake: Bool = false, speedtest: Bool = false, mixer: Bool = false, sound: Bool = false,
                                        idle: BigContent = .none) -> BigContent {
         if alarm { return .alarm }
         if mirror { return .mirror }
@@ -80,6 +80,7 @@ extension ActivityModel {
         if awake { return .awake }
         if speedtest { return .speedtest }
         if mixer { return .mixer }
+        if sound { return .sound }
         return switch current {
         case .event?: .event
         case .timer?: .timer
@@ -121,7 +122,7 @@ extension ActivityModel {
                                mirror: mirrorActive, timerPicker: timerPickerActive, alarm: timerAlarm,
                                weather: weatherActive && weather != nil, shelf: shelfActive && !shelfItems.isEmpty,
                                clipboard: clipboardActive && clipboard != nil, awake: awakePageActive && awake != nil,
-                               speedtest: speedtestActive, mixer: mixerActive,
+                               speedtest: speedtestActive, mixer: mixerActive, sound: soundActive,
                                idle: !shelfItems.isEmpty ? .shelf : (weather != nil ? .weather : .none))
     }
 
@@ -134,7 +135,7 @@ extension ActivityModel {
     /// Hervorgehobenes Symbol der Leiste.
     var highlightedChip: LiveActivity? {
         // swiftlint:disable:next line_length
-        if mirrorActive || timerPickerActive || awakePageActive || weatherActive || shelfActive || clipboardActive || speedtestActive || mixerActive { return nil }
+        if mirrorActive || timerPickerActive || awakePageActive || weatherActive || shelfActive || clipboardActive || speedtestActive || mixerActive || soundActive { return nil }
         if playerFirst && bigContent == .media { return playerOverlay ?? .media }
         return bigActivity
     }
@@ -159,6 +160,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
         // „Wiedergabe immer groß“: Klick auf eine andere Aktivität legt sie als Glas über den Player, erneut weg.
         if playerFirst { overlayActivity = item == .media || overlayActivity == item ? nil : item }
     }
@@ -174,6 +176,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
     }
 
     /// Wetter groß (0.7.0): nur mit einer Vorhersage.
@@ -187,6 +190,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
     }
 
     /// Kachelreihe der Ablage unter der großen Sache (Michael 22.10.: „schneller zugänglich“) – nicht, wenn die Ablage
@@ -200,6 +204,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
         weatherActive = false
         mirrorActive = false
         timerPickerActive = false
@@ -213,6 +218,7 @@ extension ActivityModel {
         clipboardActive = true
         speedtestActive = false
         mixerActive = false
+        soundActive = false
         weatherActive = false
         shelfActive = false
         mirrorActive = false
@@ -228,6 +234,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
         weatherActive = false
         shelfActive = false
         mirrorActive = false
@@ -243,6 +250,7 @@ extension ActivityModel {
         if clipboardActive { clipboardActive = false }
         if speedtestActive { speedtestActive = false }
         if mixerActive { mixerActive = false }
+        if soundActive { soundActive = false }
         if overlayActivity != nil { overlayActivity = nil }
     }
 

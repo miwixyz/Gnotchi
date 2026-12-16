@@ -97,7 +97,7 @@ enum DeckWire {
     /// jede neue Insel-Taste auch hier ankommt (Dauerregel 01.12.). Feste Liste: Das Plugin kann nur diese auslösen.
     nonisolated static let features: [(id: String, name: String)] = [
         ("timer", "Timer"), ("awake", "Wach bleiben"), ("mirror", "Spiegel"), ("weather", "Wetter"), ("shelf", "Ablage"),
-        ("clipboard", "Zwischenablage"), ("quickEntry", "Neuer Eintrag"), ("mixer", "Mixer"), ("mic", "Mikrofon stumm"),
+        ("clipboard", "Zwischenablage"), ("quickEntry", "Neuer Eintrag"), ("mixer", "Mixer"), ("sound", "Klang"), ("mic", "Mikrofon stumm"),
         ("screenshot", "Bildschirmfoto"), ("speedtest", "Geschwindigkeitstest"), ("terminal", "Terminal"),
         ("teleprompter", "Teleprompter"), ("settings", "Einstellungen"),
     ]

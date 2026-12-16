@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.59.0] — 2026-12-16
+
+### Hinzugefügt
+- **Klang.** Fünf Regler für die Musik, die gerade in der Insel läuft (Spotify, Musik, YouTube im Browser …): **Bass, Wärme, Stimme, Helligkeit** und **Impact** (breiter, druckvoller, lauter). Eine Kurve zeigt, was du gerade veränderst. Ein Begrenzer hält jeden Ton unter −1 dBFS, damit nichts übersteuert. Wechselt die Musik-App, wandert der Klang mit, auch nach einem Gerätewechsel. Einschalten unter Einstellungen → Audio → „Klang“, danach die neue Taste „Klang“ rechts an der großen Insel. Ab Werk aus. Braucht dieselbe Freigabe „Aufnahme von Bildschirm & Systemaudio“ wie der Regler je App; der Ton bleibt im Arbeitsspeicher. Farbe der Kurve wählbar. Auch am Stream Deck unter „Gnotchi-Funktion“ (Plugin einmal neu installieren).
+
 ## [0.58.0] — 2026-12-02
 
 ### Hinzugefügt

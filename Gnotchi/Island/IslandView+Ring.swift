@@ -30,6 +30,7 @@ extension IslandView {
         case .clipboard: "doc.on.clipboard"
         case .quickEntry: "plus"
         case .mixer: "slider.horizontal.3"
+        case .sound: "dial.medium"
         case .pin: activity.pinned ? "pin.fill" : "pin"
         case .mic: activity.mic.isMuted ? "mic.slash.fill" : "mic.fill"
         case .screenshot: "camera.viewfinder"

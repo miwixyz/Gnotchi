@@ -189,6 +189,7 @@ extension ActivityModel {
         clipboardActive = false
         speedtestActive = false
         mixerActive = false
+        soundActive = false
     }
 
     /// „12:34“, pausiert „‖ 12:34“.

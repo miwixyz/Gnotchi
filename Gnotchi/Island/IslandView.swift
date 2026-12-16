@@ -590,6 +590,10 @@ extension IslandView {
             MixerView(model: activity.mixer, wide: true)
                 .padding(EdgeInsets(top: (topInset ?? (state.layout.notch?.height ?? 0)) + 8, leading: 12, bottom: 12, trailing: 12))
                 .transition(.opacity)
+        case .sound:
+            SoundView(model: activity.mixer, color: activity.soundColor)
+                .padding(EdgeInsets(top: (topInset ?? (state.layout.notch?.height ?? 0)) + 8, leading: 14, bottom: 12, trailing: 14))
+                .transition(.opacity)
         case .speedtest:
             SpeedTestCard(speed: activity.speed, onAgain: { activity.speed.start() }).padding(.top, top + 6).transition(.opacity)
         case .none:

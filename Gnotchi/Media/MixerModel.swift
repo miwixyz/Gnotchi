@@ -1,3 +1,4 @@
+import AppKit
 import CoreAudio
 import OSLog
 import Foundation
@@ -112,6 +113,24 @@ final class MixerModel {
     @ObservationIgnored private var memoryListener: AppTapEngine.Listener?
     @ObservationIgnored private var memoryRefresh: Task<Void, Never>?
 
+    // MARK: Klang (0.59.0, G69)
+
+    /// Schalter „Klang verbessern“: ab Werk aus. Ohne ihn kein Tap für den Klang.
+    private(set) var soundEnabled = false
+    private(set) var sound: SoundSettings
+    /// Bundle-ID der Musik-App in der Insel; ohne Quelle bleibt die letzte.
+    private(set) var soundSource: String?
+    private(set) var soundStatus: SoundStatus = .off {
+        // Messpunkt (nie still): nur die Art des Zustands, keine App-Namen (G8).
+        didSet { if soundStatus != oldValue { Self.log.notice("Klang-Zustand: \(self.soundStatus.kind, privacy: .public)") } }
+    }
+    /// Zeile (App-Pfad), auf die der Klang zuletzt gelegt wurde.
+    @ObservationIgnored private var soundRowID: String?
+    @ObservationIgnored private var soundRetry: Task<Void, Never>?
+    /// Musik läuft laut „Jetzt läuft“, aber die App gibt noch keinen Ton aus: so oft wird nachgesehen (Spotify-Start).
+    @ObservationIgnored private var soundPlaying = false
+    @ObservationIgnored private var soundWaitTries = 0
+
     init(script: AppleScriptSource = AppleScriptSource(), engine: AppTapEngine = AppTapEngine(),
          interval: Duration = .milliseconds(1500), defaults: UserDefaults = .standard,
          alertSetter: @escaping @Sendable (Int) async -> Bool = { await SystemAlertVolume.set($0) }) {
@@ -122,10 +141,13 @@ final class MixerModel {
         let memory = MixerMemory.load(from: defaults)
         remembered = memory
         rememberedOrder = memory.keys.sorted()
+        sound = SoundSettings(stored: defaults.object(forKey: SoundSettings.key))
         self.script = script
         self.engine = engine
         self.interval = interval
         engine.onProcessListChanged = { [weak self] in Task { await self?.retargetTaps() } }
+        // Gerätewechsel (AirPods ↔ Lautsprecher): alle Taps sind weg, der Klang zieht aufs neue Gerät mit.
+        engine.onReset = { [weak self] in Task { @MainActor in self?.scheduleSound(after: .milliseconds(1500)) } }
     }
 
     /// Wer den Mixer gerade zeigt (Popover, Insel): Er fragt ab, solange mindestens einer ihn zeigt.
@@ -225,7 +247,7 @@ final class MixerModel {
         guard appVolumeEnabled, engine.hasTaps else { return }
         for row in await currentRows() where row.canTap {
             let g = engine.gain(for: row.id)
-            guard g != 1 || engine.route(for: row.id) != nil, let uid = row.deviceUID else { continue }
+            guard g != 1 || engine.route(for: row.id) != nil || row.id == engine.soundApp, let uid = row.deviceUID else { continue }
             engine.setGain(g, for: target(row, uid))   // nur bei geändertem Ziel neu gebaut
         }
         tapFailures = engine.failures
@@ -333,7 +355,10 @@ final class MixerModel {
     func setAppVolumeEnabled(_ on: Bool) {
         guard on != appVolumeEnabled else { return }
         appVolumeEnabled = on
-        if !on { releaseAll() }
+        if !on {
+            releaseAll()
+            if soundEnabled { Task { await applySound() } }   // der Klang braucht „Lautstärke je App“ nicht
+        }
         updateMemoryWatch()
         if on, !remembered.isEmpty { Task { await refresh() } }
     }
@@ -381,7 +406,7 @@ final class MixerModel {
     /// Prozessliste beobachten, solange etwas zu merken ist; nach einer Änderung zweimal nachsehen (eine neue App gibt oft erst
     /// nach einem Moment Ton aus).
     private func updateMemoryWatch() {
-        let wanted = appVolumeEnabled && !remembered.isEmpty
+        let wanted = (appVolumeEnabled && !remembered.isEmpty) || soundEnabled
         guard wanted != (memoryListener != nil) else { return }
         guard wanted else { memoryListener = nil; memoryRefresh?.cancel(); memoryRefresh = nil; return }
         let block: AudioObjectPropertyListenerBlock = { [weak self] _, _ in
@@ -398,6 +423,7 @@ final class MixerModel {
                 try? await Task.sleep(for: .seconds(delay))
                 guard !Task.isCancelled, let self else { return }
                 self.applyRemembered(await self.currentRows())
+                await self.applySound()
             }
         }
     }
@@ -494,5 +520,125 @@ private extension Optional {
     mutating func take() -> Wrapped? {
         defer { self = nil }
         return self
+    }
+}
+
+// MARK: Klang (0.59.0, specs/2026-12-16-gnotchi-klang.md, G69)
+
+extension MixerModel {
+    /// Schalter „Klang verbessern“. Aus: Klang sofort weg, der Tap endet, wenn ihn sonst nichts braucht.
+    func setSoundEnabled(_ on: Bool) {
+        guard on != soundEnabled else { return }
+        soundEnabled = on
+        if on {
+            Task { await applySound() }
+        } else {
+            soundRetry?.cancel()
+            engine.setSound(sound, for: nil)
+            soundRowID = nil
+            soundStatus = .off
+            tapFailures = engine.failures
+        }
+        updateMemoryWatch()
+    }
+
+    /// Regler bewegt: Wert speichern und in den laufenden Tap geben (kein Neuaufbau).
+    func setSound(_ s: SoundSettings) {
+        sound = s.clamped()
+        defaults.set(sound.stored, forKey: SoundSettings.key)
+        if soundEnabled { engine.updateSound(sound) }
+    }
+
+    /// Musik-App der Insel geändert oder Wiedergabe gestartet. Ohne Quelle bleibt der Klang bei der letzten App.
+    func setSoundSource(_ bundleID: String?, playing: Bool) {
+        Self.log.notice("Klang-Quelle: \(bundleID == nil ? "keine" : "gemeldet", privacy: .public), spielt \(playing, privacy: .public)")
+        guard let bundleID else { return }
+        let changed = bundleID != soundSource
+        soundSource = bundleID
+        soundPlaying = playing
+        if changed || !playing { soundWaitTries = 0 }
+        guard soundEnabled else { return }
+        let settled: Bool = switch soundStatus {
+        case .active, .failed, .notTappable: true
+        default: false
+        }
+        if changed || (playing && !settled) { Task { await applySound() } }
+    }
+
+    /// „Erneut versuchen“: gemerkten Fehler vergessen und neu aufbauen.
+    func retrySound() {
+        if let id = soundRowID { engine.clearFailure(id) }
+        tapFailures = engine.failures
+        Task { await applySound() }
+    }
+
+    /// Klang auf die Musik-App legen. Nie still: Jeder Ausgang setzt `soundStatus`.
+    func applySound() async {
+        guard soundEnabled else { return }
+        guard let source = soundSource else { soundStatus = .noSource; return }
+        let rows = await currentRows()
+        guard soundEnabled, source == soundSource else { return }   // inzwischen geändert
+        guard let row = rows.first(where: { $0.bundleID == source }) else { return waitForSound(source) }
+        soundRowID = row.id
+        guard row.canTap, let uid = row.deviceUID else {
+            engine.setSound(sound, for: nil)
+            soundStatus = .notTappable(row.name)
+            return Self.log.notice("Klang: App nicht abgreifbar (Prozesse \(row.processes.count, privacy: .public), Geräte \(row.devices.count, privacy: .public))")
+        }
+        if soundBlocked(row) { return }
+        let fresh = !engine.isLive(row.id)   // nur ein neu gebauter Tap braucht den Nachblick des Wächters
+        engine.setSound(sound, for: AppTapEngine.Target(appID: row.id, processes: row.processes, deviceUID: uid,
+                                                         outputUID: engine.route(for: row.id)))
+        tapFailures = engine.failures
+        // Messpunkt (nie still): nur Ergebnis und Zahlen, keine App-Namen (G8). Nur beim Aufbau, nicht bei jedem Nachsehen.
+        if fresh || !engine.isLive(row.id) {
+            let result = engine.failures[row.id] == nil ? "aktiv" : "gescheitert"
+            Self.log.notice("Klang: \(result, privacy: .public), Prozesse \(row.processes.count, privacy: .public)")
+        }
+        if let f = engine.failures[row.id] {
+            soundStatus = .failed(row.name, f)
+        } else {
+            soundStatus = .active(row.name)
+            // Fehlt die Freigabe, baut der Wächter einen neuen Tap nach 1,5 s wieder ab: danach Zustand einmal nachziehen.
+            if fresh { scheduleSound(after: AppTapEngine.signalGrace + .milliseconds(300)) }
+        }
+    }
+
+    /// Alter Fehler der App: Nach „kein Ton“ (Browser puffert noch) bis zu dreimal neu ansetzen, solange die Musik läuft;
+    /// sonst kein Dauer-Neuaufbau, „Erneut versuchen“ löscht den Fehler. Gerätewechsel blockiert nie.
+    private func soundBlocked(_ row: MixerAppRow) -> Bool {
+        guard let f = engine.failures[row.id], f != .reset else { return false }
+        if f == .noSignal, soundPlaying, soundWaitTries < 3 {
+            soundWaitTries += 1
+            engine.clearFailure(row.id)
+            return false
+        }
+        soundStatus = .failed(row.name, f)
+        return true
+    }
+
+    /// Musik-App gibt (noch) keinen Ton aus.
+    private func waitForSound(_ source: String) {
+        // Pausiert: Ein schon laufender Klang für diese App bleibt (der Tap überdauert die Pause).
+        if let id = soundRowID, engine.soundApp == id, engine.isLive(id), case .active = soundStatus { return }
+        soundStatus = .waiting(Self.appName(source))
+        // Läuft die Musik schon, kommt der Ton oft erst gleich: ohne neue Prozesse meldet das niemand, also kurz nachsehen.
+        if soundPlaying, soundWaitTries < 6 { soundWaitTries += 1; scheduleSound(after: .seconds(1)) }
+    }
+
+    /// Einmal später erneut anwenden (nach Gerätewechsel oder zum Nachprüfen); ein neuer Auftrag ersetzt den alten.
+    func scheduleSound(after delay: Duration) {
+        guard soundEnabled else { return }
+        soundRetry?.cancel()
+        soundRetry = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled, let self else { return }
+            await self.applySound()   // Fehler des Wächters wertet `soundBlocked` aus
+        }
+    }
+
+    private static func appName(_ bundleID: String) -> String {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return bundleID }
+        return AppIcons.cleanName(FileManager.default.displayName(atPath: url.path)) ?? bundleID
     }
 }

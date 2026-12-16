@@ -81,6 +81,7 @@ extension IslandController {
         case .timerPicker: IslandGeometry.timerPickerHeight
         case .awake: IslandGeometry.awakeHeight
         case .mixer: IslandGeometry.mixerHeight
+        case .sound: IslandGeometry.soundHeight
         default: nil
         }
     }
