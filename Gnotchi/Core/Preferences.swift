@@ -22,6 +22,8 @@ final class Preferences {
         static let lockScreenMusic = "lockScreenMusic"
         static let lockScreenHideTitle = "lockScreenHideTitle"
         static let expandDelay = "expandDelay"
+        /// 0.61.0: Pause, bevor die große Insel nach dem Verlassen zuklappt.
+        static let collapseDelay = "collapseDelay"
         static let headphoneNotice = "headphoneNotice"
         static let micCamera = "micCamera"
         /// Tippi liest diesen Schlüssel (CFPreferences, Domäne dev.mwlr.gnotchi) – nicht umbenennen.
@@ -103,6 +105,8 @@ final class Preferences {
         static let shelfScreenshotMinutes = "shelfScreenshotMinutes"
         /// 0.16.0: ruhige Insel ohne Notch.
         static let quietIsland = "quietIsland"
+        /// 0.61.0: Abtönung der ruhigen Glas-Insel.
+        static let quietTint = "quietTint"
         /// Bildschirme (UUID), auf denen die Insel nicht erscheint. Leer = überall (ab Werk).
         static let islandHiddenScreens = "islandHiddenScreens"
         /// 0.11.0 Zwischenablage (G37–G41): Schalter, ausgeschlossene Apps, Pause, Seitenansicht, Tastenkürzel.
@@ -133,6 +137,9 @@ final class Preferences {
     /// Auswahl „Aufklappen nach“ in Sekunden (Sofort, 0,3 s, 0,6 s, 1 s).
     nonisolated static let expandDelayChoices: [TimeInterval] = [0, 0.3, 0.6, 1.0]
     nonisolated static let defaultExpandDelay: TimeInterval = 0.6
+    /// Auswahl „Zuklappen nach“ in Sekunden; 0,3 s ist das bisherige Verhalten.
+    nonisolated static let collapseDelayChoices: [TimeInterval] = [0.3, 0.6, 1.0, 2.0]
+    nonisolated static let defaultCollapseDelay: TimeInterval = 0.3
 
     /// Auswahl „Bildschirmfotos behalten“ in Minuten; 0 = bis man sie selbst entfernt (0.16.0).
     nonisolated static let screenshotMinuteChoices = [5, 15, 30, 60, 0]
@@ -164,6 +171,8 @@ final class Preferences {
     /// Wie lange die Maus über der kleinen Insel bleiben muss, bevor sie aufgeht (Michael, 18.10.:
     /// „damit das Überfahren nicht zu schnell auslöst und stört“). Wirkt sofort, ohne Neustart.
     var expandDelay: TimeInterval { didSet { defaults.set(expandDelay, forKey: Key.expandDelay) } }
+    /// 0.61.0 (Idee aus Vorssaint 3.4.5): wie lange die große Insel nach dem Verlassen offen bleibt. Wirkt sofort.
+    var collapseDelay: TimeInterval { didSet { defaults.set(collapseDelay, forKey: Key.collapseDelay) } }
 
     /// Kopfhörer verbunden/getrennt 3 s in der Insel zeigen (0.2.0). Ab Werk an.
     var headphoneNotice: Bool { didSet { defaults.set(headphoneNotice, forKey: Key.headphoneNotice) } }
@@ -314,6 +323,26 @@ final class Preferences {
     /// 0.16.0 (Michael 27.10.): ohne Hardware-Notch und ohne Live-Aktivität sieht die Insel aus wie die Menüleiste
     /// statt schwarz. Ab Werk an.
     var quietIsland: Bool { didSet { defaults.set(quietIsland, forKey: Key.quietIsland) } }
+    /// 0.61.0: Abtönung der ruhigen Glas-Insel (ab Werk klar, wie bisher).
+    enum QuietTint: String, CaseIterable {
+        case clear, light, strong
+        var label: String {
+            switch self {
+            case .clear: "Klar"
+            case .light: "Leicht"
+            case .strong: "Kräftig"
+            }
+        }
+        /// Deckkraft der dunklen Schicht über dem Glas.
+        var opacity: Double {
+            switch self {
+            case .clear: 0
+            case .light: 0.25
+            case .strong: 0.5
+            }
+        }
+    }
+    var quietTint: QuietTint { didSet { defaults.set(quietTint.rawValue, forKey: Key.quietTint) } }
     /// Bildschirme ohne Insel (UUID). Nur über `setIslandScreen`; ein abgesteckter Bildschirm bleibt eingetragen.
     private(set) var islandHiddenScreens: [String] { didSet { defaults.set(islandHiddenScreens, forKey: Key.islandHiddenScreens) } }
     var weatherUnit: Weather.Unit { didSet { defaults.set(weatherUnit.rawValue, forKey: Key.weatherUnit) } }
@@ -410,6 +439,7 @@ final class Preferences {
         (desktopMusicStyle, desktopMusicScreen) = (Self.validStyle(defaults), Self.validScreen(defaults))
         ((desktopMusicNeon, desktopMusicTonearm), (lockScreenMusic, lockScreenHideTitle)) = (Self.turntableFlags(defaults), Self.lockFlags(defaults))
         expandDelay = Self.validExpandDelay(defaults.object(forKey: Key.expandDelay))
+        collapseDelay = Self.validCollapseDelay(defaults.object(forKey: Key.collapseDelay))
         headphoneNotice = defaults.object(forKey: Key.headphoneNotice) as? Bool ?? true
         micCamera = defaults.object(forKey: Key.micCamera) as? Bool ?? true
         tippiRecording = defaults.object(forKey: Key.tippiRecording) as? Bool ?? true
@@ -460,6 +490,7 @@ final class Preferences {
         shelfScreenshots = defaults.object(forKey: Key.shelfScreenshots) as? Bool ?? false
         shelfScreenshotMinutes = Self.validScreenshotMinutes(defaults.object(forKey: Key.shelfScreenshotMinutes))
         quietIsland = defaults.object(forKey: Key.quietIsland) as? Bool ?? true
+        quietTint = (defaults.string(forKey: Key.quietTint)).flatMap(QuietTint.init(rawValue:)) ?? .clear
         islandHiddenScreens = Self.validScreens(defaults.object(forKey: Key.islandHiddenScreens))
         weatherUnit = (defaults.string(forKey: Key.weatherUnit)).flatMap(Weather.Unit.init(rawValue:)) ?? .celsius
         weatherPlace = Self.validPlace(defaults.object(forKey: Key.weatherPlace))
@@ -544,9 +575,17 @@ final class Preferences {
 
     /// Nur Werte aus der Auswahl; alles andere (anderer Typ, per `defaults write` gesetzt) → ab Werk.
     nonisolated static func validExpandDelay(_ stored: Any?) -> TimeInterval {
-        guard let n = stored as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() else { return defaultExpandDelay }
+        validChoice(stored, in: expandDelayChoices, fallback: defaultExpandDelay)
+    }
+
+    nonisolated static func validCollapseDelay(_ stored: Any?) -> TimeInterval {
+        validChoice(stored, in: collapseDelayChoices, fallback: defaultCollapseDelay)
+    }
+
+    private nonisolated static func validChoice(_ stored: Any?, in choices: [TimeInterval], fallback: TimeInterval) -> TimeInterval {
+        guard let n = stored as? NSNumber, CFGetTypeID(n) != CFBooleanGetTypeID() else { return fallback }
         let v = n.doubleValue
-        return expandDelayChoices.first { abs($0 - v) < 0.001 } ?? defaultExpandDelay
+        return choices.first { abs($0 - v) < 0.001 } ?? fallback
     }
 
     /// Neonschrift (ab Werk an) und Start/Stopp-Knopf (ab Werk aus).

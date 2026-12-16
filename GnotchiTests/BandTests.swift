@@ -52,5 +52,9 @@ final class BandTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(IslandController.collapseDelay(shrankAwayFromPointer: true), .milliseconds(1000))
         XCTAssertEqual(IslandController.collapseDelay(shrankAwayFromPointer: false), .milliseconds(300),
                        "normales Zuklappen unverändert")
+        XCTAssertEqual(IslandController.collapseDelay(shrankAwayFromPointer: false, chosen: 2.0), .milliseconds(2000),
+                       "0.61.0: gewählte Pause")
+        XCTAssertEqual(IslandController.collapseDelay(shrankAwayFromPointer: true, chosen: 0.6), .milliseconds(1500),
+                       "Schonfrist nach dem Schrumpfen bleibt die Untergrenze")
     }
 }

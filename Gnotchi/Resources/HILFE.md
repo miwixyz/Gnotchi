@@ -26,7 +26,8 @@ Interpret, die Tasten und den Fortschritt. Fährst du wieder weg, schließt sie 
 
 Wie lange du darauf bleiben musst, stellst du unter „Aufklappen nach“ ein. Ab Werk sind es
 0,6 Sekunden, damit ein flüchtiges Überfahren nichts auslöst. Hältst du die Maustaste gedrückt,
-etwa beim Ziehen eines Fensters an den oberen Rand, geht die Insel nicht auf.
+etwa beim Ziehen eines Fensters an den oberen Rand, geht die Insel nicht auf. Wie lange sie nach
+dem Wegfahren noch offen bleibt, stellst du unter „Zuklappen nach“ ein (ab Werk 0,3 Sekunden).
 
 Die Insel verschwindet, wenn nichts mehr läuft, und 5 Sekunden nach dem Pausieren. Läuft auf einem
 Bildschirm eine App im Vollbild, blendet sie sich dort aus.
@@ -477,11 +478,12 @@ dein Standort.
 - **Musik in der Notch:** zeigt Musik und Videos in der Insel. Ab Werk an. Aus heißt: kein Abfragen der Wiedergabe. Die Insel bleibt für die anderen Anzeigen da, solange eine davon an ist.
 - **Kopfhörer-Hinweis**, **Mikrofon & Kamera anzeigen**, **Tippi-Aufnahme anzeigen**, **Qotti-Kontingent anzeigen**, **Termine aus Kalli anzeigen:** jeweils ab Werk an. Sind alle Schalter aus, gibt es keine Insel.
 - **Schnelleingabe** (Aktivitäten): ab Werk aus, Kürzel ab Werk control + option + N (siehe „Schnelleingabe“).
-- **Ruhige Insel ohne Notch** (Allgemein → Aussehen): ab Werk an. Ohne Notch sieht die Pille aus wie die Menüleiste, solange nichts läuft.
+- **Ruhige Insel ohne Notch** (Allgemein → Aussehen): ab Werk an. Ohne Notch sieht die Pille aus wie die Menüleiste, solange nichts läuft. **Abtönung:** klar (ab Werk), leicht oder kräftig; bei „Transparenz reduzieren“ deckend.
 - **Aufklappen als:** Insel (ab Werk) oder Band.
 - **Wiedergabe-Knöpfe in der kleinen Insel**, **Wiedergabe immer groß:** ab Werk aus (siehe „Große Insel“).
 - **Spiegel in der Notch**, **Timer-Ablauf bis Klick anzeigen:** ab Werk an. **Timer-Ton:** ab Werk „Glass“, oder „Kein Ton“.
 - **Aufklappen nach:** Sofort, 0,3 s, 0,6 s oder 1 s. So lange musst du mit der Maus auf der kleinen Insel bleiben, bis sie aufgeht.
+- **Zuklappen nach:** 0,3 s (ab Werk), 0,6 s, 1 s oder 2 s. So lange bleibt die große Insel offen, nachdem die Maus sie verlassen hat.
 - **Live-Aktivitäten:** „Rotation“, „Kopfhörer-Aktivität“ und „Updates der App-Familie“, jeweils ab Werk an. Darunter der Medienfilter mit einem Schalter je Wiedergabe-App.
 - **Claude Code in der Notch** (Aktivitäten), **Ungelesen-Zahlen zeigen** (Mitteilungen): ab Werk aus. **Zähler auch in der kleinen Insel:** ab Werk an.
 - **Bei Anmeldung starten:** Gnotchi startet nach dem Anmelden.

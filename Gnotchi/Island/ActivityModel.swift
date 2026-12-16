@@ -132,6 +132,8 @@ final class ActivityModel {
     var battery = BatteryMonitor()
     /// 0.16.0: ohne Hardware-Notch und ohne Live-Aktivität Menüleisten-Optik statt Schwarz (Preferences.quietIsland).
     var quietIsland = true
+    /// 0.61.0: Deckkraft der dunklen Schicht über der ruhigen Glas-Insel (Preferences.quietTint).
+    var quietTint = 0.0
     /// Ungelesen-Zähler in der kleinen Insel (0.9.0, Michael 22.10.: ein-/ausschaltbar). Band und groß zeigen die Zahlen
     /// unabhängig davon.
     var compactUnread = true

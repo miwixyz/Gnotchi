@@ -60,6 +60,29 @@ final class PreferencesTests: XCTestCase {
         }
     }
 
+    /// 0.61.0: Zuklappen nach – ab Werk 0,3 s (bisheriges Verhalten), nur Werte aus der Auswahl.
+    func testCollapseDelayDefaultAndInvalidValues() {
+        XCTAssertEqual(Preferences(defaults: defaults).collapseDelay, 0.3)
+        XCTAssertEqual(Preferences.collapseDelayChoices.map(SettingsView.delayLabel), ["0,3 s", "0,6 s", "1 s", "2 s"])
+        for bad: Any in [0.0, 0.45, 99.0, true, "2"] {
+            defaults.set(bad, forKey: Preferences.Key.collapseDelay)
+            XCTAssertEqual(Preferences(defaults: defaults).collapseDelay, 0.3, "\(bad)")
+        }
+        defaults.set(2.0, forKey: Preferences.Key.collapseDelay)
+        XCTAssertEqual(Preferences(defaults: defaults).collapseDelay, 2.0)
+    }
+
+    /// 0.61.0: Abtönung der ruhigen Insel – ab Werk klar, Unbekanntes → klar.
+    func testQuietTintDefaultAndInvalid() {
+        XCTAssertEqual(Preferences(defaults: defaults).quietTint, .clear)
+        defaults.set("strong", forKey: Preferences.Key.quietTint)
+        XCTAssertEqual(Preferences(defaults: defaults).quietTint.opacity, 0.5)
+        for bad: Any in ["dunkel", 1, true] {
+            defaults.set(bad, forKey: Preferences.Key.quietTint)
+            XCTAssertEqual(Preferences(defaults: defaults).quietTint, .clear, "\(bad)")
+        }
+    }
+
     /// 0.16.0: Bildschirmfotos behalten – nur Werte aus der Auswahl, ab Werk 30 Min.; ruhige Insel ab Werk an.
     func testScreenshotMinutesAndQuietIslandDefaults() {
         let fresh = Preferences(defaults: defaults)

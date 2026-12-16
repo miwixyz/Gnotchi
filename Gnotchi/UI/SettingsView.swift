@@ -110,6 +110,16 @@ struct SettingsView: View {
     }
 
     /// „Sofort“, „0,3 s“, „0,6 s“, „1 s“ – deutsches Komma, ganze Sekunden ohne Nachkommastelle.
+    /// Auswahl einer Verzögerung als Segmente („Sofort“, „0,3 s“ …).
+    func delayPicker(_ title: String, _ selection: Binding<TimeInterval>, _ choices: [TimeInterval]) -> some View {
+        Picker(title, selection: selection) {
+            ForEach(choices, id: \.self) { d in Text(verbatim: Self.delayLabel(d)).tag(d) }
+        }
+        .labelsHidden()
+        .pickerStyle(.segmented)
+        .fixedSize()
+    }
+
     nonisolated static func delayLabel(_ seconds: TimeInterval) -> String {
         guard seconds > 0 else { return "Sofort" }
         let text = seconds == seconds.rounded() ? String(Int(seconds)) : String(format: "%.1f", seconds)

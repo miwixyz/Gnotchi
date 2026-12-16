@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.61.0] — 2026-12-16
+
+### Neu
+- **„Zuklappen nach“.** Unter Einstellungen → Allgemein → Aufklappen wählst du, wie lange die große Insel offen bleibt, nachdem die Maus sie verlassen hat: 0,3 s (wie bisher), 0,6 s, 1 s oder 2 s. Praktisch, wenn man beim Greifen nach einer Taste kurz über den Rand rutscht.
+- **Abtönung der ruhigen Insel.** Die Glas-Insel auf Bildschirmen ohne Notch gibt es jetzt klar (wie bisher), leicht oder kräftig abgetönt (Allgemein → Aussehen → „Abtönung“). Ist in den Bedienungshilfen „Transparenz reduzieren“ an, ist sie deckend dunkelgrau statt Glas.
+
 ## [0.60.1] — 2026-12-16
 
 ### Geändert

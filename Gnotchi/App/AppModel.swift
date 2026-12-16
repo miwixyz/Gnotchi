@@ -31,6 +31,7 @@ final class AppModel {
     /// Erst beim ersten Einschalten angelegt: Bei „aus“ entsteht kein Panel, kein Beobachter.
     @ObservationIgnored private lazy var island: NotchPart = makeIsland?() ?? IslandController(
         activity: activity, expandDelay: { [prefs] in prefs.expandDelay },
+        collapseDelay: { [prefs] in prefs.collapseDelay },
         openWindow: { [weak self] id in self?.showWindow(id) },
         openUpdate: { [weak self] app in self?.openUpdate(app) },
         openEvent: { KalliEventLink.openCalendar() },
@@ -201,6 +202,7 @@ final class AppModel {
         activity.ringMicAlways = prefs.ringMicAlways
         activity.batteryIdle = prefs.batteryIdle
         activity.quietIsland = prefs.quietIsland
+        activity.quietTint = prefs.quietTint.opacity
         activity.compactUnread = prefs.compactUnread
         activity.bandStyle = prefs.bandStyle
         if !prefs.playerFirst { activity.overlayActivity = nil }

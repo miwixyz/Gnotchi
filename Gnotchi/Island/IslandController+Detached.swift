@@ -122,7 +122,7 @@ extension IslandController {
     func startCollapse(_ id: CGDirectDisplayID, shrank: Bool) {
         collapseTasks[id] = Task { [weak self] in
             let start = ContinuousClock.now
-            let delay = Self.collapseDelay(shrankAwayFromPointer: shrank)
+            let delay = Self.collapseDelay(shrankAwayFromPointer: shrank, chosen: self?.chosenCollapseDelay() ?? 0.3)
             var held = NSEvent.pressedMouseButtons != 0
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(50))

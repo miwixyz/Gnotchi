@@ -49,11 +49,7 @@ struct IslandView: View {
             ZStack(alignment: .top) {
                 let shape = UnevenRoundedRectangle(bottomLeadingRadius: corner, bottomTrailingRadius: corner,
                                                    style: .continuous)
-                if quiet {
-                    shape.fill(.clear).familyGlass(in: shape)   // Ruhige Insel (0.16.0): klares Glas
-                } else {
-                    shape.fill(.black)
-                }
+                IslandBackground(shape: shape, quiet: quiet, tint: activity.quietTint)
                 // Timer-Alarm klein: die ganze Insel pulsiert orange, in ihrer eigenen Form (0.5.0).
                 if activity.timerAlarm && shownMode == .compact { AlarmPulse().clipShape(shape) }
                 content
@@ -677,6 +673,28 @@ struct NoticeSubtitle: View {
                 .foregroundStyle(Color(red: tint.red, green: tint.green, blue: tint.blue))
         } else {
             Text(verbatim: text).font(.system(size: 11)).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// Hintergrund der angedockten Insel: schwarz, oder als ruhige Insel (0.16.0) Glas mit wählbarer
+/// Abtönung (0.61.0); bei „Transparenz reduzieren“ deckend.
+private struct IslandBackground<S: Shape>: View {
+    let shape: S
+    let quiet: Bool
+    let tint: Double
+    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
+
+    var body: some View {
+        if quiet && reduceTransparency {
+            shape.fill(Color(white: 0.16))
+        } else if quiet {
+            ZStack {
+                shape.fill(.clear).familyGlass(in: shape)
+                shape.fill(.black.opacity(tint))
+            }
+        } else {
+            shape.fill(.black)
         }
     }
 }

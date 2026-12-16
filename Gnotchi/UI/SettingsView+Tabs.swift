@@ -47,6 +47,15 @@ extension SettingsView {
             note("Auf Bildschirmen ohne Notch sieht die Insel aus wie die Menüleiste, solange sie nur Wetter, Ablage oder "
                  + "Ungelesen-Zahlen zeigt. Bei Musik, Timer, Termin, Anruf, Aufnahme oder Mitteilung wird sie wieder schwarz.",
                  symbol: "info.circle", color: FamilyTheme.textSecondary)
+            if prefs.quietIsland {
+                row("Abtönung") {
+                    Picker("Abtönung", selection: $prefs.quietTint) {
+                        ForEach(Preferences.QuietTint.allCases, id: \.self) { Text($0.label).tag($0) }
+                    }
+                    .labelsHidden().pickerStyle(.segmented).fixedSize()
+                    .onChange(of: prefs.quietTint) { model.applyNotchSetting() }
+                }
+            }
             // Nur sinnvoll mit mehr als einem Bildschirm; der letzte gewählte lässt sich nicht abwählen.
             if NSScreen.screens.count > 1 {
                 let screens = NSScreen.screens.map { (screen: $0, uuid: DesktopMusicLink.uuid(of: $0)) }
@@ -96,16 +105,9 @@ extension SettingsView {
                 .onChange(of: prefs.bandStyle) { model.applyNotchSetting() }
             }
             // Wirkt beim nächsten Überfahren (IslandController liest den Wert jedes Mal neu).
-            row("Aufklappen nach") {
-                Picker("Aufklappen nach", selection: $prefs.expandDelay) {
-                    ForEach(Preferences.expandDelayChoices, id: \.self) { d in
-                        Text(verbatim: Self.delayLabel(d)).tag(d)
-                    }
-                }
-                .labelsHidden()
-                .pickerStyle(.segmented)
-                .fixedSize()
-            }
+            row("Aufklappen nach") { delayPicker("Aufklappen nach", $prefs.expandDelay, Preferences.expandDelayChoices) }
+            // 0.61.0: wie lange die große Insel nach dem Verlassen offen bleibt; wirkt beim nächsten Verlassen.
+            row("Zuklappen nach") { delayPicker("Zuklappen nach", $prefs.collapseDelay, Preferences.collapseDelayChoices) }
         }
     }
 

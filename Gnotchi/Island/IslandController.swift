@@ -49,6 +49,8 @@ final class IslandController {
     private var shrankAwayFromPointer: Set<CGDirectDisplayID> = []
     /// Aufklapp-Verzögerung in Sekunden, bei jedem Überfahren neu gelesen (Einstellung wirkt sofort).
     private let expandDelay: @MainActor () -> TimeInterval
+    /// 0.61.0: gewählte Pause vor dem Zuklappen (Preferences.collapseDelay), jedes Mal neu gelesen.
+    let chosenCollapseDelay: @MainActor () -> TimeInterval
     /// Öffnet ein App-Fenster (Einstellungen, Hilfe) über AppModel – das Panel hat kein eigenes `openWindow`.
     let openWindow: @MainActor (String) -> Void
     /// Klick auf ein Update (0.4.0): AppModel öffnet die echte App bzw. Sparkle (G24).
@@ -74,6 +76,7 @@ final class IslandController {
     private static let screenDebounceDelay: Duration = .milliseconds(300)
 
     init(activity: ActivityModel, expandDelay: @escaping @MainActor () -> TimeInterval = { 0 },
+         collapseDelay: @escaping @MainActor () -> TimeInterval = { 0.3 },
          openWindow: @escaping @MainActor (String) -> Void = { _ in },
          openUpdate: @escaping @MainActor (FamilyApp) -> Void = { _ in },
          openEvent: @escaping @MainActor () -> Void = {},
@@ -81,6 +84,7 @@ final class IslandController {
         self.activity = activity
         self.hiddenScreens = hiddenScreens
         self.expandDelay = expandDelay
+        self.chosenCollapseDelay = collapseDelay
         self.openWindow = openWindow
         self.openUpdate = openUpdate
         self.openEvent = openEvent
@@ -463,8 +467,9 @@ extension IslandController {
 
     /// Zeit, um nach dem Aufklappen aus dem Band vom Bandflügel in die Insel zu fahren.
     static let collapseDelayAfterBandShrink: Duration = .milliseconds(1500)
-    static func collapseDelay(shrankAwayFromPointer: Bool) -> Duration {
-        shrankAwayFromPointer ? collapseDelayAfterBandShrink : collapseDelay
+    /// Die gewählte Pause, mindestens aber die Schonfrist nach dem Schrumpfen des Bands.
+    static func collapseDelay(shrankAwayFromPointer: Bool, chosen: TimeInterval = 0.3) -> Duration {
+        max(.milliseconds(Int((chosen * 1000).rounded())), shrankAwayFromPointer ? collapseDelayAfterBandShrink : collapseDelay)
     }
 
     /// Stream Deck (0.55, `IslandController+Deck`): laufendes Aufklappen per Maus abbrechen.

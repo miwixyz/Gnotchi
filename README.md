@@ -173,7 +173,9 @@ Freigabe nicht und fragt nie danach.
 - **Wo die Musik spielt:** „Auf anderem Gerät“ (etwa Spotify Connect), bei AirPlay oder Bluetooth
   der Name des Geräts. Bei anderem Gerät und AirPlay zeigt die kleine Insel einen Lautsprecher
   statt des Pegels.
-- **Aufklappen nach** einer wählbaren Verzögerung (Sofort, 0,3 s, 0,6 s, 1 s; ab Werk 0,6 s).
+- **Aufklappen nach** einer wählbaren Verzögerung (Sofort, 0,3 s, 0,6 s, 1 s; ab Werk 0,6 s), **Zuklappen nach**
+  0,3 s bis 2 s (ab Werk 0,3 s).
+- **Ruhige Insel** ohne Notch: Glas, klar oder leicht/kräftig abgetönt; deckend bei „Transparenz reduzieren“.
   Mit gedrückter Maustaste geht die Insel nicht auf, etwa wenn du ein Fenster an den oberen Rand
   ziehst.
 - **Rechtsklick** (oder Ctrl-Klick) auf die Insel öffnet ein Menü mit „Einstellungen …“ und
