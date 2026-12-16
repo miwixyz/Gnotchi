@@ -313,7 +313,7 @@ Ab 0.21 hält Gnotchi den Mac auf Wunsch wach. In der großen Insel auf das **Ka
 - Schaltest du von Hand aus, bleibt es bis zum nächsten Wechsel aus: im Zeitfenster bis zu dessen Ende, außerhalb bis zum nächsten Fensterbeginn.
 - Ohne Mausbewegung schläft der Mac nicht ein, der Bildschirm darf trotzdem nach der Systemzeit ausgehen.
 
-**Mausbewegung (Status in Teams/Slack aktiv):** Teams, Slack und Co. zeigen dich als „abwesend“, wenn du eine Weile nichts eingibst. Mit Mausbewegung schiebt Gnotchi den Zeiger um einen Punkt hin und zurück, sobald du 4 Minuten nichts eingegeben hast, höchstens einmal pro Minute. Arbeitest du, passiert nichts. Dadurch bleibt auch der Bildschirm an. Die Bewegung macht das Hilfsprogramm „Gnotchi Mitteilungen“, es braucht dafür seine Freigabe unter **Gerätesteuerung und Datenzugriff → Bedienungshilfen**. Ist „Mitteilungen“ aus, startet Gnotchi es trotzdem, nur für die Bewegung. Mitteilungen liest es dann nicht. Bei gesperrtem Bildschirm bewegt sich nichts.
+**Mausbewegung (Status in Teams/Slack aktiv):** Teams, Slack und Co. zeigen dich als „abwesend“, wenn du eine Weile nichts eingibst. Mit Mausbewegung schiebt Gnotchi den Zeiger um einen Punkt hin und zurück, sobald du 4 Minuten nichts eingegeben hast, höchstens einmal pro Minute. Arbeitest du, passiert nichts. Dadurch bleibt auch der Bildschirm an. Die Bewegung macht das Hilfsprogramm „Gnotchi Mitteilungen“, es braucht dafür seine Freigabe unter **Umgehen von Schutzfunktionen für System und Apps** (bis macOS 27.2 „Gerätesteuerung und Datenzugriff“). Ist „Mitteilungen“ aus, startet Gnotchi es trotzdem, nur für die Bewegung. Mitteilungen liest es dann nicht. Bei gesperrtem Bildschirm bewegt sich nichts.
 
 ## Spiegel
 
@@ -325,9 +325,11 @@ der Notch“.
 ## Mitteilungen und Anrufe
 
 Einstellungen → **Mitteilungen in der Notch** (ab Werk aus). Beim Einschalten startet Gnotchi das Hilfsprogramm
-**„Gnotchi Mitteilungen“** und macOS fragt nach der Freigabe „Gerätesteuerung und Datenzugriff“ für dieses Programm. Erlaube sie
-unter Systemeinstellungen → Datenschutz & Sicherheit → Gerätesteuerung und Datenzugriff → „Gnotchi Mitteilungen“. Gnotchi selbst
-bekommt keine Freigabe.
+**„Gnotchi Mitteilungen“** und macOS fragt nach der Freigabe „Umgehen von Schutzfunktionen für System und Apps“ für dieses Programm
+(bis macOS 27.2 hieß sie „Gerätesteuerung und Datenzugriff“). Erlaube sie unter Systemeinstellungen → Datenschutz & Sicherheit → Umgehen von Schutzfunktionen für System und Apps
+→ „Gnotchi Mitteilungen“. Fragt macOS, welche Apps das Programm steuern darf, wähle „Schutzfunktionen des Systems umgehen“:
+Es liest die Mitteilungszentrale und das Dock und drückt auf deinen Doppelklick ⌘V in der App, in der du gerade arbeitest.
+Gnotchi selbst bekommt keine Freigabe.
 
 - **Welche Apps:** In der Liste darunter hakst du die Apps an, deren Mitteilungen in die Notch dürfen. Beim
   ersten Einschalten sind Nachrichten-Apps vorgeschlagen. Weitere über **App hinzufügen …**. Alle anderen
@@ -421,7 +423,7 @@ Einschalten unter Einstellungen → Zwischenablage (ab Werk aus). Ab dann merkt 
 - **Karten auf einen Blick (ab 0.50):** Oben links auf jeder Karte steht das Symbol der App, aus der du kopiert hast, daneben Art und Alter; die Karte schimmert oben leicht in der Farbe dieser App. Unten steht die Länge bei Text („49 Zeichen“) und die Größe bei Bildern („2400 × 1600“). Ohne Quell-App und bei vielfarbigen Symbolen wie Fotos bleibt sie neutral.
 - **Filtern (ab 0.49):** Der Knopf mit den drei Strichen neben dem Suchfeld filtert nach Zeitraum (Heute, Letzte 7 Tage, Letzte 30 Tage) und nach der App, aus der du kopiert hast. Das wirkt zusammen mit dem Suchtext: „rechnung“ plus Mail plus 7 Tage findet nur, was du in der letzten Woche aus Mail kopiert hast. Ein aktiver Filter füllt den Knopf und steht daneben, etwa „Safari · 7 Tage“. „Filter zurücksetzen“ im selben Menü hebt ihn auf, beim nächsten Öffnen ist er ohnehin weg.
 - **Große Ansicht am Rand oder an der Maus:** Unter Einstellungen → Zwischenablage → „Große Ansicht“ wählst du Rechts, Links, Unten oder Maus. Bei „Maus“ öffnet sie dort, wo der Mauszeiger steht. Das Kürzel änderst du dort ebenfalls. Oben sind die Suche und der Name der offenen Sammlung, darunter die Karten, unten die Reiter für Verlauf, Angeheftetes und deine Sammlungen. ↑/↓ wählen (bei „Unten“ auch ←/→), ein Klick markiert, Esc schließt.
-- **Einfügen (ab 0.12):** **Doppelklick**, ↵ oder ⌘1–⌘9 fügen den Eintrag direkt in die App ein, in der du gerade arbeitest. **Mit ⇧ als reinen Text.** Das ⌘V drückt das Hilfsprogramm „Gnotchi Mitteilungen“. Deshalb geht das nur, wenn „Mitteilungen in der Notch“ an ist und das Hilfsprogramm die Freigabe „Gerätesteuerung und Datenzugriff“ hat. Sonst kopiert Gnotchi nur, und du fügst mit **⌘V** selbst ein. Die Zeile unten in der Seitenansicht sagt dir, was gerade gilt. Nur kopieren: Rechtsklick → Kopieren.
+- **Einfügen (ab 0.12):** **Doppelklick**, ↵ oder ⌘1–⌘9 fügen den Eintrag direkt in die App ein, in der du gerade arbeitest. **Mit ⇧ als reinen Text.** Das ⌘V drückt das Hilfsprogramm „Gnotchi Mitteilungen“. Deshalb geht das nur, wenn „Mitteilungen in der Notch“ an ist und das Hilfsprogramm die Freigabe „Umgehen von Schutzfunktionen für System und Apps“ hat. Sonst kopiert Gnotchi nur, und du fügst mit **⌘V** selbst ein. Die Zeile unten in der Seitenansicht sagt dir, was gerade gilt. Nur kopieren: Rechtsklick → Kopieren.
 - **Reagiert das Kürzel nicht,** belegt es vermutlich eine andere App, zum Beispiel PastePal. Wähl dann ein anderes oder beende die andere App.
 - **Reiner Text per Kürzel:** Mit „Kürzel für reinen Text“ (Einstellungen → Zwischenablage, ab Werk aus) fügt **⇧⌘V** die aktuelle Kopie ohne Formatierung ein, in jeder App und auch ohne Verlauf. Danach hat die Zwischenablage ihre Formatierung wieder. Passwörter und erkannte Schlüssel werden stattdessen geleert. Das Kürzel ist frei wählbar. Einfügen geht nur mit „Mitteilungen in der Notch“, sonst liegt danach reiner Text in der Zwischenablage, und du drückst ⌘V selbst. Eine App, die ⇧⌘V selbst nutzt, bekommt das Kürzel nicht mehr. Dann ein anderes wählen.
 - **In der Notch:** Das Zwischenablage-Symbol in der Leiste der großen Insel zeigt Angeheftetes und die letzten Kopien. Klick kopiert, ⇧-Klick als reinen Text, „Alle …“ öffnet die Seitenansicht.
@@ -496,10 +498,10 @@ Ein Rechtsklick auf die Insel (oder Ctrl-Klick) öffnet ein kleines Menü mit �
 
 ## Berechtigungen
 
-Gnotchi braucht **keine Freigabe „Gerätesteuerung und Datenzugriff“**, keine Bildschirmaufnahme, kein Mikrofon und kein Bluetooth. Nur wenn du „Lautstärke je App“ einschaltest (ab Werk aus), fragt macOS beim ersten Verschieben eines App-Reglers nach **„Audio-Aufnahme“** (bei Gnotchi nicht immer; dann selbst eintragen: Systemeinstellungen → Datenschutz & Sicherheit → „Aufnahme von Bildschirm & Systemaudio“ → „+“ → Gnotchi): Sie erlaubt Gnotchi, den Ton dieser App mitzuhören, solange ihr Regler nicht auf 100 % steht. Der Ton bleibt im Arbeitsspeicher und wird nicht gespeichert. Auch
+Gnotchi braucht **keine Freigabe „Umgehen von Schutzfunktionen für System und Apps“** (bis macOS 27.2 „Gerätesteuerung und Datenzugriff“), keine Bildschirmaufnahme, kein Mikrofon und kein Bluetooth. Nur wenn du „Lautstärke je App“ einschaltest (ab Werk aus), fragt macOS beim ersten Verschieben eines App-Reglers nach **„Audio-Aufnahme“** (bei Gnotchi nicht immer; dann selbst eintragen: Systemeinstellungen → Datenschutz & Sicherheit → „Aufnahme von Bildschirm & Systemaudio“ → „+“ → Gnotchi): Sie erlaubt Gnotchi, den Ton dieser App mitzuhören, solange ihr Regler nicht auf 100 % steht. Der Ton bleibt im Arbeitsspeicher und wird nicht gespeichert. Auch
 die Dateiablage braucht keine Freigabe. Ausnahme: Wer „Bildschirmfotos automatisch ablegen“ einschaltet und Fotos auf
 dem Schreibtisch speichert, erlaubt Gnotchi einmal den Zugriff auf den Schreibtisch.
-Nur wer „Mitteilungen in der Notch“ einschaltet, erteilt die Freigabe „Gerätesteuerung und Datenzugriff“ dem eigenen Hilfsprogramm
+Nur wer „Mitteilungen in der Notch“ einschaltet, erteilt die Freigabe „Umgehen von Schutzfunktionen für System und Apps“ dem eigenen Hilfsprogramm
 „Gnotchi Mitteilungen“, nicht Gnotchi. Dasselbe Hilfsprogramm liest für die Ungelesen-Zahlen die Abzeichen im Dock
 und drückt beim Einfügen aus der Zwischenablage ⌘V, sonst keine Taste.
 Das Terminal („Gnotchi Terminal“) ist ein eigenes Programm ohne Freigaben; macOS fragt für Ordner wie Dokumente oder Schreibtisch unter diesem Namen.

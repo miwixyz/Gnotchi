@@ -195,7 +195,7 @@ struct AwakeView: View {
                 if awake.needsHelper, helperTrusted == false {
                     Text(verbatim: "Freigabe fehlt").font(.system(size: 11))
                         .foregroundStyle(.orange).lineLimit(1).padding(.leading, 6)
-                        .help(Text(verbatim: "„Gnotchi Mitteilungen“ braucht die Freigabe unter Bedienungshilfen"))
+                        .help(Text(verbatim: "„Gnotchi Mitteilungen“ braucht die Freigabe „\(NotifyApps.permissionName)“"))
                 }
             }
         }

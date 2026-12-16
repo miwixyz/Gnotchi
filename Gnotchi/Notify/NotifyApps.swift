@@ -47,6 +47,14 @@ enum NotifyApps {
         return id
     }
 
+    /// Name der Freigabe-Liste in Datenschutz & Sicherheit. macOS 27.3 hat sie aufgeteilt; das Hilfsprogramm
+    /// steht seitdem unter „Umgehen von Schutzfunktionen für System und Apps“ (gemessen 16.12.2026, Build 26C62).
+    static var permissionName: String {
+        ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 27, minorVersion: 3, patchVersion: 0))
+            ? "Umgehen von Schutzfunktionen für System und Apps"
+            : "Gerätesteuerung und Datenzugriff"
+    }
+
     static func openAccessibilitySettings() {
         guard let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") else {
             return

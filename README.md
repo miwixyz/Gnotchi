@@ -130,7 +130,7 @@ Freigabe nicht und fragt nie danach.
   Kamera läuft nur, solange der Spiegel zu sehen ist.
 - **Mitteilungen und Anrufe (0.6):** Mitteilungen ausgewählter Apps erscheinen in der Notch statt oben rechts,
   mit ihren Knöpfen (z. B. „Erledigt“); Klick öffnet die App. Anrufe mit Annehmen, Ablehnen und im Gespräch
-  Auflegen. Ein eigenes Hilfsprogramm mit der Freigabe „Gerätesteuerung und Datenzugriff“ liest Apples Banner; Gnotchi selbst bleibt
+  Auflegen. Ein eigenes Hilfsprogramm mit der Freigabe „Umgehen von Schutzfunktionen für System und Apps“ (bis macOS 27.2 „Gerätesteuerung und Datenzugriff“) liest Apples Banner; Gnotchi selbst bleibt
   ohne. Ab Werk aus.
 - **Türklingel (0.47):** Ein Home-Hinweis öffnet per Klick (oder mit eigenem Schalter sofort) die Klingel-App,
   Aqara Home oder Home. Mit eingetragener Bildadresse zeigt die Insel darunter das Kamerabild, alle halbe Sekunde
@@ -250,12 +250,12 @@ Gnotchi installiert nur Updates, die mit Michaels Schlüssel signiert sind. Auch
 | **Automation für Spotify** | beim ersten Spulen in Spotify | Spotify spult per AppleScript. Über Spotify Connect springt die Zeit sonst zurück (gemessen 18.10.2026). |
 | **Automation für Musik** | nur, wenn der Rückfall greift (siehe unten) | Steuern und Titel lesen ohne den systemweiten Weg |
 | **Kamera** | beim ersten Klick auf den Spiegel (0.5) | Nur der Spiegel. Das Bild geht direkt auf den Bildschirm, nie in eine Datei ([G27](docs/SECURE-DESIGN.md)) |
-| **Gerätesteuerung und Datenzugriff für „Gnotchi Mitteilungen“** | wenn du „Mitteilungen in der Notch“ einschaltest (0.6) | Nur das Hilfsprogramm liest Apples Mitteilungsbanner, versteckt sie und löst auf deinen Klick deren Knöpfe aus. Ab 0.12 drückt es auf deinen Doppelklick in der Zwischenablage ⌘V, keine andere Taste. Gnotchi selbst bekommt keine Freigabe ([G28](docs/SECURE-DESIGN.md), [G42](docs/SECURE-DESIGN.md)) |
+| **Umgehen von Schutzfunktionen für System und Apps für „Gnotchi Mitteilungen“** (bis macOS 27.2 „Gerätesteuerung und Datenzugriff“; ab 27.3 „Schutzfunktionen des Systems umgehen“ wählen) | wenn du „Mitteilungen in der Notch“ einschaltest (0.6) | Nur das Hilfsprogramm liest Apples Mitteilungsbanner, versteckt sie und löst auf deinen Klick deren Knöpfe aus. Ab 0.12 drückt es auf deinen Doppelklick in der Zwischenablage ⌘V, keine andere Taste. Gnotchi selbst bekommt keine Freigabe ([G28](docs/SECURE-DESIGN.md), [G42](docs/SECURE-DESIGN.md)) |
 | **Touch ID bzw. Mac-Passwort** | beim Öffnen des Tresors in der Zwischenablage (0.11) | Gibt den Tresor-Schlüssel im Schlüsselbund für fünf Minuten frei ([G39](docs/SECURE-DESIGN.md)) |
 | **„Aus anderen Apps einfügen“** | nur, falls macOS beim Mitlesen der Zwischenablage nachfragt (0.11; auf macOS 27.0.1 fragte es nicht, gemessen 24.10.2026) | Verlauf der Zwischenablage ([G37](docs/SECURE-DESIGN.md)) |
 | **Anmeldeobjekt** | wenn du „Bei Anmeldung starten“ einschaltest und macOS eine Freigabe verlangt | Start nach dem Anmelden. Die Einstellungen zeigen dann „macOS wartet auf deine Freigabe“ mit einem Knopf dorthin. |
 
-Was Gnotchi **nicht** braucht: keine Freigabe „Gerätesteuerung und Datenzugriff“ (die bekommt nur das Hilfsprogramm, siehe oben), keine Bildschirmaufnahme, kein Mikrofon, die Freigabe „Audio-Aufnahme" nur, wenn du „Lautstärke je App" einschaltest (0.30, ab Werk aus; sie gilt für den Regler je App und wird erst beim ersten Ziehen gefragt),
+Was Gnotchi **nicht** braucht: keine Freigabe „Umgehen von Schutzfunktionen für System und Apps“ (die bekommt nur das Hilfsprogramm, siehe oben), keine Bildschirmaufnahme, kein Mikrofon, die Freigabe „Audio-Aufnahme" nur, wenn du „Lautstärke je App" einschaltest (0.30, ab Werk aus; sie gilt für den Regler je App und wird erst beim ersten Ziehen gefragt),
 kein Bluetooth (die Kamera nur für den Spiegel, siehe oben). Ob eine App Mikrofon oder Kamera nutzt, liest es über Core Audio und
 CoreMediaIO ohne Freigabe (gemessen 20.10.2026: Kamera ohne Anfrage, beim Mikrofon nur eine stille
 Vorabprüfung von macOS, kein Dialog).

@@ -541,7 +541,7 @@ extension SettingsView {
                 }
             if !prefs.notifications {
                 note("Ein eigenes Hilfsprogramm „Gnotchi Mitteilungen“ liest Apples Mitteilungen und braucht dafür die "
-                     + "Freigabe „Gerätesteuerung und Datenzugriff“. Gnotchi selbst bleibt ohne.", symbol: "info.circle",
+                     + "Freigabe „\(NotifyApps.permissionName)“. Gnotchi selbst bleibt ohne.", symbol: "info.circle",
                      color: FamilyTheme.textSecondary)
             } else {
                 switch model.activity.notifyTrust {
@@ -549,7 +549,7 @@ extension SettingsView {
                     note("Hilfsprogramm startet …", symbol: "hourglass", color: FamilyTheme.textSecondary)
                 case false?:
                     row(nil) {
-                        Label("„Gnotchi Mitteilungen“ in „Gerätesteuerung und Datenzugriff“ freigeben",
+                        Label("„Gnotchi Mitteilungen“ in „\(NotifyApps.permissionName)“ freigeben",
                               systemImage: "exclamationmark.triangle")
                             .foregroundStyle(FamilyTheme.warning)
                         Spacer()
