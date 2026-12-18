@@ -99,6 +99,9 @@ final class PlainPasteLink: NotchPart {
     private var restoreAt: Date?
     private var hotKeyID: UInt32?
     private var registeredHotKey: Preferences.HotKey?
+    /// Herkunft der Kopie (18.12.): Passwörter markiert nicht, darum App-Wechsel mitschreiben.
+    private(set) var origin = ConfidentialOrigin()
+    private var activationObserver: NSObjectProtocol?
 
     init(activity: ActivityModel, prefs: Preferences, pasteboard: NSPasteboard = .general) {
         self.prefs = prefs
@@ -118,6 +121,15 @@ final class PlainPasteLink: NotchPart {
     func start() {
         if prefs.plainPasteHotKey == nil { prefs.plainPasteHotKey = Self.defaultHotKey() }
         registerHotKey()
+        if activationObserver == nil {
+            origin.activated(NSWorkspace.shared.frontmostApplication?.bundleIdentifier, change: pasteboard.changeCount)
+            activationObserver = NSWorkspace.shared.notificationCenter.addObserver(
+                forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+            ) { [weak self] note in
+                let id = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
+                MainActor.assumeIsolated { self?.appActivated(id) }
+            }
+        }
         Self.log.notice("Reiner Text an")
     }
 
@@ -125,8 +137,14 @@ final class PlainPasteLink: NotchPart {
         if let hotKeyID { HotKeyCenter.shared.unregister(hotKeyID) }
         hotKeyID = nil
         registeredHotKey = nil
+        if let activationObserver { NSWorkspace.shared.notificationCenter.removeObserver(activationObserver) }
+        activationObserver = nil
+        origin = ConfidentialOrigin()
         Self.log.notice("Reiner Text aus")
     }
+
+    /// App-Wechsel mitschreiben (auch für Tests aufrufbar).
+    func appActivated(_ bundleID: String?) { origin.activated(bundleID, change: pasteboard.changeCount) }
 
     func recheck() {
         guard registeredHotKey != prefs.plainPasteHotKey else { return }
@@ -145,7 +163,7 @@ final class PlainPasteLink: NotchPart {
         let snapshot = PlainPaste.capture(pasteboard)
         // Von Gnotchi erkannter Schlüssel (G43) zählt wie eine vertrauliche Kopie: Das Zurückschreiben hätte Gnotchis
         // 5-Minuten-Uhr außer Kraft gesetzt (Code-Audit 18.11.).
-        let sensitive = snapshot.concealed
+        let sensitive = snapshot.concealed || origin.isConfidential(change: pasteboard.changeCount)
             || (prefs.clipboard && prefs.clipboardSecrets && SecretDetector.kind(of: text) != nil)
         PlainPaste.writePlain(text, concealed: sensitive, to: pasteboard)
         let ours = pasteboard.changeCount

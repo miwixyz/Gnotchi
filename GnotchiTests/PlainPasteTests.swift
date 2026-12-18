@@ -89,6 +89,38 @@ final class PlainPasteTests: XCTestCase {
         XCTAssertEqual(board.string(forType: .string), "fett")
     }
 
+    /// 18.12.2026 (Handtest durchgefallen): Kopie aus Passwörter ohne Markierung, danach Wechsel in die Ziel-App.
+    func testPasswordAppCopyWithoutMarkerIsCleared() async {
+        let link = makeLink()
+        link.appActivated("com.apple.Passwords")
+        copyFormatted("passwort")
+        link.appActivated("com.apple.TextEdit")
+        let outcome = await link.run()
+        XCTAssertEqual(outcome, .cleared)
+        XCTAssertNil(board.string(forType: .string), "danach leer")
+    }
+
+    /// Eine neue, normale Kopie nach dem Passwort gilt nicht mehr als vertraulich.
+    func testLaterNormalCopyIsRestored() async {
+        let link = makeLink()
+        link.appActivated("com.apple.Passwords")
+        copyFormatted("passwort")
+        link.appActivated("com.apple.TextEdit")
+        copyFormatted("normal")
+        let outcome = await link.run()
+        XCTAssertEqual(outcome, .restored)
+    }
+
+    /// Wechsel durch Passwörter ohne Kopie macht die alte Kopie nicht vertraulich.
+    func testPasswordAppVisitWithoutCopyKeepsRestore() async {
+        copyFormatted("normal")
+        let link = makeLink()
+        link.appActivated("com.apple.Passwords")
+        link.appActivated("com.apple.TextEdit")
+        let outcome = await link.run()
+        XCTAssertEqual(outcome, .restored)
+    }
+
     func testWithoutHelperConcealedClearedLater() async throws {
         copyFormatted("passwort", concealed: true)
         _ = await makeLink(canPaste: false).run()

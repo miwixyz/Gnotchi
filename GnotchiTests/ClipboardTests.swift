@@ -24,6 +24,16 @@ final class ClipboardTests: XCTestCase {
         }
     }
 
+    /// 18.12.2026: Passwörter markiert nicht (nur public.utf8-plain-text) – die App selbst zählt als vertraulich.
+    func testPasswordAppWithoutMarkerNeverTaken() {
+        for app in ["com.apple.Passwords", "com.apple.Passwords.MenuBarExtra", "com.apple.keychainaccess"] {
+            XCTAssertEqual(decide([UTI.plain: Data("geheim".utf8)], source: app), .skip(.confidential), app)
+        }
+        if case .take = decide([UTI.plain: Data("normal".utf8)], source: "com.apple.TextEdit") {} else {
+            XCTFail("andere Apps bleiben im Verlauf")
+        }
+    }
+
     func testExcludedAppSkipped() {
         XCTAssertEqual(decide([UTI.plain: Data("x".utf8)], source: "com.bank.app", excluded: ["com.bank.app"]),
                        .skip(.excluded))

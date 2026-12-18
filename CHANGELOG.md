@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [0.61.1] — 2026-12-18
+
+### Behoben
+- **Passwörter aus Apples App Passwörter.** Die App markiert kopierte Passwörter nicht als vertraulich (gemessen unter macOS 27.3). Gnotchi hat sie deshalb in den Verlauf übernommen, und „Als reinen Text einfügen“ (⇧⌘V) hat das Passwort danach wieder in die Zwischenablage gelegt statt sie zu leeren. Jetzt gelten Kopien aus Passwörter (auch aus ihrem Menüleisten-Symbol) und aus der Schlüsselbundverwaltung immer als vertraulich: nie im Verlauf, nach ⇧⌘V geleert. Hast du schon ein Passwort im Verlauf, lösch den Eintrag dort von Hand.
+
 ## [0.61.0] — 2026-12-16
 
 ### Neu
