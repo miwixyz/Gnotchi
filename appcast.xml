@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.61.0</title>
-            <pubDate>Wed, 16 Dec 2026 23:46:09 +0100</pubDate>
+            <title>0.61.1</title>
+            <pubDate>Fri, 18 Dec 2026 11:28:37 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>369</sparkle:version>
-            <sparkle:shortVersionString>0.61.0</sparkle:shortVersionString>
+            <sparkle:version>371</sparkle:version>
+            <sparkle:shortVersionString>0.61.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Neu</h3><ul><li><b>„Zuklappen nach“.</b> Unter Einstellungen → Allgemein → Aufklappen wählst du, wie lange die große Insel offen bleibt, nachdem die Maus sie verlassen hat: 0,3 s (wie bisher), 0,6 s, 1 s oder 2 s. Praktisch, wenn man beim Greifen nach einer Taste kurz über den Rand rutscht.</li><li><b>Abtönung der ruhigen Insel.</b> Die Glas-Insel auf Bildschirmen ohne Notch gibt es jetzt klar (wie bisher), leicht oder kräftig abgetönt (Allgemein → Aussehen → „Abtönung“). Ist in den Bedienungshilfen „Transparenz reduzieren“ an, ist sie deckend dunkelgrau statt Glas.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.61.0/Gnotchi-0.61.0.zip" length="14652506" type="application/octet-stream" sparkle:edSignature="k1YXCj2qdyeTe0KmSdHS+PM045en3xoFoMzbJWWJyIioUodiGmjOtbERnlwL4tnQbNqSdGlOgjJoFadUZm+EBw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Passwörter aus Apples App Passwörter.</b> Die App markiert kopierte Passwörter nicht als vertraulich (gemessen unter macOS 27.3). Gnotchi hat sie deshalb in den Verlauf übernommen, und „Als reinen Text einfügen“ (⇧⌘V) hat das Passwort danach wieder in die Zwischenablage gelegt statt sie zu leeren. Jetzt gelten Kopien aus Passwörter (auch aus ihrem Menüleisten-Symbol) und aus der Schlüsselbundverwaltung immer als vertraulich: nie im Verlauf, nach ⇧⌘V geleert. Hast du schon ein Passwort im Verlauf, lösch den Eintrag dort von Hand.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.61.1/Gnotchi-0.61.1.zip" length="14654739" type="application/octet-stream" sparkle:edSignature="Z7r4WDnRbQqoDIB3b5yW2y2VfoPeWiwD9aLMKgkopBcMuHR9KPSs3WhrofRqAJF25yDC8mpvlUssJWF9HoxvDw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: mny221KdI4S3NEdbepAxHxv12VFg9H72Kaho+QgClRP5RNhl6z0aTd1l37E+MDdWe4ZKaeojWQjhMXq9tz93Cg==
-length: 1791
+edSignature: IOG8HqE+SDVUgmlZldTObaRZh7jTfcg/yUJb85kHjUBBI6HOa3cz2Q011b1Y0+KfrcfOFdW24mvrP9JrIz1CCw==
+length: 1770
 -->
