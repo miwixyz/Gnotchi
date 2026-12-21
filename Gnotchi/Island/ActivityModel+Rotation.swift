@@ -261,7 +261,7 @@ extension ActivityModel {
 
     /// Aktivität der kleinen Insel.
     var currentActivity: LiveActivity? {
-        Self.resolve(cursor: rotationCursor, items: rotationItems, enabled: rotationEnabled)
+        Self.resolve(cursor: rotationCursor, items: compactRotation.items, enabled: rotationEnabled, held: heldActivity)
     }
 
     func update(for app: FamilyApp) -> FamilyUpdates.Entry? {
@@ -296,8 +296,10 @@ extension ActivityModel {
     }
 
     func tick() {
-        let next = Self.advance(cursor: rotationCursor, items: rotationItems, paused: rotationPaused || trackFlash,
-                                enabled: rotationEnabled)
+        pruneHold()
+        // Festgehalten: Takt steht (die Anzeige folgt `heldActivity`, nicht dem Zeiger).
+        let next = Self.advance(cursor: rotationCursor, items: compactRotation.items,
+                                paused: rotationPaused || trackFlash || heldActivity != nil, enabled: rotationEnabled)
         if next != rotationCursor { rotationCursor = next }
     }
 

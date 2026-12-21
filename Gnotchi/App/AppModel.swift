@@ -192,6 +192,8 @@ final class AppModel {
         activity.soundAvailable = prefs.sound
         activity.soundColor = prefs.soundColor
         activity.batteryColor = prefs.headphoneBatteryColor
+        activity.timerBesideMusic = prefs.timerBesideMusic
+        activity.sideTimerColor = prefs.sideTimerColor
         activity.compactControls = prefs.compactControls
         activity.ringEnabled = prefs.ring
         activity.ringOn = prefs.ringButtons

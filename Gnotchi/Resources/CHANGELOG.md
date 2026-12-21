@@ -2,6 +2,12 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+- **Aktivität festhalten.** Laufen mehrere Sachen gleichzeitig, zeigt ein Rechtsklick auf die Insel „Nur Musik zeigen“, „Nur Timer zeigen“ usw. Die gewählte Aktivität bleibt in der kleinen Insel stehen, bis sie endet. „Wieder abwechseln“ hebt die Wahl vorher auf.
+- **Timer daneben.** Läuft ein Timer neben Musik oder Claude, setzt „Timer daneben zeigen“ (Rechtsklick) die Restzeit rechts neben diese Aktivität, statt beide abzuwechseln. Die Punkte für Mikrofon und Kamera gehen vor. Mit „Timer neben der Musik zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) passiert das bei Musik von selbst. Die Farbe der Zeit ist wählbar.
+
 ## [0.61.1] — 2026-12-18
 
 ### Behoben

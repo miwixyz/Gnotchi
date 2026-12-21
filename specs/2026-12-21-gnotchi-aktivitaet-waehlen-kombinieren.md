@@ -54,6 +54,15 @@ und kann nicht sagen „zeig nur das“.
    - *Stream Deck:* Die Funktion „Timer“ bekommt eine Option „Neben Musik zeigen an/aus“. Das ist nur nötig, wenn Michael
      es will (offene Frage 2).
 
+## Umgesetzt abweichend (21.12., beim Bau)
+
+- **Pille bleibt 180 pt breit.** Der Titel der Musik kürzt sich, statt dass die Pille wächst. Das ist ruhiger (Dauerregel
+  „feste Kästen“), und „25:00“ passt (Testbild `pill-compact-side-timer`).
+- **Mikrofon/Kamera gehen vor:** Neben der Notch stehen dann nur die Punkte, ohne Notch Punkte und Zeit.
+- Mit „Wiedergabe-Knöpfe in der kleinen Insel“ bleibt ohne Notch Pause/Wiedergabe vor der Zeit, neben der Notch steht nur
+  die Zeit.
+- Daneben stehen kann der Timer bei **Musik und Claude**. Bei Updates nicht: Deren rechter Rand ist belegt.
+
 ## Technik
 
 - `ActivityModel+Rotation.swift`: neuer Zustand `heldActivity: LiveActivity?` und `combineTimer: Bool`. Reine Funktion

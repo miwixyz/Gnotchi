@@ -299,7 +299,9 @@ struct IslandView: View {
             } else {
                 Spacer()
             }
-            if activity.compactControls {
+            if activity.showsSideTimer, let t = activity.timer {
+                compactSideTimer(info, t)
+            } else if activity.compactControls {
                 // Wiedergabe-Knöpfe dauerhaft (Michael 21.10., Schalter): Pause/Wiedergabe und Weiter statt Pegel.
                 // Mikrofon/Kamera dann als Punkt am Cover (siehe unten).
                 compactButton(info.isPlaying ? "pause.fill" : "play.fill", label: info.isPlaying ? "Pause" : "Wiedergabe") {
@@ -465,7 +467,9 @@ extension IslandView {
         case .claude?:
             if let s = activity.claudeHeadline {
                 ClaudeCompact(session: s, count: activity.claudeSessions.filter { $0.state != .done }.count, pill: pill,
-                              height: height)
+                              height: height,
+                              sideTimer: activity.showsSideTimer ? activity.timer : nil,
+                              sideTimerColor: TeleprompterView.color(activity.sideTimerColor))
             }
         case .update(let app)?:
             if let e = activity.update(for: app) {
@@ -695,6 +699,25 @@ private struct IslandBackground<S: Shape>: View {
             }
         } else {
             shape.fill(.black)
+        }
+    }
+}
+
+// Timer daneben (21.12.) – als Erweiterung, Strukturrumpf ≤ 350 Zeilen.
+extension IslandView {
+    /// Statt Pegel bzw. Knöpfen. Ohne Notch ist Platz für Pause/Wiedergabe davor, im 40-pt-Flügel neben der Notch nur
+    /// für die Zeit.
+    @ViewBuilder fileprivate func compactSideTimer(_ info: NowPlayingInfo, _ t: CountdownTimer) -> some View {
+        // Mikrofon/Kamera gehen vor: Die Punkte verschwinden nie hinter der Zeit (mit Knöpfen sitzen sie am Cover).
+        let dots = activity.privacy.isActive && !activity.compactControls
+        if dots { privacyDots.frame(height: 14) }
+        if activity.compactControls && pill {
+            compactButton(info.isPlaying ? "pause.fill" : "play.fill", label: info.isPlaying ? "Pause" : "Wiedergabe") {
+                model.playPause()
+            }
+        }
+        if pill || !dots {
+            SideTimerClock(timer: t, pill: pill, color: TeleprompterView.color(activity.sideTimerColor))
         }
     }
 }

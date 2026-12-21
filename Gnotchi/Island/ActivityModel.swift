@@ -149,6 +149,14 @@ final class ActivityModel {
     var rotationEnabled = true
     /// Nach einem Trackwechsel 3 s die breitere Form mit Titel · Interpret.
     var trackFlash = false
+    /// Per Rechtsklick festgehaltene Aktivität der kleinen Insel (ActivityModel+Hold); endet mit ihr.
+    var heldActivity: LiveActivity?
+    /// Rechtsklick „Timer daneben zeigen“: nil = keine Wahl (dann gilt `timerBesideMusic`); endet mit dem Timer.
+    var timerCombineChoice: Bool?
+    /// Einstellung „Timer neben der Musik zeigen“ (ab Werk aus).
+    var timerBesideMusic = false
+    /// Farbe der Timer-Zeit neben der Hauptaktivität.
+    var sideTimerColor = Preferences.sideTimerColorDefault
     @ObservationIgnored var rotationTask: Task<Void, Never>?
     @ObservationIgnored var flashTask: Task<Void, Never>?
     @ObservationIgnored let rotationInterval: Duration

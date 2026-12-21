@@ -21,6 +21,9 @@ struct ClaudeCompact: View {
     let count: Int
     let pill: Bool
     let height: CGFloat
+    /// Timer daneben (21.12.): ersetzt Zähler und Punkt rechts.
+    var sideTimer: CountdownTimer?
+    var sideTimerColor: Color = .orange
 
     var body: some View {
         HStack(spacing: 6) {
@@ -35,11 +38,15 @@ struct ClaudeCompact: View {
                 }
             }
             Spacer(minLength: 0)
-            if count > 1 {
-                Text(verbatim: "\(count)").font(.system(size: 10, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
-                    .monospacedDigit()
+            if let sideTimer {
+                SideTimerClock(timer: sideTimer, pill: pill, color: sideTimerColor)
+            } else {
+                if count > 1 {
+                    Text(verbatim: "\(count)").font(.system(size: 10, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
+                        .monospacedDigit()
+                }
+                Circle().fill(ClaudeStyle.color(session.state)).frame(width: 6, height: 6)
             }
-            Circle().fill(ClaudeStyle.color(session.state)).frame(width: 6, height: 6)
         }
         .padding(.horizontal, pill ? 12 : 10)
         .frame(height: height)

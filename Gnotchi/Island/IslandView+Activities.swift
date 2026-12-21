@@ -301,6 +301,31 @@ struct TimerCompact: View {
     }
 }
 
+/// Timer klein neben Musik oder Claude (21.12., „Timer daneben zeigen“). Mit Notch passt in den 40-pt-Flügel nur die
+/// Kurzform „25′“, ohne Notch Symbol und „12:40“. Ziffern mit fester Breite, damit nichts jede Sekunde springt.
+struct SideTimerClock: View {
+    let timer: CountdownTimer
+    let pill: Bool
+    let color: Color
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 1)) { context in
+            let left = timer.remaining(now: context.date)
+            HStack(spacing: 3) {
+                if pill {
+                    Image(systemName: timer.isPaused ? "pause.fill" : "timer").font(.system(size: 10, weight: .semibold))
+                }
+                Text(verbatim: pill ? CountdownTimer.clock(left) : CountdownTimer.shortClock(left))
+                    .font(.system(size: 12, weight: .semibold).monospacedDigit())
+            }
+            .foregroundStyle(color)
+            .fixedSize()
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: "Timer \(CountdownTimer.clock(left))\(timer.isPaused ? ", pausiert" : "")"))
+        }
+    }
+}
+
 /// Glas-Schicht über dem Player („Wiedergabe immer groß“): Symbol, Titel, eine Zeile; optional anklickbar.
 struct OverlayCard: View {
     let symbol: String

@@ -225,6 +225,25 @@ final class IslandViewRenderTests: XCTestCase {
     func testRenderPillCompactHeadphones() throws {
         try render(pillScreen, .compact, name: "pill-compact-headphones", withMedia: false, headphones: Self.buds)
     }
+    // Timer daneben (21.12.): rechts die Restzeit statt Pegel bzw. Knöpfen; Mikrofon/Kamera gehen vor.
+    func testRenderNotchCompactSideTimer() throws {
+        try render(notchScreen, .compact, name: "notch-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimer() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimerControls() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer-controls", cursor: .media, timerMinutes: 25,
+                   compactControls: true, sideTimer: true)
+    }
+    func testRenderNotchCompactSideTimerPrivacy() throws {
+        try render(notchScreen, .compact, name: "notch-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
+                   timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimerPrivacy() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
+                   timerMinutes: 25, sideTimer: true)
+    }
     func testRenderNotchCompactUpdate() throws {
         try render(notchScreen, .compact, name: "notch-compact-update", updates: [Self.kalli], cursor: .update(.kalli))
     }
@@ -317,7 +336,8 @@ final class IslandViewRenderTests: XCTestCase {
                         playerFirstOverlay: LiveActivity? = nil, compactControls: Bool = false,
                         notes: [NotifyWire.Note] = [], callArmed: Bool = true, weather: Weather.Forecast? = nil,
                         shelfFiles: [String] = [], drag: Bool = false, showWeatherBig: Bool = true,
-                        unread: [NotifyWire.Badge] = [], claude: [ClaudeWire.Message] = []) throws {
+                        unread: [NotifyWire.Badge] = [], claude: [ClaudeWire.Message] = [],
+                        sideTimer: Bool = false) throws {
         let layout = IslandGeometry.layout(for: screen)
         // 0.22.0: Groß schwebt abgekoppelt im eigenen Panel – Bild der schwebenden Insel, ohne Notch-Streifen.
         let state = IslandState(layout: mode == .expanded ? DetachedIsland.base : layout)
@@ -346,6 +366,7 @@ final class IslandViewRenderTests: XCTestCase {
         if timerPicker { activity.showTimerPicker() }
         if alarm { activity.timerAlarm = true }
         activity.compactControls = compactControls
+        if sideTimer { activity.applyHold(.combineTimer(true)) }
         if let playerFirstOverlay { activity.playerFirst = true; activity.select(playerFirstOverlay) }
         Self.applyExtras(activity, notes: notes, callArmed: callArmed, weather: weather, showWeatherBig: showWeatherBig)
         let shelfLink = Self.applyShelf(activity, files: shelfFiles, drag: drag)

@@ -207,6 +207,9 @@ Freigabe nicht und fragt nie danach.
 - **Live-Aktivitäten:** Läuft mehr als eine Sache gleichzeitig, wechselt die kleine Insel alle
   4 Sekunden zwischen Musik, Kopfhörern, Claude und Updates. Mit der Maus darauf bleibt sie stehen.
   Tippi-Aufnahme und kurze Hinweise haben Vorrang.
+- **Festhalten und Timer daneben (neu, ab Werk wie bisher):** Rechtsklick auf die Insel hält eine Aktivität fest, bis
+  sie endet, oder setzt die Restzeit des Timers neben Musik bzw. Claude, statt abzuwechseln. „Timer neben der Musik
+  zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) macht das bei Musik von selbst, Farbe der Zeit wählbar.
 - **Kopfhörer-Aktivität:** Solange der Ton über Bluetooth läuft, zeigt die Insel ein
   Kopfhörer-Symbol, ohne Notch auch den Namen.
 - **Updates der App-Familie:** Meldet Tippi, Kalli, Qotti oder Seam ein bereites Update, steht es

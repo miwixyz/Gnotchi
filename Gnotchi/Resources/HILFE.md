@@ -50,6 +50,14 @@ ihr kein Text, deshalb siehst du Namen und Versionen dort erst in der großen In
 Tippi-Aufnahme und kurze Hinweise wechseln nicht mit, sie haben Vorrang. Die Rotation lässt sich
 ausschalten, dann zeigt die Insel immer die erste Aktivität.
 
+**Festhalten und Timer daneben:** Ein Rechtsklick (oder control-Klick) auf die Insel zeigt bei mehreren
+Aktivitäten „Nur Musik zeigen“, „Nur Timer zeigen“ usw. Die gewählte Aktivität bleibt stehen, bis sie endet,
+danach wechselt die Insel wieder. „Wieder abwechseln“ hebt die Wahl vorher auf. Läuft ein Timer neben Musik
+oder Claude, setzt „Timer daneben zeigen“ die Restzeit rechts neben diese Aktivität, statt abzuwechseln. Mit Notch
+steht dort die Kurzform („25′“), ohne Notch die volle Zeit. Die Punkte für Mikrofon und Kamera gehen vor.
+Die Wahl endet mit dem Timer. Soll der Timer immer neben der Musik stehen, schalte unter Einstellungen →
+Aktivitäten „Timer neben der Musik zeigen“ ein. Dort ist auch die Farbe der Zeit wählbar.
+
 **Medienfilter:** In den Einstellungen unter „Live-Aktivitäten“ steht jede Wiedergabe-App mit eigenem
 Schalter, zum Beispiel Spotify an und Safari aus. Ist eine App aus, erscheint ihre Wiedergabe nie in der
 Insel. Die Liste zeigt bekannte Apps, die auf deinem Mac installiert sind, und jede App, die seit dem
@@ -484,7 +492,7 @@ dein Standort.
 - **Spiegel in der Notch**, **Timer-Ablauf bis Klick anzeigen:** ab Werk an. **Timer-Ton:** ab Werk „Glass“, oder „Kein Ton“.
 - **Aufklappen nach:** Sofort, 0,3 s, 0,6 s oder 1 s. So lange musst du mit der Maus auf der kleinen Insel bleiben, bis sie aufgeht.
 - **Zuklappen nach:** 0,3 s (ab Werk), 0,6 s, 1 s oder 2 s. So lange bleibt die große Insel offen, nachdem die Maus sie verlassen hat.
-- **Live-Aktivitäten:** „Rotation“, „Kopfhörer-Aktivität“ und „Updates der App-Familie“, jeweils ab Werk an. Darunter der Medienfilter mit einem Schalter je Wiedergabe-App.
+- **Live-Aktivitäten:** „Rotation“, „Kopfhörer-Aktivität“ und „Updates der App-Familie“, jeweils ab Werk an. Unter „Rotation“ „Timer neben der Musik zeigen“ (ab Werk aus) und die Farbe der Timer-Zeit. Darunter der Medienfilter mit einem Schalter je Wiedergabe-App.
 - **Claude Code in der Notch** (Aktivitäten), **Ungelesen-Zahlen zeigen** (Mitteilungen): ab Werk aus. **Zähler auch in der kleinen Insel:** ab Werk an.
 - **Bei Anmeldung starten:** Gnotchi startet nach dem Anmelden.
 - **Nach Updates suchen …:** sucht sofort nach einer neuen Version.

@@ -252,6 +252,7 @@ extension SettingsView {
         card("Anzeigen") {
             toggleRow("Rotation", isOn: $prefs.liveRotation)
                 .onChange(of: prefs.liveRotation) { model.applyNotchSetting() }
+            sideTimerRows
             toggleRow("Batterie in der Ruhe-Insel", isOn: $prefs.batteryIdle)
                 .onChange(of: prefs.batteryIdle) { model.applyNotchSetting() }
             toggleRow("Kopfhörer-Hinweis", isOn: $prefs.headphoneNotice)

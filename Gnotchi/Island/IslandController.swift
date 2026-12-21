@@ -492,6 +492,14 @@ extension IslandController {
     /// zurück; Überfahren-Meldungen währenddessen werden ignoriert und danach an der Mauslage nachgeholt.
     func showContextMenu(_ event: NSEvent, in view: NSView, displayID: CGDirectDisplayID) {
         let menu = NSMenu()
+        // 21.12.: Aktivität festhalten, Timer daneben – nur Namen aus festen Texten (ActivityModel.holdTitle).
+        let holds = activity.holdMenuEntries
+        for entry in holds {
+            let item = ClosureMenuItem(title: entry.title) { [weak self] in self?.activity.applyHold(entry.action) }
+            item.state = entry.checked ? .on : .off
+            menu.addItem(item)
+        }
+        if !holds.isEmpty { menu.addItem(.separator()) }
         for item in Self.contextMenuItems {
             menu.addItem(ClosureMenuItem(title: item.title) { [weak self] in self?.openWindow(item.windowID) })
         }
