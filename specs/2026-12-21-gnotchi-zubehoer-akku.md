@@ -46,6 +46,22 @@ Bluetooth-Kurztest mit der Maus entfällt. Der entscheidende Weg ist der Empfän
 Entscheidung danach: Schritt 1 grün → zuerst den Bolt-Weg bauen (Stufe 1). Bluetooth nur, wenn Schritt 2 Geräte mit
 Wert findet. Schritt 1 rot → Funktion ruht, bis ein Gerät per Bluetooth einen Wert meldet.
 
+## Messergebnis Schritt 1 (21.12., Mac mini)
+
+Messprogramm als eigene App mit eigener Kennung (`dev.mwlr.boltprobe`, ad hoc signiert, per `open` gestartet, also
+nicht mit den Freigaben des Terminals):
+
+- **Wert da:** Der Bolt-Empfänger (PID `0xc548`) antwortet auf der Herstellerseite `0xFF00`. Platz 6 meldet den Namen
+  „MX Master 4“ und über „Unified Battery“ (`0x1004`) **30 %**, Stufe „niedrig“ (`0x02`), lädt nicht. Plätze 1–5 melden
+  „kein Gerät“ (HID++-Fehler `0x8F`/`0x04`).
+- **Keine Freigabe nötig:** `IOHIDManagerOpen` und `IOHIDDeviceOpen` geben `0` zurück. Die Eingabeüberwachung steht
+  vorher und nachher auf „nie gefragt“, macOS hat keinen Dialog gezeigt.
+- **Options+ ungestört:** Der Logi-Dienst lief die ganze Zeit. Im Protokoll stehen zur Messzeit keine Fehler, nur
+  ältere Bluetooth-Meldungen ohne Bezug.
+- **Noch offen (nur Michael):** Zeigt Options+ ebenfalls etwa 30 %? Warnt Options+ selbst bei schwachem Akku?
+
+Ergebnis: Schritt 1 grün. Zuerst wird der Bolt-Weg gebaut.
+
 ## Entscheidungen (Vorschlag, Michael bestätigt beim Bau)
 
 1. **Wann gelesen wird:** beim Verbinden eines Geräts, danach alle **30 Minuten** und nach dem Aufwachen. Nie im
