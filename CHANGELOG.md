@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unveröffentlicht]
+## [0.64.0] — 2026-12-21
 
 ### Hinzugefügt
 - **Downloads aus loadwlr.** Lädt loadwlr ein Video, zeigt die Insel den Fortschritt als Ring mit Prozent, bei mehreren Downloads „3 Downloads“ und den langsamsten Stand. Ist ein Download fertig, steht kurz „Fertig“. Schlägt einer fehl, bleibt „Fehlgeschlagen“ stehen, bis du daraufklickst. Ein Klick holt loadwlr nach vorn. Kommt 60 s lang keine Meldung, steht dort „loadwlr antwortet nicht“. Der Timer kann daneben stehen (Rechtsklick). Einschalten unter Einstellungen → Aktivitäten → „Downloads aus loadwlr anzeigen“ (ab Werk aus), Farbe des Fortschritts wählbar, Taste „Downloads“ in der großen Insel und am Stream Deck. Braucht loadwlr ab 0.4.0. loadwlr meldet nur Nummer, Anteil und Zustand eines Downloads, nie Titel oder Adresse.
