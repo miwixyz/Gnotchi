@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.63.0</title>
-            <pubDate>Mon, 21 Dec 2026 16:33:51 +0100</pubDate>
+            <title>0.64.0</title>
+            <pubDate>Mon, 21 Dec 2026 20:10:37 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>378</sparkle:version>
-            <sparkle:shortVersionString>0.63.0</sparkle:shortVersionString>
+            <sparkle:version>381</sparkle:version>
+            <sparkle:shortVersionString>0.64.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Geräte-Rangfolge.</b> Die Favoriten im Mixer sind jetzt eine Rangfolge, die du unter Einstellungen → Audio → „Geräte-Rangfolge“ per Ziehen sortierst. Mit „Ausgabe automatisch wählen“ und „Mikrofon automatisch wählen“ (beide ab Werk aus) stellt Gnotchi beim Anschließen oder Trennen eines Geräts auf das höchste angeschlossene Gerät der Liste um, etwa auf die AirPods, sobald sie verbunden sind. Ein Hinweis zeigt das neue Gerät, „Zurück“ stellt das vorherige wieder ein. Eine Wahl von Hand bleibt bis zum nächsten Anschließen oder Trennen stehen. Nach dem Aufwachen und beim Start stellt Gnotchi nicht um, und das Mikrofon wechselt nie, solange eine App es nutzt. Neue Taste „Geräte-Automatik“ in der großen Insel und am Stream Deck (ab Werk aus), Farbe des Hinweises wählbar.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.63.0/Gnotchi-0.63.0.zip" length="14728819" type="application/octet-stream" sparkle:edSignature="bRaeJtcKArRzfXOasD+jjShr3jTZqHSs2sW9yLEUR9cknKy9Eibz6fmvPZMUHtTx9kknfXkZQNdxUD0g+IDYBQ=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Downloads aus loadwlr.</b> Lädt loadwlr ein Video, zeigt die Insel den Fortschritt als Ring mit Prozent, bei mehreren Downloads „3 Downloads“ und den langsamsten Stand. Ist ein Download fertig, steht kurz „Fertig“. Schlägt einer fehl, bleibt „Fehlgeschlagen“ stehen, bis du daraufklickst. Ein Klick holt loadwlr nach vorn. Kommt 60 s lang keine Meldung, steht dort „loadwlr antwortet nicht“. Der Timer kann daneben stehen (Rechtsklick). Einschalten unter Einstellungen → Aktivitäten → „Downloads aus loadwlr anzeigen“ (ab Werk aus), Farbe des Fortschritts wählbar, Taste „Downloads“ in der großen Insel und am Stream Deck. Braucht loadwlr ab 0.4.0. loadwlr meldet nur Nummer, Anteil und Zustand eines Downloads, nie Titel oder Adresse.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.64.0/Gnotchi-0.64.0.zip" length="14782867" type="application/octet-stream" sparkle:edSignature="J1o9ICkvWxSxfzpcuD58Rce4rh3RYt/hsGMFzmiw0BQzG9/YZJkVI5naoQuY2qYVr4AM6pRZLDMez/RIQLmCAg=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: irdmwm8+vBfnUpNjsMfPdQ/ElykiOtJKqFsJIjqqmIJ0HPwakqIN6ZyygH5fL1SMdJofDFlIRV4bIRjR/GQ5Bg==
-length: 2035
+edSignature: WwkYEqXLU2UT1xXABT2GiONq3nR70+OUBd88poEWBte5+Bj8Ggg+MH+Yuwb5q926HinkfcdwNXHnBG/IIOyrBw==
+length: 1988
 -->
