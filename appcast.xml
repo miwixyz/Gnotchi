@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.61.1</title>
-            <pubDate>Fri, 18 Dec 2026 11:28:37 +0100</pubDate>
+            <title>0.62.0</title>
+            <pubDate>Mon, 21 Dec 2026 15:28:24 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>371</sparkle:version>
-            <sparkle:shortVersionString>0.61.1</sparkle:shortVersionString>
+            <sparkle:version>375</sparkle:version>
+            <sparkle:shortVersionString>0.62.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Behoben</h3><ul><li><b>Passwörter aus Apples App Passwörter.</b> Die App markiert kopierte Passwörter nicht als vertraulich (gemessen unter macOS 27.3). Gnotchi hat sie deshalb in den Verlauf übernommen, und „Als reinen Text einfügen“ (⇧⌘V) hat das Passwort danach wieder in die Zwischenablage gelegt statt sie zu leeren. Jetzt gelten Kopien aus Passwörter (auch aus ihrem Menüleisten-Symbol) und aus der Schlüsselbundverwaltung immer als vertraulich: nie im Verlauf, nach ⇧⌘V geleert. Hast du schon ein Passwort im Verlauf, lösch den Eintrag dort von Hand.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.61.1/Gnotchi-0.61.1.zip" length="14654739" type="application/octet-stream" sparkle:edSignature="Z7r4WDnRbQqoDIB3b5yW2y2VfoPeWiwD9aLMKgkopBcMuHR9KPSs3WhrofRqAJF25yDC8mpvlUssJWF9HoxvDw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Aktivität festhalten.</b> Laufen mehrere Sachen gleichzeitig, zeigt ein Rechtsklick auf die Insel „Nur Musik zeigen“, „Nur Timer zeigen“ usw. Die gewählte Aktivität bleibt in der kleinen Insel stehen, bis sie endet. „Wieder abwechseln“ hebt die Wahl vorher auf.</li><li><b>Timer daneben.</b> Läuft ein Timer neben Musik oder Claude, setzt „Timer daneben zeigen“ (Rechtsklick) die Restzeit rechts neben diese Aktivität, statt beide abzuwechseln. Die Punkte für Mikrofon und Kamera gehen vor. Mit „Timer neben der Musik zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) passiert das bei Musik von selbst. Die Farbe der Zeit ist wählbar.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.62.0/Gnotchi-0.62.0.zip" length="14668302" type="application/octet-stream" sparkle:edSignature="4XxSCQrRcft7LCBaxQzdaVc8gyhurOiGVNTS8xnJGUU++IdJ9Yx3EI+wNgRfOl4f4nk2+fyOKhbSQ9XqnKm0Aw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: IOG8HqE+SDVUgmlZldTObaRZh7jTfcg/yUJb85kHjUBBI6HOa3cz2Q011b1Y0+KfrcfOFdW24mvrP9JrIz1CCw==
-length: 1770
+edSignature: w4P7xJWBPDvz6U0nXS4ll/pXl6gwbbUpmxUiIkGNaoHcEy6yF3yp+oijzZt93z3tPs1TGOuuO8KeVRfyGF5FBw==
+length: 1885
 -->
