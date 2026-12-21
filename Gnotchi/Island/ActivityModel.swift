@@ -164,6 +164,12 @@ final class ActivityModel {
     var deviceAutoOn = false
     @ObservationIgnored var deviceAutoToggle: (() -> Void)?
     @ObservationIgnored var deviceRevert: (() -> Void)?
+    /// Downloads (G72): Zeile aus `LoadwlrLink`, Zahl der fertigen seit dem Start, Farbe, Klick öffnet loadwlr.
+    private(set) var downloadSummary: LoadwlrLink.Summary?
+    private(set) var downloadFinished = 0
+    var downloadColor = LoadwlrLink.colorDefault
+    var downloadsAvailable = false
+    @ObservationIgnored var openDownloads: (() -> Void)?
     @ObservationIgnored var rotationTask: Task<Void, Never>?
     @ObservationIgnored var flashTask: Task<Void, Never>?
     @ObservationIgnored let rotationInterval: Duration
@@ -378,5 +384,11 @@ final class ActivityModel {
         noticeTask?.cancel()
         noticeTask = nil
         notice = nil
+    }
+
+    /// Downloads (G72): neue Zeile von `LoadwlrLink`.
+    func setDownloads(_ s: LoadwlrLink.Summary?, finished: Int) {
+        if downloadSummary != s { downloadSummary = s }
+        if downloadFinished != finished { downloadFinished = finished }
     }
 }

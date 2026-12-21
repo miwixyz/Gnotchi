@@ -183,6 +183,8 @@ struct ChipRow: View {
             symbol(headphones?.symbol ?? "headphones", tint)
         case .claude:
             symbol("sparkles", tint)
+        case .download:
+            symbol("arrow.down.circle", tint)
         case .update(let app):
             AppSymbol(bundleID: app.bundleID, size: 14)
         }
@@ -212,6 +214,7 @@ struct ChipRow: View {
         case .timer: "Timer"
         case .headphones: "Kopfhörer"
         case .claude: "Claude"
+        case .download: "Downloads"
         case .update(let app): "Update \(app.name)"
         }
     }
@@ -298,6 +301,69 @@ struct TimerCompact: View {
         }
         .accessibilityElement(children: .combine)
         .transition(.opacity)
+    }
+}
+
+/// Download von loadwlr in der kleinen Insel (G72): links ein Ring mit dem Fortschritt, rechts Prozent (bzw. der Timer
+/// daneben). Nur feste Texte und Zahlen, nichts aus der Meldung. Klick holt loadwlr nach vorn.
+struct DownloadCompact: View {
+    let summary: LoadwlrLink.Summary
+    let pill: Bool
+    let height: CGFloat
+    let color: Color
+    var sideTimer: CountdownTimer?
+    var sideTimerColor: Color = .orange
+    let onOpen: () -> Void
+
+    var body: some View {
+        let texts = LoadwlrLink.texts(summary)
+        Button(action: onOpen) {
+            HStack(spacing: 6) {
+                DownloadGlyph(summary: summary, color: color, size: 14)
+                if pill {
+                    Text(verbatim: texts.title).font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+                        .lineLimit(1).truncationMode(.tail)
+                }
+                Spacer(minLength: 0)
+                if let sideTimer {
+                    SideTimerClock(timer: sideTimer, pill: pill, color: sideTimerColor)
+                } else if !texts.value.isEmpty {
+                    Text(verbatim: texts.value).font(.system(size: 12, weight: .semibold).monospacedDigit())
+                        .foregroundStyle(color).fixedSize()
+                }
+            }
+            .padding(.horizontal, pill ? 12 : 10)
+            .frame(height: height)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: "\(texts.title) \(texts.value), loadwlr öffnen"))
+        .transition(.opacity)
+    }
+}
+
+/// Symbol je Zustand: Fortschrittsring, Häkchen, Warnung.
+struct DownloadGlyph: View {
+    let summary: LoadwlrLink.Summary
+    let color: Color
+    let size: CGFloat
+
+    var body: some View {
+        switch summary {
+        case .running(_, let fraction):
+            ZStack {
+                Circle().stroke(color.opacity(0.25), lineWidth: 2)
+                Circle().trim(from: 0, to: max(0.02, fraction)).stroke(color, style: .init(lineWidth: 2, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+            }
+            .frame(width: size, height: size)
+        case .stale:
+            Image(systemName: "exclamationmark.circle").font(.system(size: size - 2, weight: .semibold)).foregroundStyle(.yellow)
+        case .done:
+            Image(systemName: "checkmark.circle.fill").font(.system(size: size - 2, weight: .semibold)).foregroundStyle(.green)
+        case .failed:
+            Image(systemName: "xmark.octagon.fill").font(.system(size: size - 2, weight: .semibold)).foregroundStyle(.red)
+        }
     }
 }
 

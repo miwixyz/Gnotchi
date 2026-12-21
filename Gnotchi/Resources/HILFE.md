@@ -58,6 +58,14 @@ steht dort die Kurzform („25′“), ohne Notch die volle Zeit. Die Punkte fü
 Die Wahl endet mit dem Timer. Soll der Timer immer neben der Musik stehen, schalte unter Einstellungen →
 Aktivitäten „Timer neben der Musik zeigen“ ein. Dort ist auch die Farbe der Zeit wählbar.
 
+**Downloads aus loadwlr (neu, ab Werk aus):** Schalte unter Einstellungen → Aktivitäten „Downloads aus loadwlr
+anzeigen“ ein. Lädt loadwlr ein Video, zeigt die Insel einen Ring mit Prozent, bei mehreren Downloads „3 Downloads“
+und den langsamsten Stand. Fertig: kurz „Fertig“ mit Häkchen. Fehler: „Fehlgeschlagen“ bleibt stehen, bis du
+daraufklickst. Ein Klick holt loadwlr nach vorn. Kommt 60 s lang keine Meldung, steht „loadwlr antwortet nicht“.
+Wird loadwlr beendet, verschwinden seine Downloads. Der Timer kann daneben stehen (Rechtsklick → „Timer daneben
+zeigen“). Die Taste „Downloads“ in der großen Insel und am Stream Deck zeigt laufende Downloads groß, sonst öffnet sie
+loadwlr. Braucht loadwlr ab 0.4.0. loadwlr meldet nur Nummer, Anteil und Zustand, nie Titel oder Adresse.
+
 **Medienfilter:** In den Einstellungen unter „Live-Aktivitäten“ steht jede Wiedergabe-App mit eigenem
 Schalter, zum Beispiel Spotify an und Safari aus. Ist eine App aus, erscheint ihre Wiedergabe nie in der
 Insel. Die Liste zeigt bekannte Apps, die auf deinem Mac installiert sind, und jede App, die seit dem

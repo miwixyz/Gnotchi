@@ -97,3 +97,17 @@ führt zur Datei. Zuerst für loadwlr (Stufe 1), danach für Browser-Downloads (
    bräuchte den Pfad über einen geschützten Weg (Auftragsdatei), nie über die offene Mitteilung.
 2. **Erst Stufe 1 (loadwlr) bauen.** Stufe 2 (Browser) bleibt in dieser Spec stehen, wird aber erst nach der Messung aus
    Punkt 6 geplant.
+
+## Umgesetzt (Stufe 1, 21.12.)
+
+- loadwlr: `Downloader.progressInfo` meldet jeden Auftrag (`handoff ?? id`), Test `ProgressInfoTests` (3).
+- Gnotchi: `Activities/LoadwlrLink.swift` (Schema, Einordnen, Zeile, Betrieb), Aktivität `.download`, kleine Anzeige
+  `DownloadCompact` mit Ring und Prozent (Timer daneben möglich), große Anzeige über `ActivityCard`, Taste und
+  Stream-Deck-Funktion „Downloads“, Farbe wählbar (Standard `#8FD3FF`), Einstellungen unter Aktivitäten.
+- **Abweichend:** „Fertig“ steht 3 s, wie geplant, aber ohne eigene Liste der letzten 5 fertigen Downloads. Die große Insel
+  zeigt nur die Zahl „Seit dem Start fertig: n“, weil Gnotchi ohne Titel nichts Unterscheidbares hätte.
+- **Abweichend:** Fehlertext in der Pille kurz „Fehlgeschlagen“ (Testbild: „Download fehlgeschlagen“ wurde abgeschnitten).
+- Die große Insel ist in den Testbildern nicht prüfbar (der Testaufbau zeichnet die abgekoppelte große Insel generell
+  leer, auch bestehende Ansichten); sie wird in der Testversion geprüft.
+- Stufe 2 (Browser) bleibt offen, Messung aus Punkt 6 zuerst.
+

@@ -318,7 +318,7 @@ final class IslandViewRenderTests: XCTestCase {
                         notes: [NotifyWire.Note] = [], callArmed: Bool = true, weather: Weather.Forecast? = nil,
                         shelfFiles: [String] = [], drag: Bool = false, showWeatherBig: Bool = true,
                         unread: [NotifyWire.Badge] = [], claude: [ClaudeWire.Message] = [],
-                        sideTimer: Bool = false) throws {
+                        sideTimer: Bool = false, download: LoadwlrLink.Summary? = nil) throws {
         let layout = IslandGeometry.layout(for: screen)
         // 0.22.0: Groß schwebt abgekoppelt im eigenen Panel – Bild der schwebenden Insel, ohne Notch-Streifen.
         let state = IslandState(layout: mode == .expanded ? DetachedIsland.base : layout)
@@ -346,7 +346,7 @@ final class IslandViewRenderTests: XCTestCase {
         if let timerMinutes { activity.startTimer(minutes: timerMinutes); activity.rotationCursor = cursor }
         if timerPicker { activity.showTimerPicker() }
         if alarm { activity.timerAlarm = true }
-        activity.compactControls = compactControls
+        activity.compactControls = compactControls; activity.setDownloads(download, finished: 0)
         if sideTimer { activity.applyHold(.combineTimer(true)) }
         if let playerFirstOverlay { activity.playerFirst = true; activity.select(playerFirstOverlay) }
         Self.applyExtras(activity, notes: notes, callArmed: callArmed, weather: weather, showWeatherBig: showWeatherBig)
@@ -513,5 +513,25 @@ extension IslandViewRenderTests {
     func testRenderPillCompactSideTimerPrivacy() throws {
         try render(pillScreen, .compact, name: "pill-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
                    timerMinutes: 25, sideTimer: true)
+    }
+}
+
+// Downloads aus loadwlr (G72) – als Erweiterung, Klassenrumpf ≤ 350 Zeilen.
+extension IslandViewRenderTests {
+    func testRenderNotchCompactDownload() throws {
+        try render(notchScreen, .compact, name: "notch-compact-download", withMedia: false, cursor: .download,
+                   download: .running(count: 1, fraction: 0.42))
+    }
+    func testRenderPillCompactDownload() throws {
+        try render(pillScreen, .compact, name: "pill-compact-download", withMedia: false, cursor: .download,
+                   download: .running(count: 3, fraction: 0.18))
+    }
+    func testRenderPillCompactDownloadSideTimer() throws {
+        try render(pillScreen, .compact, name: "pill-compact-download-side-timer", withMedia: false, cursor: .download,
+                   timerMinutes: 25, sideTimer: true, download: .running(count: 1, fraction: 0.42))
+    }
+    func testRenderPillCompactDownloadFailed() throws {
+        try render(pillScreen, .compact, name: "pill-compact-download-failed", withMedia: false, cursor: .download,
+                   download: .failed(count: 1))
     }
 }

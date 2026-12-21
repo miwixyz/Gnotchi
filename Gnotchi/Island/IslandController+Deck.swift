@@ -20,6 +20,9 @@ extension IslandController {
         case .mic, .devices:
             activity.ringTap(b)   // stummschalten bzw. Geräte-Automatik umschalten braucht keine Insel
             return
+        case .downloads where activity.downloadSummary == nil:
+            activity.ringTap(b)   // kein Download: nur loadwlr öffnen, Insel bleibt zu (G72)
+            return
         default:
             break
         }

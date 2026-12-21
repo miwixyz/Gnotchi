@@ -26,6 +26,8 @@ final class AppModel {
     /// Geräte-Rangfolge (G71): automatische Wahl von Ausgabe und Mikrofon, ab Werk aus. Angelegt beim ersten
     /// `applyNotchSetting` (Start), meldet sich dann selbst bei der Insel an.
     @ObservationIgnored lazy var deviceAuto = DeviceAutoSwitch(activity: activity, allowStart: allowStart)
+    /// Downloads aus loadwlr (G72), ab Werk aus; angelegt wie `deviceAuto`.
+    @ObservationIgnored lazy var downloads = LoadwlrLink(activity: activity, allowStart: allowStart)
     /// Quellen der Insel, je mit eigenem Schalter; die erste ist die Musik (im Test Attrappen).
     @ObservationIgnored private let features: [NotchFeature]
     /// Indizes der laufenden Quellen.
@@ -189,6 +191,7 @@ final class AppModel {
     /// Beim Start und bei jeder Änderung eines Schalters aufgerufen; im Testlauf wirkungslos.
     func applyNotchSetting() {
         deviceAuto.micWatchOn = prefs.micCamera || prefs.meetingDuck   // Mikrofon-Erkennung läuft (G71)
+        _ = downloads
         activity.setRotationEnabled(prefs.liveRotation)
         activity.setMirrorEnabled(prefs.mirror)
         activity.timerAlarmEnabled = prefs.timerAlarm

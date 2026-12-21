@@ -6,6 +6,8 @@ enum LiveActivity: Hashable, Sendable {
     case event, timer, media, headphones
     /// Claude-Code-Sitzung arbeitet oder wartet (0.9.0 Code & KI).
     case claude
+    /// Downloads von loadwlr (G72).
+    case download
     case update(FamilyApp)
 }
 
@@ -21,9 +23,9 @@ extension ActivityModel {
 
     /// Feste Reihenfolge: Termin (0.5.0, das Dringendste), Timer, Medien, Kopfhörer, Updates der Familie.
     nonisolated static func rotationItems(event: Bool = false, timer: Bool = false, media: Bool, headphones: Bool,
-                                          claude: Bool = false, updates: [FamilyApp]) -> [LiveActivity] {
+                                          claude: Bool = false, download: Bool = false, updates: [FamilyApp]) -> [LiveActivity] {
         (event ? [.event] : []) + (timer ? [.timer] : []) + (media ? [.media] : []) + (headphones ? [.headphones] : [])
-            + (claude ? [.claude] : []) + updates.map(LiveActivity.update)
+            + (claude ? [.claude] : []) + (download ? [.download] : []) + updates.map(LiveActivity.update)
     }
 
     /// Was gerade zu sehen ist: der Zeiger, solange seine Aktivität noch läuft und die Rotation an ist, sonst die erste.
@@ -49,7 +51,8 @@ extension ActivityModel {
 
     var rotationItems: [LiveActivity] {
         Self.rotationItems(event: upcomingEvent != nil, timer: timer != nil, media: media.isVisible,
-                           headphones: headphones != nil, claude: claudeActive, updates: allUpdates.map(\.app))
+                           headphones: headphones != nil, claude: claudeActive, download: downloadSummary != nil,
+                           updates: allUpdates.map(\.app))
     }
 
     /// Zeilen über der Musik bzw. in der großen Insel: je Update eine, dazu der Termin.
@@ -62,7 +65,7 @@ extension ActivityModel {
     /// Was die große Insel groß zeigt: dieselbe Aktivität wie die kleine. Ohne Aktivität Mikrofon/Kamera bzw.
     /// die (pausierte) Musik.
     enum BigContent: Equatable {
-        case media, event, timer, timerPicker, awake, alarm, headphones, claude, update(FamilyApp), privacy, mirror, weather, shelf,
+        case media, event, timer, timerPicker, awake, alarm, headphones, claude, download, update(FamilyApp), privacy, mirror, weather, shelf,
              clipboard, speedtest, mixer, sound, none
     }
 
@@ -87,6 +90,7 @@ extension ActivityModel {
         case .media?: .media
         case .headphones?: .headphones
         case .claude?: .claude
+        case .download?: .download
         case .update(let app)?: .update(app)
         case nil: privacy ? .privacy : (hasMediaInfo ? .media : idle)
         }
@@ -107,7 +111,8 @@ extension ActivityModel {
     /// gerade dann will man zurück) – in der Rotation der kleinen Insel nur laufende.
     var chipItems: [LiveActivity] {
         Self.rotationItems(event: upcomingEvent != nil, timer: timer != nil, media: media.isVisible,
-                           headphones: headphones != nil, claude: !claudeSessions.isEmpty, updates: allUpdates.map(\.app))
+                           headphones: headphones != nil, claude: !claudeSessions.isEmpty, download: downloadSummary != nil,
+                           updates: allUpdates.map(\.app))
     }
 
     /// Was die große Insel zeigt: die gewählte bzw. gerade rotierende Sache aus der Leiste.

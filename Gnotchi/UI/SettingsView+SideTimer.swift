@@ -11,5 +11,6 @@ extension SettingsView {
                                                       set: { prefs.sideTimerColor = $0; model.applyNotchSetting() }))
         note("Rechtsklick auf die Insel: eine Aktivität festhalten oder den Timer daneben zeigen.",
              symbol: "info.circle", color: FamilyTheme.textSecondary)
+        downloadsRows   // G72
     }
 }

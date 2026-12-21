@@ -213,6 +213,9 @@ Freigabe nicht und fragt nie danach.
 - **Festhalten und Timer daneben (neu, ab Werk wie bisher):** Rechtsklick auf die Insel hält eine Aktivität fest, bis
   sie endet, oder setzt die Restzeit des Timers neben Musik bzw. Claude, statt abzuwechseln. „Timer neben der Musik
   zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) macht das bei Musik von selbst, Farbe der Zeit wählbar.
+- **Downloads aus loadwlr (neu, ab Werk aus):** Fortschritt der Downloads der Schwester-App loadwlr als Ring mit Prozent,
+  danach kurz „Fertig“; Fehler bleiben stehen, bis man klickt. Klick holt loadwlr nach vorn, Timer kann daneben stehen,
+  Taste „Downloads“ in Insel und Stream Deck. loadwlr meldet nur Nummer, Anteil und Zustand, nie Titel oder Adresse.
 - **Kopfhörer-Aktivität:** Solange der Ton über Bluetooth läuft, zeigt die Insel ein
   Kopfhörer-Symbol, ohne Notch auch den Namen.
 - **Updates der App-Familie:** Meldet Tippi, Kalli, Qotti oder Seam ein bereites Update, steht es

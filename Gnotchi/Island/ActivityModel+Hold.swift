@@ -32,6 +32,7 @@ extension ActivityModel {
         case .media: "Musik"
         case .headphones: "Kopfhörer"
         case .claude: "Claude Code"
+        case .download: "Downloads"
         case .update(let app): "Update \(app.name)"
         }
     }
@@ -45,7 +46,7 @@ extension ActivityModel {
 
     /// Neben diesen Aktivitäten kann der Timer stehen (ihr rechter Rand ist frei genug).
     nonisolated static func takesSideTimer(_ item: LiveActivity?) -> Bool {
-        item == .media || item == .claude
+        item == .media || item == .claude || item == .download
     }
 
     /// Rotation der kleinen Insel mit kombiniertem Timer: Steht er daneben, wechselt er nicht mehr mit.

@@ -471,6 +471,13 @@ extension IslandView {
                               sideTimer: activity.showsSideTimer ? activity.timer : nil,
                               sideTimerColor: TeleprompterView.color(activity.sideTimerColor))
             }
+        case .download?:
+            if let d = activity.downloadSummary {
+                DownloadCompact(summary: d, pill: pill, height: height, color: TeleprompterView.color(activity.downloadColor),
+                                sideTimer: activity.showsSideTimer ? activity.timer : nil,
+                                sideTimerColor: TeleprompterView.color(activity.sideTimerColor),
+                                onOpen: { activity.openDownloads?() })
+            }
         case .update(let app)?:
             if let e = activity.update(for: app) {
                 UpdateCompact(entry: e, privacy: activity.privacy, pill: pill, height: height) { onOpenUpdate(app) }
@@ -522,6 +529,13 @@ extension IslandView {
                     OverlayCard(symbol: ClaudeStyle.symbol, tint: ClaudeStyle.color(s.state), title: s.project,
                                 subtitle: s.statusLine, onTap: { ClaudeLink.open(s) })
                 }
+            case .download:
+                if let d = activity.downloadSummary {
+                    let t = LoadwlrLink.texts(d)
+                    OverlayCard(symbol: "arrow.down.circle.fill", tint: TeleprompterView.color(activity.downloadColor),
+                                title: [t.title, t.value].filter { !$0.isEmpty }.joined(separator: " · "),
+                                subtitle: "loadwlr öffnen", onTap: { activity.openDownloads?() })
+                }
             case .update(let app):
                 if let e = activity.update(for: app) {
                     OverlayCard(symbol: "arrow.down.circle.fill", tint: .white, title: e.label,
@@ -554,6 +568,7 @@ extension IslandView {
             }
         case .headphones: headphonesBig(top: top)
         case .claude: claudeBig(top: top)
+        case .download: downloadBig(top: top)
         case .update(let app):
             if let e = activity.update(for: app) {
                 ActivityCard(title: e.label, subtitle: "Zum Installieren öffnen", action: "Öffnen", onTap: { onOpenUpdate(app) },
@@ -718,6 +733,21 @@ extension IslandView {
         }
         if pill || !dots {
             SideTimerClock(timer: t, pill: pill, color: TeleprompterView.color(activity.sideTimerColor))
+        }
+    }
+}
+
+// Downloads groß (G72) – als Erweiterung, Strukturrumpf ≤ 350 Zeilen.
+extension IslandView {
+    @ViewBuilder fileprivate func downloadBig(top: CGFloat) -> some View {
+        if let d = activity.downloadSummary {
+            let t = LoadwlrLink.texts(d)
+            let finished = activity.downloadFinished
+            ActivityCard(title: [t.title, t.value].filter { !$0.isEmpty }.joined(separator: " · "),
+                         subtitle: finished == 0 ? "Aus loadwlr" : "Seit dem Start fertig: \(finished)",
+                         action: "Öffnen", onTap: { activity.openDownloads?() },
+                         leading: { DownloadGlyph(summary: d, color: TeleprompterView.color(activity.downloadColor), size: 40) })
+            .padding(.top, top).transition(.opacity)
         }
     }
 }
