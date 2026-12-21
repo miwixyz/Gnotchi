@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.62.0</title>
-            <pubDate>Mon, 21 Dec 2026 15:28:24 +0100</pubDate>
+            <title>0.63.0</title>
+            <pubDate>Mon, 21 Dec 2026 16:33:51 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>375</sparkle:version>
-            <sparkle:shortVersionString>0.62.0</sparkle:shortVersionString>
+            <sparkle:version>378</sparkle:version>
+            <sparkle:shortVersionString>0.63.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Aktivität festhalten.</b> Laufen mehrere Sachen gleichzeitig, zeigt ein Rechtsklick auf die Insel „Nur Musik zeigen“, „Nur Timer zeigen“ usw. Die gewählte Aktivität bleibt in der kleinen Insel stehen, bis sie endet. „Wieder abwechseln“ hebt die Wahl vorher auf.</li><li><b>Timer daneben.</b> Läuft ein Timer neben Musik oder Claude, setzt „Timer daneben zeigen“ (Rechtsklick) die Restzeit rechts neben diese Aktivität, statt beide abzuwechseln. Die Punkte für Mikrofon und Kamera gehen vor. Mit „Timer neben der Musik zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) passiert das bei Musik von selbst. Die Farbe der Zeit ist wählbar.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.62.0/Gnotchi-0.62.0.zip" length="14668302" type="application/octet-stream" sparkle:edSignature="4XxSCQrRcft7LCBaxQzdaVc8gyhurOiGVNTS8xnJGUU++IdJ9Yx3EI+wNgRfOl4f4nk2+fyOKhbSQ9XqnKm0Aw=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Geräte-Rangfolge.</b> Die Favoriten im Mixer sind jetzt eine Rangfolge, die du unter Einstellungen → Audio → „Geräte-Rangfolge“ per Ziehen sortierst. Mit „Ausgabe automatisch wählen“ und „Mikrofon automatisch wählen“ (beide ab Werk aus) stellt Gnotchi beim Anschließen oder Trennen eines Geräts auf das höchste angeschlossene Gerät der Liste um, etwa auf die AirPods, sobald sie verbunden sind. Ein Hinweis zeigt das neue Gerät, „Zurück“ stellt das vorherige wieder ein. Eine Wahl von Hand bleibt bis zum nächsten Anschließen oder Trennen stehen. Nach dem Aufwachen und beim Start stellt Gnotchi nicht um, und das Mikrofon wechselt nie, solange eine App es nutzt. Neue Taste „Geräte-Automatik“ in der großen Insel und am Stream Deck (ab Werk aus), Farbe des Hinweises wählbar.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.63.0/Gnotchi-0.63.0.zip" length="14728819" type="application/octet-stream" sparkle:edSignature="bRaeJtcKArRzfXOasD+jjShr3jTZqHSs2sW9yLEUR9cknKy9Eibz6fmvPZMUHtTx9kknfXkZQNdxUD0g+IDYBQ=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: w4P7xJWBPDvz6U0nXS4ll/pXl6gwbbUpmxUiIkGNaoHcEy6yF3yp+oijzZt93z3tPs1TGOuuO8KeVRfyGF5FBw==
-length: 1885
+edSignature: irdmwm8+vBfnUpNjsMfPdQ/ElykiOtJKqFsJIjqqmIJ0HPwakqIN6ZyygH5fL1SMdJofDFlIRV4bIRjR/GQ5Bg==
+length: 2035
 -->
