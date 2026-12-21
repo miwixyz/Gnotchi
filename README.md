@@ -61,6 +61,9 @@ Freigabe nicht und fragt nie danach.
 - **Mixer in der Insel (0.30):** Ring-Taste „Mixer“ zeigt dieselbe Ansicht groß in der Insel, in zwei Spalten (Ausgabe und Mikrofon links, Apps rechts).
 - **Warnton-Lautstärke (0.33):** Unter „Systemtöne“ im Mixer steht ein Regler für die Warntonlautstärke des Systems (wie in Systemeinstellungen → Ton), ohne neue Freigabe.
 - **Favoriten im Mixer (0.31):** Im Auswahlfeld für Ausgabe und Mikrofon setzt „Favoriten …“ je Gerät einen Stern. Favoriten stehen als Tasten direkt darunter, ein Klick schaltet um (bis zu 6 je Liste; abgesteckte Geräte fehlen in der Reihe, bleiben aber Favorit).
+- **Geräte-Rangfolge (neu, ab Werk aus):** Die Favoriten sind eine ziehbare Rangfolge. Beim Anschließen oder Trennen stellt Gnotchi
+  Ausgabe bzw. Mikrofon auf das höchste angeschlossene Gerät und zeigt einen Hinweis mit „Zurück“. Eine Wahl von Hand bleibt
+  stehen, das Mikrofon wechselt nie, solange eine App es nutzt ([G71](docs/SECURE-DESIGN.md)).
 - **Mixer im Menüleisten-Popover (0.30):** Ein Klick auf das Symbol öffnet Reiter **Mixer** (Ausgabe, Systemtöne, Mikrofon, eine
   Zeile je App mit Ton und ihrem Gerät – eingebaut, Bluetooth, AirPlay, USB; Regler je App für Spotify und Musik) und
   **Funktionen** (Timer, Wach bleiben, Bildschirmfoto, Geschwindigkeitstest, Status). Nur Standard-Core-Audio, ohne

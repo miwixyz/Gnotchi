@@ -17,8 +17,8 @@ extension IslandController {
         case .settings, .screenshot, .quickEntry, .terminal, .teleprompter:
             ringAction(b, displayID: id)
             return
-        case .mic:
-            activity.ringTap(b)   // stummschalten braucht keine Insel
+        case .mic, .devices:
+            activity.ringTap(b)   // stummschalten bzw. Geräte-Automatik umschalten braucht keine Insel
             return
         default:
             break

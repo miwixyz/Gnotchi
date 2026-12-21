@@ -364,6 +364,7 @@ extension SettingsView {
                     .buttonStyle(CardButtonStyle())
             }
         }
+        deviceRankingCard   // G71
         // 0.59.0 Klang (G69): Klangregler für die Musik-App der Insel, über denselben Abgriff wie der Mixer. Ab Werk aus.
         card("Klang") {
             toggleRow("Klang verbessern (Audio-Aufnahme)", isOn: Binding(

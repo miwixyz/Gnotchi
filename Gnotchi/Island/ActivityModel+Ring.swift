@@ -22,6 +22,7 @@ extension ActivityModel {
         if teleprompterAvailable { s.insert(.teleprompter) }
         if soundAvailable { s.insert(.sound) }
         if batteryAvailable { s.insert(.battery) }
+        if deviceAutoToggle != nil { s.insert(.devices) }
         return s
     }
 
@@ -65,7 +66,7 @@ extension ActivityModel {
         case .speedtest: speedtestActive
         case .mixer: mixerActive
         case .sound: soundActive
-        case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery: false
+        case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery, .devices: false
         }
     }
 
@@ -78,6 +79,7 @@ extension ActivityModel {
         case .mic: mic.isMuted
         case .speedtest: speed.state == .running
         case .sound: mixer.soundStatus.isActive
+        case .devices: deviceAutoOn
         case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery: false
         }
     }
@@ -99,6 +101,7 @@ extension ActivityModel {
         case .mixer: selectMixer()
         case .sound: selectSound()
         case .battery: showBattery?()
+        case .devices: deviceAutoToggle?()
         case .screenshot, .settings, .quickEntry, .terminal, .teleprompter: break   // öffnen Fenster bzw. Apps: der Controller führt sie aus
         }
     }

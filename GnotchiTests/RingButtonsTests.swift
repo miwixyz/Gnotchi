@@ -23,7 +23,7 @@ final class RingButtonsTests: XCTestCase {
     }
 
     func testDefaultsAreOldToolsOnNewActionsOff() {
-        XCTAssertEqual(RingButton.defaults, Set(RingButton.allCases).subtracting([.mic, .screenshot, .speedtest]),
+        XCTAssertEqual(RingButton.defaults, Set(RingButton.allCases).subtracting([.mic, .screenshot, .speedtest, .devices]),
                        "Neue Tasten mit Nebenwirkung sind ab Werk aus")
     }
 

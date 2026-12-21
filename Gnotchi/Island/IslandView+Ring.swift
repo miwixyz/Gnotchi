@@ -38,6 +38,7 @@ extension IslandView {
         case .terminal: "terminal"
         case .teleprompter: "scroll"
         case .battery: "airpodspro"
+        case .devices: "arrow.left.arrow.right.circle"
         case .settings: "gearshape"
         }
     }

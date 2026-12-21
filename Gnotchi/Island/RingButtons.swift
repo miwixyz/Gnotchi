@@ -19,6 +19,8 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     case pin
     /// Neue Tasten mit Nebenwirkung (0.28.0): ab Werk aus.
     case mic, screenshot, speedtest
+    /// Geräte-Automatik (G71): schaltet die automatische Wahl von Ausgabe und Mikrofon an/aus. Ab Werk aus.
+    case devices
     /// Terminalfenster (0.44.1, G65): öffnet „Gnotchi Terminal“. Nur sichtbar mit Schalter „Terminal-Fenster anbieten“;
     /// folgt diesem Schalter, hat keinen eigenen in „Tasten“.
     case terminal
@@ -34,7 +36,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         switch self {
         case .timer, .awake, .mirror, .quickEntry: .left
         case .weather, .shelf, .clipboard, .mixer, .sound, .battery: .right
-        case .pin, .mic, .screenshot, .speedtest, .terminal, .teleprompter: .bottomLeading
+        case .pin, .mic, .screenshot, .speedtest, .devices, .terminal, .teleprompter: .bottomLeading
         case .settings: .bottomTrailing
         }
     }
@@ -56,6 +58,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         case .mic: "Mikrofon stumm"
         case .screenshot: "Bildschirmfoto"
         case .speedtest: "Geschwindigkeitstest"
+        case .devices: "Geräte-Automatik"
         case .terminal: "Terminal"
         case .teleprompter: "Teleprompter"
         case .settings: "Einstellungen"
@@ -65,7 +68,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     /// Ab Werk eingeschaltet: alle bisherigen Werkzeuge. Neue Tasten mit Nebenwirkung kommen ab Werk aus (Spec Punkt 9).
     var onByDefault: Bool {
         switch self {
-        case .mic, .screenshot, .speedtest: false
+        case .mic, .screenshot, .speedtest, .devices: false
         default: true
         }
     }

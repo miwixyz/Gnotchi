@@ -99,7 +99,7 @@ enum DeckWire {
         ("timer", "Timer"), ("awake", "Wach bleiben"), ("mirror", "Spiegel"), ("weather", "Wetter"), ("shelf", "Ablage"),
         ("clipboard", "Zwischenablage"), ("quickEntry", "Neuer Eintrag"), ("mixer", "Mixer"), ("sound", "Klang"),
         ("battery", "AirPods-Akku"), ("mic", "Mikrofon stumm"),
-        ("screenshot", "Bildschirmfoto"), ("speedtest", "Geschwindigkeitstest"), ("terminal", "Terminal"),
+        ("screenshot", "Bildschirmfoto"), ("speedtest", "Geschwindigkeitstest"), ("devices", "Geräte-Automatik"), ("terminal", "Terminal"),
         ("teleprompter", "Teleprompter"), ("settings", "Einstellungen"),
     ]
     nonisolated static let teleprompter = "teleprompter"

@@ -315,6 +315,12 @@ final class MixerModel {
         return (list == .output ? outputFavorites : inputFavorites).contains(uid)
     }
 
+    /// Geräte-Rangfolge (G71): neue Reihenfolge bzw. Eintrag entfernt, aus den Einstellungen.
+    func setFavorites(_ uids: [String], _ list: MixerFavorites.List) {
+        if list == .output { outputFavorites = uids } else { inputFavorites = uids }
+        MixerFavorites.save(uids, list, to: defaults)
+    }
+
     func toggleFavorite(_ d: OutputDevices.Device, _ list: MixerFavorites.List) {
         guard let uid = d.uid else { return }
         let updated = MixerFavorites.toggled(list == .output ? outputFavorites : inputFavorites, uid: uid)

@@ -25,11 +25,14 @@ final class ActivityModel {
         case restoreShelf
         /// Zuletzt entfernte Ablage-Einträge zurücklegen („Rückgängig“ nach Entfernen oder Leeren, 0.42).
         case undoShelf
+        /// Geräte-Rangfolge (G71): automatischen Wechsel zurücknehmen.
+        case revertDevice
 
         var title: String {
             switch self {
             case .restoreShelf: "Zurückholen"
             case .undoShelf: "Rückgängig"
+            case .revertDevice: "Zurück"
             }
         }
     }
@@ -157,6 +160,10 @@ final class ActivityModel {
     var timerBesideMusic = false
     /// Farbe der Timer-Zeit neben der Hauptaktivität.
     var sideTimerColor = Preferences.sideTimerColorDefault
+    /// Geräte-Rangfolge (G71): Ring-Taste „Geräte-Automatik“ und „Zurück“ im Hinweis; gesetzt von `DeviceAutoSwitch`.
+    var deviceAutoOn = false
+    @ObservationIgnored var deviceAutoToggle: (() -> Void)?
+    @ObservationIgnored var deviceRevert: (() -> Void)?
     @ObservationIgnored var rotationTask: Task<Void, Never>?
     @ObservationIgnored var flashTask: Task<Void, Never>?
     @ObservationIgnored let rotationInterval: Duration
@@ -349,6 +356,7 @@ final class ActivityModel {
         switch action {
         case .restoreShelf: shelf?.restoreLastDrag()
         case .undoShelf: shelf?.undoRemove()
+        case .revertDevice: deviceRevert?()
         }
     }
 

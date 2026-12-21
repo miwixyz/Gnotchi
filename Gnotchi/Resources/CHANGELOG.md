@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unveröffentlicht]
+
+### Hinzugefügt
+- **Geräte-Rangfolge.** Die Favoriten im Mixer sind jetzt eine Rangfolge, die du unter Einstellungen → Audio → „Geräte-Rangfolge“ per Ziehen sortierst. Mit „Ausgabe automatisch wählen“ und „Mikrofon automatisch wählen“ (beide ab Werk aus) stellt Gnotchi beim Anschließen oder Trennen eines Geräts auf das höchste angeschlossene Gerät der Liste um, etwa auf die AirPods, sobald sie verbunden sind. Ein Hinweis zeigt das neue Gerät, „Zurück“ stellt das vorherige wieder ein. Eine Wahl von Hand bleibt bis zum nächsten Anschließen oder Trennen stehen. Nach dem Aufwachen und beim Start stellt Gnotchi nicht um, und das Mikrofon wechselt nie, solange eine App es nutzt. Neue Taste „Geräte-Automatik“ in der großen Insel und am Stream Deck (ab Werk aus), Farbe des Hinweises wählbar.
+
 ## [0.62.0] — 2026-12-21
 
 ### Hinzugefügt
