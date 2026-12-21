@@ -21,5 +21,6 @@ extension SettingsView {
                      symbol: "info.circle", color: FamilyTheme.textSecondary)
             }
         }
+        accessoryBatteryRows   // G73
     }
 }

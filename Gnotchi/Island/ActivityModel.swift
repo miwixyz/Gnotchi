@@ -17,6 +17,8 @@ final class ActivityModel {
         var action: NoticeAction? = nil
         /// Farbe des Untertitels (0.60, AirPods-Akku, wählbar); nil = grau wie bisher.
         var tint: TeleprompterModel.TextColor? = nil
+        /// Bleibt stehen, bis man den Knopf drückt (Zubehör-Akku an der unteren Schwelle, G73).
+        var sticky = false
     }
 
     /// Was der Knopf im Hinweis tut. Eine feste Liste statt Closure, damit `Notice` vergleichbar bleibt.
@@ -27,12 +29,15 @@ final class ActivityModel {
         case undoShelf
         /// Geräte-Rangfolge (G71): automatischen Wechsel zurücknehmen.
         case revertDevice
+        /// Gesehen: nur schließen (Zubehör-Akku, G73).
+        case acknowledge
 
         var title: String {
             switch self {
             case .restoreShelf: "Zurückholen"
             case .undoShelf: "Rückgängig"
             case .revertDevice: "Zurück"
+            case .acknowledge: "OK"
             }
         }
     }
@@ -220,6 +225,9 @@ final class ActivityModel {
     var batteryColor = Preferences.batteryColorDefault
     /// Taste „AirPods-Akku“: Akku jetzt lesen und als Hinweis zeigen (setzt der Kopfhörer-Wächter).
     @ObservationIgnored var showBattery: (() -> Void)?
+    /// Zubehör-Akku (G73): Taste verfügbar mit Schalter; Klick liest und zeigt die Übersicht (setzt `AccessoryBattery`).
+    var accessoriesAvailable = false
+    @ObservationIgnored var showAccessories: (() -> Void)?
 
     // MARK: Mitteilungen und Anrufe (0.6.0, G29/G30) – Logik in ActivityModel+Notify.swift. Nie protokollieren.
 
@@ -348,6 +356,7 @@ final class ActivityModel {
     func post(_ n: Notice) {
         notice = n
         noticeTask?.cancel()
+        guard !n.sticky else { noticeTask = nil; return }
         // Mit Knopf doppelt so lange – man muss erst hinsehen, dann zielen.
         let duration = n.action == nil ? noticeDuration : noticeDuration * 2
         noticeTask = Task { [weak self] in
@@ -366,6 +375,7 @@ final class ActivityModel {
         case .restoreShelf: shelf?.restoreLastDrag()
         case .undoShelf: shelf?.undoRemove()
         case .revertDevice: deviceRevert?()
+        case .acknowledge: break
         }
     }
 

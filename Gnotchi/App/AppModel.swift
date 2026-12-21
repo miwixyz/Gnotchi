@@ -28,6 +28,8 @@ final class AppModel {
     @ObservationIgnored lazy var deviceAuto = DeviceAutoSwitch(activity: activity, allowStart: allowStart)
     /// Downloads aus loadwlr (G72), ab Werk aus; angelegt wie `deviceAuto`.
     @ObservationIgnored lazy var downloads = LoadwlrLink(activity: activity, allowStart: allowStart)
+    /// Zubehör-Akku über den Logi-Bolt-Empfänger (G73), ab Werk aus; angelegt wie `deviceAuto`.
+    @ObservationIgnored lazy var accessoryBattery = AccessoryBattery(activity: activity, allowStart: allowStart)
     /// Quellen der Insel, je mit eigenem Schalter; die erste ist die Musik (im Test Attrappen).
     @ObservationIgnored private let features: [NotchFeature]
     /// Indizes der laufenden Quellen.
@@ -192,6 +194,7 @@ final class AppModel {
     func applyNotchSetting() {
         deviceAuto.micWatchOn = prefs.micCamera || prefs.meetingDuck   // Mikrofon-Erkennung läuft (G71)
         _ = downloads
+        _ = accessoryBattery
         activity.setRotationEnabled(prefs.liveRotation)
         activity.setMirrorEnabled(prefs.mirror)
         activity.timerAlarmEnabled = prefs.timerAlarm

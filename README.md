@@ -213,6 +213,9 @@ Freigabe nicht und fragt nie danach.
 - **Festhalten und Timer daneben (neu, ab Werk wie bisher):** Rechtsklick auf die Insel hält eine Aktivität fest, bis
   sie endet, oder setzt die Restzeit des Timers neben Musik bzw. Claude, statt abzuwechseln. „Timer neben der Musik
   zeigen“ (Einstellungen → Aktivitäten, ab Werk aus) macht das bei Musik von selbst, Farbe der Zeit wählbar.
+- **Akku von Maus und Tastatur (neu, ab Werk aus):** liest den Akku von Logitech-Geräten am Logi-Bolt-Empfänger
+  (beim Einschalten, alle 30 Min., nach dem Aufwachen). Warnt einmal bei 20 %, bei 10 % bleibt der Hinweis stehen;
+  Schwellen und Farbe wählbar, Taste „Zubehör-Akku“ in Insel und Stream Deck zeigt alle Geräte. Keine Freigabe nötig.
 - **Downloads aus loadwlr (neu, ab Werk aus):** Fortschritt der Downloads der Schwester-App loadwlr als Ring mit Prozent,
   danach kurz „Fertig“; Fehler bleiben stehen, bis man klickt. Klick holt loadwlr nach vorn, Timer kann daneben stehen,
   Taste „Downloads“ in Insel und Stream Deck. loadwlr meldet nur Nummer, Anteil und Zustand, nie Titel oder Adresse.

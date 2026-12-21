@@ -98,7 +98,8 @@ enum DeckWire {
     nonisolated static let features: [(id: String, name: String)] = [
         ("timer", "Timer"), ("awake", "Wach bleiben"), ("mirror", "Spiegel"), ("weather", "Wetter"), ("shelf", "Ablage"),
         ("clipboard", "Zwischenablage"), ("quickEntry", "Neuer Eintrag"), ("mixer", "Mixer"), ("sound", "Klang"),
-        ("battery", "AirPods-Akku"), ("downloads", "Downloads"), ("mic", "Mikrofon stumm"),
+        ("battery", "AirPods-Akku"), ("downloads", "Downloads"), ("accessories", "Zubehör-Akku"),
+        ("mic", "Mikrofon stumm"),
         ("screenshot", "Bildschirmfoto"), ("speedtest", "Geschwindigkeitstest"), ("devices", "Geräte-Automatik"), ("terminal", "Terminal"),
         ("teleprompter", "Teleprompter"), ("settings", "Einstellungen"),
     ]

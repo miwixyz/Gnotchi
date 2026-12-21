@@ -77,6 +77,7 @@ extension IslandView {
         case .battery: "airpodspro"
         case .devices: "arrow.left.arrow.right.circle"
         case .downloads: "arrow.down.circle"
+        case .accessories: "computermouse"
         case .settings: "gearshape"
         }
     }

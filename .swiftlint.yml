@@ -51,8 +51,10 @@ custom_rules:
   keine_bedienungshilfen:
     name: "Keine Bedienungshilfen, keine Eingaben"
     regex: '\b(AXIsProcessTrusted\w*|AXUIElement\w*|AXObserver\w*|kAXTrustedCheckOptionPrompt|CGEventTapCreate\w*|CGEventPost\w*|addGlobalMonitorForEvents|IOHIDManager\w*)\b|CGEvent\.tapCreate|\.post\(tap:'
-    # 0.6.0 (G28): einzige Ausnahme ist das Hilfsprogramm „Gnotchi Mitteilungen“ – eigenes Paket, eigene Freigabe.
-    excluded: 'GnotchiMitteilungen/'
+    # 0.6.0 (G28): Ausnahme ist das Hilfsprogramm „Gnotchi Mitteilungen“ – eigenes Paket, eigene Freigabe.
+    # G73 (21.12.): LogiHIDPP.swift öffnet den Logi-Bolt-Empfänger auf der Herstellerseite 0xFF00 und sendet nur feste
+    # HID++-Lesebefehle (Akku, Name, Art); keine Freigabe nötig (gemessen), Eingaben werden verworfen, nie gelesen.
+    excluded: 'GnotchiMitteilungen/|Gnotchi/Activities/LogiHIDPP\.swift'
     excluded_match_kinds:
       - comment
       - doccomment

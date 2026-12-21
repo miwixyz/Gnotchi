@@ -17,8 +17,8 @@ extension IslandController {
         case .settings, .screenshot, .quickEntry, .terminal, .teleprompter:
             ringAction(b, displayID: id)
             return
-        case .mic, .devices:
-            activity.ringTap(b)   // stummschalten bzw. Geräte-Automatik umschalten braucht keine Insel
+        case .mic, .devices, .accessories:
+            activity.ringTap(b)   // stummschalten, Geräte-Automatik, Zubehör-Akku (Hinweis) brauchen keine Insel
             return
         case .downloads where activity.downloadSummary == nil:
             activity.ringTap(b)   // kein Download: nur loadwlr öffnen, Insel bleibt zu (G72)

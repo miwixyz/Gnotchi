@@ -18,6 +18,9 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     case battery
     /// Downloads (G72): laufende Downloads groß, ohne laufende öffnet sie loadwlr. Nur sichtbar mit Schalter „Downloads“.
     case downloads
+    /// Zubehör-Akku (G73): liest den Akku von Maus/Tastatur am Logi-Bolt-Empfänger und zeigt alle Geräte. Nur sichtbar
+    /// mit Schalter „Akku von Zubehör“.
+    case accessories
     case pin
     /// Neue Tasten mit Nebenwirkung (0.28.0): ab Werk aus.
     case mic, screenshot, speedtest
@@ -37,7 +40,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
     var side: Side {
         switch self {
         case .timer, .awake, .mirror, .quickEntry: .left
-        case .weather, .shelf, .clipboard, .mixer, .sound, .battery, .downloads: .right
+        case .weather, .shelf, .clipboard, .mixer, .sound, .battery, .downloads, .accessories: .right
         case .pin, .mic, .screenshot, .speedtest, .devices, .terminal, .teleprompter: .bottomLeading
         case .settings: .bottomTrailing
         }
@@ -57,6 +60,7 @@ enum RingButton: String, CaseIterable, Sendable, Hashable {
         case .sound: "Klang"
         case .battery: "AirPods-Akku"
         case .downloads: "Downloads"
+        case .accessories: "Zubehör-Akku"
         case .pin: "Anheften"
         case .mic: "Mikrofon stumm"
         case .screenshot: "Bildschirmfoto"

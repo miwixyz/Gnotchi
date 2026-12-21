@@ -111,3 +111,15 @@ verworfen (siehe Messschritt 1). `/code-audit` beim Bau.
    Mac läuft, ist nicht genannt. Am Mac mini ist die immurok IK-1 per Bluetooth gemessen.
 2. Den Bluetooth-Kurztest mit der Maus hat Michael zugesagt („alle wie empfohlen“). Er ist nach der Bolt-Antwort aber
    nicht mehr nötig.
+
+## Bau Stufe 1 (21.12., Bolt-Weg)
+
+- Gebaut: `LogiHIDPP.swift` (feste Lesebefehle), `AccessoryBattery.swift` (`alerts`, `overview`, Betrieb), Einstellungen
+  unter Aktivitäten (ab Werk aus, Warnschwelle 15/20/25/30 %, „bleibt stehen“ 5/10/15 %, Farbe), Ring- und
+  Stream-Deck-Taste `accessories` „Zubehör-Akku“, G73.
+- Hinweis: 20 %-Stufe mit „OK“-Knopf (6 s), 10 %-Stufe bleibt bis „OK“. Laden (Gerät meldet „lädt“) beginnt wie > 30 %
+  eine neue Entladung.
+- Abweichungen von „Entscheidungen“: Gelesen wird beim Einschalten statt „beim Verbinden eines Geräts“ (kein
+  Geräte-Beobachter). Die Stream-Deck-Taste zeigt das schwächste Gerät nicht als Wert auf der Taste, sondern löst wie
+  der Ring die Übersicht als Hinweis aus (Tastenbilder sind fest). Bluetooth-Geräte: noch nicht (Messung Schritt 2).
+- G1-Lint-Regel `keine_bedienungshilfen`: Ausnahme nur für `LogiHIDPP.swift`.

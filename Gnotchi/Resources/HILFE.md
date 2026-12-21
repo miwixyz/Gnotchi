@@ -58,6 +58,15 @@ steht dort die Kurzform („25′“), ohne Notch die volle Zeit. Die Punkte fü
 Die Wahl endet mit dem Timer. Soll der Timer immer neben der Musik stehen, schalte unter Einstellungen →
 Aktivitäten „Timer neben der Musik zeigen“ ein. Dort ist auch die Farbe der Zeit wählbar.
 
+**Akku von Maus und Tastatur (neu, ab Werk aus):** Schalte unter Einstellungen → Aktivitäten „Akku von Zubehör
+(Logi Bolt)“ ein. Gnotchi liest dann den Akku von Logitech-Geräten am Logi-Bolt-Empfänger: beim Einschalten, alle
+30 Minuten und nach dem Aufwachen. Bei 20 % meldet sich die Insel einmal („MX Master 4 · 19 %“), bei 10 % bleibt der
+Hinweis stehen, bis du „OK“ drückst. Neu gewarnt wird erst, wenn das Gerät wieder über 30 % geladen ist. Beide
+Schwellen und die Farbe stellst du dort ein. Die Taste „Zubehör-Akku“ in der großen Insel und am Stream Deck liest
+sofort und zeigt alle Geräte, das schwächste zuerst; ein Gerät ohne Wert steht mit „meldet keinen Akku“ da, ohne
+Empfänger steht „Kein Logi-Bolt-Empfänger gefunden“. Keine Freigabe nötig, Logi Options+ läuft ungestört weiter.
+Geräte per Bluetooth zeigt Gnotchi noch nicht.
+
 **Downloads aus loadwlr (neu, ab Werk aus):** Schalte unter Einstellungen → Aktivitäten „Downloads aus loadwlr
 anzeigen“ ein. Lädt loadwlr ein Video, zeigt die Insel einen Ring mit Prozent, bei mehreren Downloads „3 Downloads“
 und den langsamsten Stand. Fertig: kurz „Fertig“ mit Häkchen. Fehler: „Fehlgeschlagen“ bleibt stehen, bis du

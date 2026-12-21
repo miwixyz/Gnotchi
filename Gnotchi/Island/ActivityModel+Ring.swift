@@ -24,6 +24,7 @@ extension ActivityModel {
         if batteryAvailable { s.insert(.battery) }
         if deviceAutoToggle != nil { s.insert(.devices) }
         if downloadsAvailable { s.insert(.downloads) }
+        if accessoriesAvailable { s.insert(.accessories) }
         return s
     }
 
@@ -67,7 +68,7 @@ extension ActivityModel {
         case .speedtest: speedtestActive
         case .mixer: mixerActive
         case .sound: soundActive
-        case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery, .devices: false
+        case .mic, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery, .devices, .accessories: false
         case .downloads: bigContent == .download
         }
     }
@@ -83,7 +84,7 @@ extension ActivityModel {
         case .sound: mixer.soundStatus.isActive
         case .devices: deviceAutoOn
         case .downloads: if case .running? = downloadSummary { true } else { false }
-        case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery: false
+        case .weather, .shelf, .clipboard, .mixer, .pin, .screenshot, .settings, .quickEntry, .terminal, .teleprompter, .battery, .accessories: false
         }
     }
 
@@ -104,6 +105,7 @@ extension ActivityModel {
         case .mixer: selectMixer()
         case .sound: selectSound()
         case .battery: showBattery?()
+        case .accessories: showAccessories?()
         case .devices: deviceAutoToggle?()
         case .downloads: if downloadSummary != nil { select(.download) } else { openDownloads?() }
         case .screenshot, .settings, .quickEntry, .terminal, .teleprompter: break   // öffnen Fenster bzw. Apps: der Controller führt sie aus

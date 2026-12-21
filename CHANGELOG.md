@@ -5,6 +5,7 @@ Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https:
 ## [Unveröffentlicht]
 
 ### Hinzugefügt
+- **Akku von Maus und Tastatur (Logi Bolt).** Hängt eine Logitech-Maus oder -Tastatur am Logi-Bolt-Empfänger, liest Gnotchi ihren Akku: beim Einschalten, alle 30 Minuten und nach dem Aufwachen. Fällt er auf 20 %, meldet sich die Insel einmal mit Name und Prozent, etwa „MX Master 4 · 19 %“. Bei 10 % bleibt der Hinweis stehen, bis du „OK“ drückst. Erst wenn das Gerät wieder über 30 % geladen ist oder am Kabel hängt, wird neu gewarnt. Die Taste „Zubehör-Akku“ in der großen Insel und am Stream Deck liest sofort und zeigt alle Geräte am Empfänger, das schwächste zuerst; ein Gerät ohne Wert steht mit „meldet keinen Akku“ da. Einschalten unter Einstellungen → Aktivitäten → „Akku von Zubehör (Logi Bolt)“ (ab Werk aus), Warnschwellen und Farbe wählbar. Braucht keine Freigabe und läuft neben Logi Options+. Geräte per Bluetooth zeigt Gnotchi noch nicht.
 - **Rückgängig in der Geräte-Rangfolge.** Entfernst du ein Gerät aus den Favoriten (Minus in den Einstellungen oder „Favoriten …“ im Mixer), steht unter der Liste „„AirPods Pro“ entfernt · Rückgängig“. Ein Klick setzt das Gerät an seinen alten Platz zurück, weitere Klicks holen die davor entfernten. Gnotchi merkt sich die letzten 12 je Liste, auch über einen Neustart.
 
 ### Behoben
