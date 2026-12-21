@@ -4,17 +4,17 @@ IMPORTANT: This file was signed by Sparkle. Any modifications to this file requi
     <channel>
         <title>Gnotchi</title>
         <item>
-            <title>0.64.0</title>
-            <pubDate>Mon, 21 Dec 2026 20:10:37 +0100</pubDate>
+            <title>0.65.0</title>
+            <pubDate>Mon, 21 Dec 2026 22:54:57 +0100</pubDate>
             <link>https://github.com/miwixyz/Gnotchi</link>
-            <sparkle:version>381</sparkle:version>
-            <sparkle:shortVersionString>0.64.0</sparkle:shortVersionString>
+            <sparkle:version>387</sparkle:version>
+            <sparkle:shortVersionString>0.65.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>27.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Downloads aus loadwlr.</b> Lädt loadwlr ein Video, zeigt die Insel den Fortschritt als Ring mit Prozent, bei mehreren Downloads „3 Downloads“ und den langsamsten Stand. Ist ein Download fertig, steht kurz „Fertig“. Schlägt einer fehl, bleibt „Fehlgeschlagen“ stehen, bis du daraufklickst. Ein Klick holt loadwlr nach vorn. Kommt 60 s lang keine Meldung, steht dort „loadwlr antwortet nicht“. Der Timer kann daneben stehen (Rechtsklick). Einschalten unter Einstellungen → Aktivitäten → „Downloads aus loadwlr anzeigen“ (ab Werk aus), Farbe des Fortschritts wählbar, Taste „Downloads“ in der großen Insel und am Stream Deck. Braucht loadwlr ab 0.4.0. loadwlr meldet nur Nummer, Anteil und Zustand eines Downloads, nie Titel oder Adresse.</li></ul>]]></description>
-            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.64.0/Gnotchi-0.64.0.zip" length="14782867" type="application/octet-stream" sparkle:edSignature="J1o9ICkvWxSxfzpcuD58Rce4rh3RYt/hsGMFzmiw0BQzG9/YZJkVI5naoQuY2qYVr4AM6pRZLDMez/RIQLmCAg=="></enclosure>
+            <description><![CDATA[<meta charset="utf-8"><h3>Hinzugefügt</h3><ul><li><b>Akku von Maus und Tastatur (Logi Bolt).</b> Hängt eine Logitech-Maus oder -Tastatur am Logi-Bolt-Empfänger, liest Gnotchi ihren Akku: beim Einschalten, alle 30 Minuten und nach dem Aufwachen. Fällt er auf 20 %, meldet sich die Insel einmal mit Name und Prozent, etwa „MX Master 4 · 19 %“. Bei 10 % bleibt der Hinweis stehen, bis du „OK“ drückst. Erst wenn das Gerät wieder über 30 % geladen ist oder am Kabel hängt, wird neu gewarnt. Die Taste „Zubehör-Akku“ in der großen Insel und am Stream Deck liest sofort und zeigt alle Geräte am Empfänger, das schwächste zuerst; ein Gerät ohne Wert steht mit „meldet keinen Akku“ da. Einschalten unter Einstellungen → Aktivitäten → „Akku von Zubehör (Logi Bolt)“ (ab Werk aus), Warnschwellen und Farbe wählbar. Braucht keine Freigabe und läuft neben Logi Options+. Geräte per Bluetooth zeigt Gnotchi noch nicht.</li><li><b>Rückgängig in der Geräte-Rangfolge.</b> Entfernst du ein Gerät aus den Favoriten (Minus in den Einstellungen oder „Favoriten …“ im Mixer), steht unter der Liste „„AirPods Pro“ entfernt · Rückgängig“. Ein Klick setzt das Gerät an seinen alten Platz zurück, weitere Klicks holen die davor entfernten. Gnotchi merkt sich die letzten 12 je Liste, auch über einen Neustart.</li></ul><h3>Behoben</h3><ul><li><b>Namen der Tasten in der Insel.</b> Fährt man mit der Maus über eine runde Taste der großen Insel, steht ihr Name daneben in der Insel, etwa „Downloads“ oder „Geräte-Automatik“. Den üblichen Hinweistext von macOS zeigt die Insel nicht, weil Gnotchi nie die aktive App ist.</li></ul>]]></description>
+            <enclosure url="https://github.com/miwixyz/Gnotchi/releases/download/v0.65.0/Gnotchi-0.65.0.zip" length="14854985" type="application/octet-stream" sparkle:edSignature="r1FwzY1VjCrG+ATgjtYL1Fn/IM2nFDPid9RbQAZAe7bzSs0OYFTpDQKjTnQGdF7kPq1NrQLGqiywk7vM47S2Aw=="></enclosure>
         </item>
     </channel>
 </rss><!-- sparkle-signatures:
-edSignature: WwkYEqXLU2UT1xXABT2GiONq3nR70+OUBd88poEWBte5+Bj8Ggg+MH+Yuwb5q926HinkfcdwNXHnBG/IIOyrBw==
-length: 1988
+edSignature: /zP7PLQ208danyRYDg6dhqlVJDLKYJLsaTwgwc+0km7EoE85LMOK7qX9lHApY4z2yptRS7oHRUVn+z41zbPbAw==
+length: 2840
 -->
