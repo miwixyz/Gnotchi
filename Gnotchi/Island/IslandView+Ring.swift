@@ -11,13 +11,50 @@ extension IslandView {
             if let r = rects[b] {
                 RingButtonView(button: b, symbol: ringSymbol(b), selected: activity.ringSelected(b),
                                running: activity.ringRunning(b), count: b == .shelf ? activity.shelfItems.count : nil,
-                               multicolor: b == .weather, dot: b == .mic ? .red : .orange, onHover: onHover) {
-                    activity.ringTap(b)
-                    if b == .settings || b == .screenshot || b == .quickEntry || b == .terminal || b == .teleprompter { onRingAction(b) }
-                }
+                               multicolor: b == .weather, dot: b == .mic ? .red : .orange,
+                               onHover: { ringHover(b, inside: $0) }, action: { ringPress(b) })
                 .offset(x: ring.margins.side + r.minX, y: r.minY)
+                // Klappt die Insel unter der Maus zu, kommt kein onHover(false): Name nicht beim nächsten Öffnen stehen lassen.
+                .onDisappear { if activity.ringHover == b { activity.ringHover = nil } }
             }
         }
+        if let b = activity.ringHover, let r = rects[b] { ringHoverLabel(b, at: r, ring: ring) }
+    }
+
+    private func ringPress(_ b: RingButton) {
+        activity.ringTap(b)
+        if b == .settings || b == .screenshot || b == .quickEntry || b == .terminal || b == .teleprompter { onRingAction(b) }
+    }
+
+    /// Mauslage an die Insel weitergeben (hält sie offen) und merken, welche Taste darunter ist.
+    private func ringHover(_ b: RingButton, inside: Bool) {
+        onHover(inside)
+        if inside { activity.ringHover = b } else if activity.ringHover == b { activity.ringHover = nil }
+    }
+
+    /// Name der Taste unter der Maus, innen an der Inselkante neben der Taste (im Panel, nie abgeschnitten). Ersetzt den
+    /// System-Hinweistext, den macOS im Inselfenster nicht zeigt.
+    private func ringHoverLabel(_ b: RingButton, at r: CGRect, ring: RingLayout) -> some View {
+        let maxWidth: CGFloat = 160
+        let label = Text(verbatim: b.label)
+            .font(.system(size: 11, weight: .semibold)).foregroundStyle(.white)
+            .lineLimit(1).truncationMode(.tail)
+            .padding(.horizontal, 8).padding(.vertical, 4)
+            .background(Capsule().fill(.black.opacity(0.78)))
+            .allowsHitTesting(false)
+        let left = ring.margins.side + 6, right = ring.margins.side + ring.island.width - 6
+        return Group {
+            switch b.side {
+            case .left:
+                label.frame(width: maxWidth, alignment: .leading).position(x: left + maxWidth / 2, y: r.midY)
+            case .right:
+                label.frame(width: maxWidth, alignment: .trailing).position(x: right - maxWidth / 2, y: r.midY)
+            case .bottomLeading, .bottomTrailing:
+                let x = min(max(ring.margins.side + r.midX, left + maxWidth / 2), right - maxWidth / 2)
+                label.frame(width: maxWidth).position(x: x, y: ring.island.height - 14)
+            }
+        }
+        .accessibilityHidden(true)
     }
 
     private func ringSymbol(_ b: RingButton) -> String {
@@ -87,7 +124,6 @@ struct RingButtonView: View {
         }
         .buttonStyle(.plain)
         .onHover(perform: onHover)
-        .help(button.label)
         .accessibilityLabel(Text(verbatim: button.label))
         .accessibilityAddTraits(selected ? .isSelected : [])
     }

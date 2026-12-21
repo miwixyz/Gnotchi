@@ -170,6 +170,9 @@ final class ActivityModel {
     var downloadColor = LoadwlrLink.colorDefault
     var downloadsAvailable = false
     @ObservationIgnored var openDownloads: (() -> Void)?
+    /// Taste im Ring unter der Maus: die Insel schreibt ihren Namen selbst daneben. Hinweistexte (`.help`) zeigt macOS
+    /// im Inselfenster nie, auch nicht mit `allowsToolTipsWhenApplicationIsInactive` (Michael getestet 21.12.).
+    var ringHover: RingButton?
     @ObservationIgnored var rotationTask: Task<Void, Never>?
     @ObservationIgnored var flashTask: Task<Void, Never>?
     @ObservationIgnored let rotationInterval: Duration

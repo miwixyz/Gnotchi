@@ -2,6 +2,11 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unveröffentlicht]
+
+### Behoben
+- **Namen der Tasten in der Insel.** Fährt man mit der Maus über eine runde Taste der großen Insel, steht ihr Name daneben in der Insel, etwa „Downloads“ oder „Geräte-Automatik“. Den üblichen Hinweistext von macOS zeigt die Insel nicht, weil Gnotchi nie die aktive App ist.
+
 ## [0.64.0] — 2026-12-21
 
 ### Hinzugefügt
