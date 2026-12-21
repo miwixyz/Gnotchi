@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unveröffentlicht]
+## [0.62.0] — 2026-12-21
 
 ### Hinzugefügt
 - **Aktivität festhalten.** Laufen mehrere Sachen gleichzeitig, zeigt ein Rechtsklick auf die Insel „Nur Musik zeigen“, „Nur Timer zeigen“ usw. Die gewählte Aktivität bleibt in der kleinen Insel stehen, bis sie endet. „Wieder abwechseln“ hebt die Wahl vorher auf.

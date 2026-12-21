@@ -225,25 +225,6 @@ final class IslandViewRenderTests: XCTestCase {
     func testRenderPillCompactHeadphones() throws {
         try render(pillScreen, .compact, name: "pill-compact-headphones", withMedia: false, headphones: Self.buds)
     }
-    // Timer daneben (21.12.): rechts die Restzeit statt Pegel bzw. Knöpfen; Mikrofon/Kamera gehen vor.
-    func testRenderNotchCompactSideTimer() throws {
-        try render(notchScreen, .compact, name: "notch-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
-    }
-    func testRenderPillCompactSideTimer() throws {
-        try render(pillScreen, .compact, name: "pill-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
-    }
-    func testRenderPillCompactSideTimerControls() throws {
-        try render(pillScreen, .compact, name: "pill-compact-side-timer-controls", cursor: .media, timerMinutes: 25,
-                   compactControls: true, sideTimer: true)
-    }
-    func testRenderNotchCompactSideTimerPrivacy() throws {
-        try render(notchScreen, .compact, name: "notch-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
-                   timerMinutes: 25, sideTimer: true)
-    }
-    func testRenderPillCompactSideTimerPrivacy() throws {
-        try render(pillScreen, .compact, name: "pill-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
-                   timerMinutes: 25, sideTimer: true)
-    }
     func testRenderNotchCompactUpdate() throws {
         try render(notchScreen, .compact, name: "notch-compact-update", updates: [Self.kalli], cursor: .update(.kalli))
     }
@@ -509,5 +490,28 @@ extension IslandViewRenderTests {
     }
     func testRenderNotchBandShelfUnread() throws {
         try render(notchScreen, .band, name: "notch-band-shelf-unread", shelfFiles: ["a.pdf", "b.pdf"], unread: Self.sampleUnread)
+    }
+}
+
+// Timer daneben (21.12.) – als Erweiterung, Klassenrumpf ≤ 350 Zeilen.
+extension IslandViewRenderTests {
+    // Timer daneben (21.12.): rechts die Restzeit statt Pegel bzw. Knöpfen; Mikrofon/Kamera gehen vor.
+    func testRenderNotchCompactSideTimer() throws {
+        try render(notchScreen, .compact, name: "notch-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimer() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer", cursor: .media, timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimerControls() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer-controls", cursor: .media, timerMinutes: 25,
+                   compactControls: true, sideTimer: true)
+    }
+    func testRenderNotchCompactSideTimerPrivacy() throws {
+        try render(notchScreen, .compact, name: "notch-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
+                   timerMinutes: 25, sideTimer: true)
+    }
+    func testRenderPillCompactSideTimerPrivacy() throws {
+        try render(pillScreen, .compact, name: "pill-compact-side-timer-privacy", privacy: callPrivacy, cursor: .media,
+                   timerMinutes: 25, sideTimer: true)
     }
 }
