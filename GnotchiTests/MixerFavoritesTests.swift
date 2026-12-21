@@ -62,4 +62,63 @@ final class MixerFavoritesTests: XCTestCase {
         XCTAssertFalse(model.isFavorite(d, .output))
         XCTAssertTrue(model.outputFavorites.isEmpty)
     }
+
+    // MARK: Sicherung gegen versehentliches Entfernen (21.12.)
+
+    func testRemovingAllThenUndoBringsBackOrderAndPlaces() throws {
+        let d = try freshDefaults()
+        let model = MixerModel(interval: .seconds(3600), defaults: d)
+        model.setFavorites(["a", "b", "c"], .output)
+        model.setFavorites(["a", "c"], .output)   // b weg (Platz 1)
+        model.setFavorites(["c"], .output)        // a weg (Platz 0)
+        model.setFavorites([], .output)           // c weg (Platz 0)
+        XCTAssertEqual(MixerFavorites.removed(.output, from: d).map(\.uid), ["b", "a", "c"])
+        for _ in 0..<3 {
+            guard let back = MixerFavorites.undo(model.outputFavorites, .output, defaults: d) else { return XCTFail("leer") }
+            model.setFavorites(back, .output)
+        }
+        XCTAssertEqual(model.outputFavorites, ["a", "b", "c"])
+        XCTAssertTrue(MixerFavorites.removed(.output, from: d).isEmpty)
+        XCTAssertNil(MixerFavorites.undo(model.outputFavorites, .output, defaults: d), "nichts mehr zu holen")
+    }
+
+    func testRemovalViaMixerToggleIsRecordedAndSurvivesRestart() throws {
+        let d = try freshDefaults()
+        let model = MixerModel(interval: .seconds(3600), defaults: d)
+        let airpods = dev(1, "AirPods", uid: "air")
+        model.toggleFavorite(airpods, .input)
+        model.toggleFavorite(airpods, .input)
+        let reopened = MixerModel(interval: .seconds(3600), defaults: d)
+        XCTAssertEqual(MixerFavorites.undo(reopened.inputFavorites, .input, defaults: d), ["air"])
+    }
+
+    func testReorderIsNotARemoval() {
+        XCTAssertTrue(MixerFavorites.removals(previous: ["a", "b"], new: ["b", "a"]).isEmpty)
+    }
+
+    func testReaddedDeviceLeavesTheLog() {
+        let old = [MixerFavorites.Removed(uid: "a", index: 0)]
+        XCTAssertEqual(MixerFavorites.log(old, current: ["a"], gone: []), [])
+    }
+
+    func testUndoRefusesWhenListFullAndKeepsEntry() throws {
+        let d = try freshDefaults()
+        MixerFavorites.saveRemoved([MixerFavorites.Removed(uid: "x", index: 0)], .output, to: d)
+        let full = ["1", "2", "3", "4", "5", "6"]
+        XCTAssertNil(MixerFavorites.undo(full, .output, defaults: d))
+        XCTAssertEqual(MixerFavorites.removed(.output, from: d).map(\.uid), ["x"], "bleibt für später")
+    }
+
+    func testLogKeepsOnlyNewestAndSkipsGarbage() throws {
+        let d = try freshDefaults()
+        d.set(["kaputt", "|leer", "2|ok"], forKey: MixerFavorites.removedKey(.output))
+        XCTAssertEqual(MixerFavorites.removed(.output, from: d), [MixerFavorites.Removed(uid: "ok", index: 2)])
+        let many = (0..<20).map { MixerFavorites.Removed(uid: "u\($0)", index: 0) }
+        XCTAssertEqual(MixerFavorites.log([], current: [], gone: many).count, MixerFavorites.maxRemoved)
+        XCTAssertEqual(MixerFavorites.log([], current: [], gone: many).last?.uid, "u19")
+    }
+
+    func testRestoredClampsOldPlace() {
+        XCTAssertEqual(MixerFavorites.restored(["a"], MixerFavorites.Removed(uid: "z", index: 5)), ["a", "z"])
+    }
 }

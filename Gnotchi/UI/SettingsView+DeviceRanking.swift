@@ -37,6 +37,9 @@ private struct DeviceRankingList: View {
     let title: String
     let list: MixerFavorites.List
     @State private var devices: [OutputDevices.Device] = []
+    /// Sicherung: zuletzt entfernte Einträge (gespeichert, überlebt Neustarts), neuester hinten.
+    @State private var removed: [MixerFavorites.Removed] = []
+    @State private var undoFull = false
 
     private var uids: [String] { list == .output ? model.mixer.outputFavorites : model.mixer.inputFavorites }
 
@@ -60,14 +63,51 @@ private struct DeviceRankingList: View {
                 .scrollDisabled(true)
                 .frame(height: CGFloat(uids.count) * 34 + 4)
             }
+            if let last = removed.last { undoRow(last) }
         }
         .padding(.top, FamilyTheme.Space.s)
         .task {
             while !Task.isCancelled {
                 devices = list == .output ? OutputDevices.list() : MixerAudio.inputDevices()
+                reloadRemoved()
                 try? await Task.sleep(for: .seconds(2))
             }
         }
+    }
+
+    private func reloadRemoved() {
+        removed = MixerFavorites.removed(list, from: model.mixer.defaults).filter { !uids.contains($0.uid) }
+    }
+
+    /// „„AirPods Pro“ entfernt · Rückgängig“; bei mehreren holt jeder Klick den nächsten zurück.
+    private func undoRow(_ last: MixerFavorites.Removed) -> some View {
+        let name = devices.first { $0.uid == last.uid }?.name
+        return VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: FamilyTheme.Space.s) {
+            Image(systemName: "arrow.uturn.backward").foregroundStyle(FamilyTheme.textSecondary).accessibilityHidden(true)
+            Text(verbatim: name.map { "„\($0)“ entfernt" } ?? "Nicht angeschlossenes Gerät entfernt")
+                .lineLimit(1).truncationMode(.middle)
+            if removed.count > 1 {
+                Text(verbatim: "(noch \(removed.count - 1) davor)").foregroundStyle(FamilyTheme.textSecondary)
+            }
+            Spacer(minLength: FamilyTheme.Space.s)
+            Button("Rückgängig") {
+                if let restored = MixerFavorites.undo(uids, list, defaults: model.mixer.defaults) {
+                    model.mixer.setFavorites(restored, list)
+                    undoFull = false
+                } else {
+                    undoFull = uids.count >= MixerFavorites.maxPerList
+                }
+                reloadRemoved()
+            }
+            .buttonStyle(.borderless)
+            }
+            if undoFull {
+                Text("Liste ist voll (höchstens \(MixerFavorites.maxPerList)). Erst ein Gerät entfernen.")
+                    .font(FamilyTheme.font(.caption)).foregroundStyle(FamilyTheme.warning)
+            }
+        }
+        .font(FamilyTheme.font(.callout))
     }
 
     private func rankRow(index: Int, uid: String) -> some View {
@@ -88,7 +128,7 @@ private struct DeviceRankingList: View {
             // Am Rand ausgeblendet statt gesperrt (Platz bleibt, nichts springt).
             arrow("chevron.up", "Nach oben", shown: index > 0) { step(index, up: true) }
             arrow("chevron.down", "Nach unten", shown: index < uids.count - 1) { step(index, up: false) }
-            Button { model.mixer.setFavorites(uids.filter { $0 != uid }, list) } label: { Image(systemName: "minus.circle") }
+            Button { model.mixer.setFavorites(uids.filter { $0 != uid }, list); reloadRemoved() } label: { Image(systemName: "minus.circle") }
                 .buttonStyle(.borderless).accessibilityLabel("Aus der Liste entfernen")
         }
         .frame(minHeight: 30)

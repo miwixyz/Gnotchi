@@ -4,6 +4,9 @@ Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https:
 
 ## [Unveröffentlicht]
 
+### Hinzugefügt
+- **Rückgängig in der Geräte-Rangfolge.** Entfernst du ein Gerät aus den Favoriten (Minus in den Einstellungen oder „Favoriten …“ im Mixer), steht unter der Liste „„AirPods Pro“ entfernt · Rückgängig“. Ein Klick setzt das Gerät an seinen alten Platz zurück, weitere Klicks holen die davor entfernten. Gnotchi merkt sich die letzten 12 je Liste, auch über einen Neustart.
+
 ### Behoben
 - **Namen der Tasten in der Insel.** Fährt man mit der Maus über eine runde Taste der großen Insel, steht ihr Name daneben in der Insel, etwa „Downloads“ oder „Geräte-Automatik“. Den üblichen Hinweistext von macOS zeigt die Insel nicht, weil Gnotchi nie die aktive App ist.
 

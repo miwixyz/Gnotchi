@@ -90,7 +90,7 @@ final class MixerModel {
     /// Favoriten-UIDs (0.31.0), je Liste in der Reihenfolge des Festlegens.
     private(set) var outputFavorites: [String]
     private(set) var inputFavorites: [String]
-    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored let defaults: UserDefaults
 
     @ObservationIgnored private let script: AppleScriptSource
     /// Regler je App über Prozess-Taps (Stufe 2, G55). Gehört dem Mixer, lebt so lange wie die App (der Tap muss das Popover überdauern).
@@ -317,15 +317,15 @@ final class MixerModel {
 
     /// Geräte-Rangfolge (G71): neue Reihenfolge bzw. Eintrag entfernt, aus den Einstellungen.
     func setFavorites(_ uids: [String], _ list: MixerFavorites.List) {
+        MixerFavorites.store(uids, list, previous: list == .output ? outputFavorites : inputFavorites, to: defaults)
         if list == .output { outputFavorites = uids } else { inputFavorites = uids }
-        MixerFavorites.save(uids, list, to: defaults)
     }
 
     func toggleFavorite(_ d: OutputDevices.Device, _ list: MixerFavorites.List) {
         guard let uid = d.uid else { return }
-        let updated = MixerFavorites.toggled(list == .output ? outputFavorites : inputFavorites, uid: uid)
+        let old = list == .output ? outputFavorites : inputFavorites, updated = MixerFavorites.toggled(old, uid: uid)
+        MixerFavorites.store(updated, list, previous: old, to: defaults)
         if list == .output { outputFavorites = updated } else { inputFavorites = updated }
-        MixerFavorites.save(updated, list, to: defaults)
     }
 
     func selectOutput(_ id: AudioObjectID) {
