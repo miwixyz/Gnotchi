@@ -318,8 +318,9 @@ final class IslandViewRenderTests: XCTestCase {
                         notes: [NotifyWire.Note] = [], callArmed: Bool = true, weather: Weather.Forecast? = nil,
                         shelfFiles: [String] = [], drag: Bool = false, showWeatherBig: Bool = true,
                         unread: [NotifyWire.Badge] = [], claude: [ClaudeWire.Message] = [],
-                        sideTimer: Bool = false, download: LoadwlrLink.Summary? = nil) throws {
-        let layout = IslandGeometry.layout(for: screen)
+                        sideTimer: Bool = false, download: LoadwlrLink.Summary? = nil, dock: DockTab? = nil,
+                        tool: RingButton? = nil) throws {
+        let layout = IslandGeometry.layout(for: screen, pillHeight: dock == nil ? IslandGeometry.pillSize.height : Dock.pillHeight)
         // 0.22.0: Groß schwebt abgekoppelt im eigenen Panel – Bild der schwebenden Insel, ohne Notch-Streifen.
         let state = IslandState(layout: mode == .expanded ? DetachedIsland.base : layout)
         state.mode = mode
@@ -342,8 +343,7 @@ final class IslandViewRenderTests: XCTestCase {
             activity.setLiveText(liveText)
         }
 
-        activity.setUpcomingEvent(event)
-        if let timerMinutes { activity.startTimer(minutes: timerMinutes); activity.rotationCursor = cursor }
+        activity.setUpcomingEvent(event); if let timerMinutes { activity.startTimer(minutes: timerMinutes); activity.rotationCursor = cursor }
         if timerPicker { activity.showTimerPicker() }
         if alarm { activity.timerAlarm = true }
         activity.compactControls = compactControls; activity.setDownloads(download, finished: 0)
@@ -352,6 +352,7 @@ final class IslandViewRenderTests: XCTestCase {
         Self.applyExtras(activity, notes: notes, callArmed: callArmed, weather: weather, showWeatherBig: showWeatherBig)
         let shelfLink = Self.applyShelf(activity, files: shelfFiles, drag: drag)
         defer { _ = shelfLink }
+        if let dock { Self.applyDock(activity, tab: dock, tool: tool) }
         let (panel, canvas) = Self.frames(mode, layout, activity, wide: weather != nil || !shelfFiles.isEmpty)
         let view = ZStack(alignment: .top) {
             // Mittelgrau statt Hintergrundbild: Form und Kanten sind so gut zu sehen.
@@ -534,4 +535,47 @@ extension IslandViewRenderTests {
         try render(pillScreen, .compact, name: "pill-compact-download-failed", withMedia: false, cursor: .download,
                    download: .failed(count: 1))
     }
+}
+
+// 0.66.0 – Leiste, Werkzeugseite, große Musikansicht.
+extension IslandViewRenderTests {
+    private static func applyDock(_ activity: ActivityModel, tab: DockTab, tool: RingButton?) {
+        activity.dockEnabled = true
+        activity.mirrorEnabled = true
+        activity.terminalAvailable = true
+        activity.teleprompterAvailable = true
+        activity.soundAvailable = true
+        activity.downloadsAvailable = true
+        activity.openQuickEntry = {}
+        if activity.overlayActivity == nil { activity.dockTap(tab) }
+        if let tool { activity.ringTap(tool) }
+    }
+
+    func testRenderDockMusic() throws { try render(pillScreen, .expanded, name: "leiste-musik", dock: .home) }
+    func testRenderDockMusicChips() throws {
+        try render(pillScreen, .expanded, name: "leiste-musik-termin", event: Self.dentist, timerMinutes: 5, dock: .home)
+    }
+    func testRenderDockOverlay() throws {
+        try render(pillScreen, .expanded, name: "leiste-glas-termin", event: Self.dentist, playerFirstOverlay: .event, dock: .home)
+    }
+    func testRenderDockIdle() throws { try render(pillScreen, .expanded, name: "leiste-nichts", withMedia: false, dock: .home) }
+    func testRenderDockEvent() throws {
+        try render(pillScreen, .expanded, name: "leiste-termin", withMedia: false, event: Self.dentist, dock: .home)
+    }
+    func testRenderDockTools() throws {
+        try render(pillScreen, .expanded, name: "leiste-werkzeuge", timerMinutes: 5,
+                   weather: Self.sampleWeather(code: 2, day: true), showWeatherBig: false, dock: .tools)
+    }
+    func testRenderDockShelf() throws {
+        try render(pillScreen, .expanded, name: "leiste-ablage", shelfFiles: ["Plakat.pdf", "Notiz.txt"], dock: .shelf)
+    }
+    func testRenderDockShelfEmpty() throws { try render(pillScreen, .expanded, name: "leiste-ablage-leer", dock: .shelf) }
+    func testRenderDockClipboardOff() throws { try render(pillScreen, .expanded, name: "leiste-zwischenablage-aus", dock: .clipboard) }
+    func testRenderDockTimerPicker() throws { try render(pillScreen, .expanded, name: "leiste-timer", dock: .tools, tool: .timer) }
+    func testRenderDockMixer() throws { try render(pillScreen, .expanded, name: "leiste-mixer", dock: .tools, tool: .mixer) }
+    func testRenderDockWeather() throws {
+        try render(pillScreen, .expanded, name: "leiste-wetter", weather: Self.sampleWeather(code: 2, day: true),
+                   showWeatherBig: false, dock: .tools, tool: .weather)
+    }
+    func testRenderDockPill() throws { try render(pillScreen, .compact, name: "leiste-pille", compactControls: true, dock: .home) }
 }

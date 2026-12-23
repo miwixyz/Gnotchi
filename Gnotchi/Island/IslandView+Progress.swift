@@ -6,6 +6,7 @@ import SwiftUI
 /// Dünner Balken wie im Kontrollzentrum statt Regler mit festem Knopf (Michael, 18.10.).
 struct ProgressRow: View {
     let info: NowPlayingInfo
+    var thickness: CGFloat = 3
     let onSeek: (TimeInterval) -> Void
     /// Wert während des Ziehens.
     @State private var dragValue: Double?
@@ -31,7 +32,7 @@ struct ProgressRow: View {
             let d = Self.display(elapsed: shown, duration: info.duration)
             HStack(spacing: 8) {
                 Text(verbatim: d.elapsedLabel).monospacedDigit()
-                ScrubBar(fraction: d.fraction, enabled: d.seekable,
+                ScrubBar(fraction: d.fraction, enabled: d.seekable, thickness: thickness,
                          onDrag: { x, width in dragValue = Self.seconds(atX: x, width: width, upper: d.sliderUpper) },
                          onRelease: { x, width in seek(Self.seconds(atX: x, width: width, upper: d.sliderUpper)) },
                          // Ziehen ohne Ende abgebrochen (Insel zu, Panel weg): Balken nicht eingefroren lassen.
@@ -46,7 +47,7 @@ struct ProgressRow: View {
                     .accessibilityValue(Text(verbatim: d.accessibilityValue))
                 Text(verbatim: d.durationLabel).monospacedDigit()
             }
-            .font(.system(size: 10))
+            .font(.system(size: thickness > 3 ? 11 : 10))
             .foregroundStyle(.secondary)
         }
     }
@@ -133,6 +134,7 @@ struct ProgressRow: View {
 private struct ScrubBar: View {
     let fraction: Double
     let enabled: Bool
+    let thickness: CGFloat
     let onDrag: (CGFloat, CGFloat) -> Void
     let onRelease: (CGFloat, CGFloat) -> Void
     let onDragStateReset: () -> Void
@@ -149,12 +151,12 @@ private struct ScrubBar: View {
                 Capsule().fill(.white.opacity(0.2))
                 Rectangle().fill(.white).frame(width: max(0, x))
             }
-            .frame(height: active ? 4 : 3)
+            .frame(height: active ? thickness + 1 : thickness)
             .clipShape(Capsule())
             .overlay(alignment: .leading) {
                 Circle().fill(.white)
-                    .frame(width: 9, height: 9)
-                    .offset(x: x - 4.5)
+                    .frame(width: thickness + 6, height: thickness + 6)
+                    .offset(x: x - (thickness + 6) / 2)
                     .opacity(active ? 1 : 0)
             }
             .frame(maxHeight: .infinity)

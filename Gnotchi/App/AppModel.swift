@@ -205,13 +205,11 @@ final class AppModel {
         activity.timerBesideMusic = prefs.timerBesideMusic
         activity.sideTimerColor = prefs.sideTimerColor
         activity.compactControls = prefs.compactControls
-        activity.ringEnabled = prefs.ring
-        activity.ringOn = prefs.ringButtons
+        activity.applyControls(prefs)
         activity.terminalAvailable = prefs.terminal
         activity.teleprompterAvailable = prefs.teleprompter
         activity.openTeleprompter = prefs.teleprompter ? { [weak teleprompter] in teleprompter?.show() } : nil
         activity.teleprompterCommand = prefs.teleprompter ? { [weak teleprompter] in teleprompter?.perform($0) } : nil
-        activity.ringMicAlways = prefs.ringMicAlways
         activity.batteryIdle = prefs.batteryIdle
         activity.quietIsland = prefs.quietIsland
         activity.quietTint = prefs.quietTint.opacity
@@ -222,7 +220,7 @@ final class AppModel {
         syncOwnUpdate()
         guard allowStart else { return }
         teleprompter.setEnabled(prefs.teleprompter)
-        activity.mic.setActive(prefs.ring && prefs.isRingButtonOn(.mic))   // Beobachter nur, solange die Taste gebraucht wird
+        activity.mic.setActive((prefs.ring || prefs.dock) && prefs.isRingButtonOn(.mic))   // Beobachter nur, solange die Taste gebraucht wird
         activity.battery.setActive(prefs.batteryIdle)
         ducker.configure(enabled: prefs.meetingDuck, percent: prefs.meetingDuckPercent, apps: Set(prefs.meetingApps))
         mixer.setAppVolumeEnabled(prefs.appVolume)
@@ -240,7 +238,7 @@ final class AppModel {
         }
         // Laufende Quellen lesen geänderte Schalter neu (Kopfhörer: Hinweis und Aktivität teilen sich einen Beobachter).
         for i in runningFeatures.sorted() { features[i].part.recheck() }
-        guard !notchRunning else { return }
+        guard !notchRunning else { return island.relayoutIfNeeded() }
         island.start()
         notchRunning = true
     }
@@ -346,11 +344,13 @@ protocol NotchPart: AnyObject {
     func stop()
     func recheck()
     func screensChanged()
+    func relayoutIfNeeded()
 }
 
 extension NotchPart {
     func recheck() {}
     func screensChanged() {}
+    func relayoutIfNeeded() {}
 }
 
 /// Quelle der Insel mit ihrem Schalter in den Einstellungen.

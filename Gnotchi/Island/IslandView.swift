@@ -25,7 +25,7 @@ final class IslandState {
 /// Die Insel. Tiefschwarz, oben bündig, unten weich gerundet – „seamless wie macOS“ (Michael 18.10.): Systemschrift (SF Pro), kein Rand, kein Schatten; Glas als ruhige Insel (0.16.0). Groß schwebt ab 0.22.0 abgekoppelt in Glas (IslandView+Detached).
 /// Titel/Interpret kommen von beliebigen Websites → nur `Text(verbatim:)` (SECURE-DESIGN G5).
 struct IslandView: View {
-    @Environment(NowPlayingModel.self) private var model
+    @Environment(NowPlayingModel.self) var model
     @Environment(ActivityModel.self) var activity
     @Environment(\.colorScheme) private var systemScheme   // System, nicht die erzwungene Insel-Dunkelheit (0.16.0)
     let state: IslandState
@@ -42,6 +42,7 @@ struct IslandView: View {
     var onDetached: (DetachedEvent) -> Void = { _ in }
     /// Ring-Tasten, die Fenster oder Apps öffnen (0.28.0: Einstellungen, Bildschirmfoto): der Controller führt sie aus.
     var onRingAction: (RingButton) -> Void = { _ in }
+    var onDockTap: () -> Void = {}   // 0.66.0: kurz offen halten, während die Leiste ihren Platz wechselt
 
     var body: some View {
         VStack(spacing: 0) {
@@ -142,7 +143,8 @@ struct IslandView: View {
                         .padding(EdgeInsets(top: (state.layout.notch?.height ?? 0) + 8, leading: 16, bottom: 0, trailing: 16))
                 }
                 big(topInset: chips ? 0 : nil)
-                    .frame(maxHeight: .infinity, alignment: .top)
+                    // Mit Leiste ist die Insel höher als manche Karte: dann mittig statt oben klebend.
+                    .frame(maxHeight: .infinity, alignment: activity.dockEnabled ? .center : .top)
                 if activity.showsShelfStrip, let shelf = activity.shelf {
                     ShelfStrip(items: activity.shelfItems, link: shelf)
                         .frame(height: IslandGeometry.shelfStripHeight)
@@ -286,7 +288,7 @@ struct IslandView: View {
         HStack(spacing: activity.compactControls ? 3 : nil) {
             // Ungelesen-Zähler NICHT während der Wiedergabe (Michael 22.10.: „lieber während der Wiedergabe ausblenden“) –
             // er steht in der Ruhe-Insel und bei Mikrofon/Kamera; Band und große Insel zeigen die Zahlen immer.
-            cover(18, radius: 4)
+            cover(state.layout.compact.height == Dock.pillHeight && pill ? 22 : 18, radius: 4)
                 // Kleines App-Abzeichen unten rechts am Cover (wie iOS); außerhalb des Cover-Zuschnitts.
                 .overlay(alignment: .bottomTrailing) { appIcon(info.appBundleID, size: 10).offset(x: 3, y: 3) }
             if pill {
@@ -376,7 +378,7 @@ struct IslandView: View {
         .transition(.opacity.combined(with: .scale(scale: 0.96, anchor: .top)))
     }
 
-    @ViewBuilder private func cover(_ side: CGFloat, radius: CGFloat) -> some View {
+    @ViewBuilder func cover(_ side: CGFloat, radius: CGFloat) -> some View {
         Group {
             if let img = model.artwork {
                 Image(nsImage: img).resizable().scaledToFill()
@@ -400,7 +402,7 @@ struct IslandView: View {
     /// Ausgabe-Knopf oben rechts auf Höhe der App-Kopfzeile (0.2.0): immer das Ausgabe-Symbol, bei
     /// AirPlay/Bluetooth/anderem Gerät dazu wie bisher der Name. Klick → Liste der Ausgabegeräte.
     /// Gerätenamen vergibt der Nutzer frei → `Text(verbatim:)`.
-    private var outputButton: some View {
+    var outputButton: some View {
         Button(action: onOutputMenu) {
             HStack(spacing: 4) {
                 Image(systemName: model.route.symbol ?? "airplayaudio").font(.system(size: 10, weight: .semibold))
@@ -428,7 +430,7 @@ struct IslandView: View {
     /// So weit ragt der Wiedergabeweg höchstens über die Tastenspalte (3 × 22 + 2 × 16 pt) nach links.
     private static let routeOverhang: CGFloat = routeMaxWidth - 98 + 6
 
-    @ViewBuilder private func appHeader(_ id: String?) -> some View {
+    @ViewBuilder func appHeader(_ id: String?) -> some View {
         let name = id.flatMap(AppIcons.name(for:))
         if let id, AppIcons.icon(for: id) != nil || name != nil {
             HStack(spacing: 5) {
@@ -500,7 +502,9 @@ extension IslandView {
 
     /// „Wiedergabe immer groß“: gewählte Aktivität als Glas über Cover und Titel; rechts bleiben die Player-Knöpfe frei.
     @ViewBuilder func playerOverlay(_ item: LiveActivity, top: CGFloat) -> some View {
-        let width = size.width - 32 - 150
+        // Mit Leiste (0.66.0) sitzen die Knöpfe unten: Die Karte deckt Cover und Titel ganz.
+        let dock = activity.dockEnabled
+        let width = size.width - (dock ? 40 : 32 + 150)
         Group {
             switch item {
             case .event:
@@ -545,8 +549,8 @@ extension IslandView {
                 EmptyView()
             }
         }
-        .frame(width: width, height: 56)
-        .padding(EdgeInsets(top: top, leading: 16, bottom: 0, trailing: 0))
+        .frame(width: width, height: dock ? Self.playerCover : 56)
+        .padding(EdgeInsets(top: top, leading: dock ? 20 : 16, bottom: 0, trailing: 0))
         .transition(.opacity)
     }
 
@@ -558,8 +562,8 @@ extension IslandView {
         case .media:
             if let info = model.info {
                 ZStack(alignment: .topLeading) {
-                    expanded(info, topInset: topInset.map { $0 + 4 })
-                    if let o = activity.playerOverlay { playerOverlay(o, top: (topInset.map { $0 + 4 }) ?? top + 12) }
+                    if activity.dockEnabled { tallPlayer(info) } else { expanded(info, topInset: topInset.map { $0 + 4 }) }
+                    if let o = activity.playerOverlay { playerOverlay(o, top: activity.dockEnabled ? 18 : (topInset.map { $0 + 4 }) ?? top + 12) }
                 }
             }
         case .event:
@@ -611,6 +615,7 @@ extension IslandView {
                 .transition(.opacity)
         case .speedtest:
             SpeedTestCard(speed: activity.speed, onAgain: { activity.speed.start() }).padding(.top, top + 6).transition(.opacity)
+        case .dock(let page): dockPage(page)
         case .none:
             EmptyView()
         }
@@ -676,7 +681,7 @@ extension IslandView {
         switch shownMode {
         case .expanded, .message: 22
         case .notice, .live, .call, .shelfDrop: 16
-        case .hidden, .compact, .wide, .band: 10
+        case .hidden, .compact, .wide, .band: size.height == Dock.pillHeight && state.layout.notch == nil ? 14 : 10
         }
     }
 }

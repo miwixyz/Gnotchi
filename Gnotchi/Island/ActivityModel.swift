@@ -125,6 +125,11 @@ final class ActivityModel {
     var compactControls = false
     /// Tasten-Ring (0.28.0): Werkzeuge als runde Tasten um die große Insel (aus = alte Leiste, Preferences.ring).
     var ringEnabled = true
+    /// Leiste mit Werkzeugseite statt Ring (0.66.0, Preferences.dock) und ihr schwarzer Verlauf.
+    var dockEnabled = false
+    var dockBlack = true
+    /// Offene Seite der Leiste; nil = Musik bzw. die gewählte Aktivität.
+    var dockPage: DockPage?
     /// Vom Nutzer eingeschaltete Ring-Tasten (Preferences.ringButtons).
     var ringOn: Set<RingButton> = RingButton.defaults
     /// Mikrofon-Taste immer zeigen (sonst nur, solange eine App das Mikrofon nutzt oder es stumm ist).

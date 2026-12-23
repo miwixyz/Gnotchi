@@ -67,6 +67,8 @@ extension ActivityModel {
     enum BigContent: Equatable {
         case media, event, timer, timerPicker, awake, alarm, headphones, claude, download, update(FamilyApp), privacy, mirror, weather, shelf,
              clipboard, speedtest, mixer, sound, none
+        /// Seiten der Leiste (0.66.0).
+        case dock(DockPage)
     }
 
     nonisolated static func bigContent(current: LiveActivity?, privacy: Bool, hasMediaInfo: Bool,
@@ -123,12 +125,21 @@ extension ActivityModel {
     var bigContent: BigContent {
         // „Wiedergabe immer groß“: Player als Grundlage, solange Musik da ist (Alarm, Spiegel, Timer-Auswahl gehen vor).
         let current: LiveActivity? = playerFirst && media.isVisible ? .media : bigActivity
-        return Self.bigContent(current: current, privacy: privacy.isActive, hasMediaInfo: media.isVisible,
+        // Offene Seite der Leiste (0.66.0) statt der Aktivität; Alarm und Werkzeuge gehen weiter vor.
+        let page = dockPage.map(BigContent.dock)
+        return Self.bigContent(current: page == nil ? current : nil, privacy: page == nil && privacy.isActive,
+                               hasMediaInfo: page == nil && media.isVisible,
                                mirror: mirrorActive, timerPicker: timerPickerActive, alarm: timerAlarm,
-                               weather: weatherActive && weather != nil, shelf: shelfActive && !shelfItems.isEmpty,
-                               clipboard: clipboardActive && clipboard != nil, awake: awakePageActive && awake != nil,
+                               weather: weatherActive && weather != nil, shelf: (shelfActive || dockPage == .shelf) && !shelfItems.isEmpty,
+                               clipboard: (clipboardActive || dockPage == .clipboard) && clipboard != nil, awake: awakePageActive && awake != nil,
                                speedtest: speedtestActive, mixer: mixerActive, sound: soundActive,
-                               idle: !shelfItems.isEmpty ? .shelf : (weather != nil ? .weather : .none))
+                               idle: page ?? idleContent)
+    }
+
+    /// Ohne Aktivität: Ablage oder Wetter; mit Leiste nie die Ablage (sie hat einen eigenen Reiter), sonst ein Hinweis.
+    private var idleContent: BigContent {
+        if dockEnabled { return weather != nil ? .weather : .dock(.idle) }
+        return !shelfItems.isEmpty ? .shelf : (weather != nil ? .weather : .none)
     }
 
     /// Glas-Schicht über dem Player (nur bei „Wiedergabe immer groß“): die gewählte, noch laufende Aktivität.
@@ -139,6 +150,7 @@ extension ActivityModel {
 
     /// Hervorgehobenes Symbol der Leiste.
     var highlightedChip: LiveActivity? {
+        if dockPage != nil { return nil }
         // swiftlint:disable:next line_length
         if mirrorActive || timerPickerActive || awakePageActive || weatherActive || shelfActive || clipboardActive || speedtestActive || mixerActive || soundActive { return nil }
         if playerFirst && bigContent == .media { return playerOverlay ?? .media }
@@ -156,6 +168,7 @@ extension ActivityModel {
 
     /// Klick auf ein Symbol der Leiste: diese Aktivität groß zeigen (der Takt steht, solange die Maus darauf ist).
     func select(_ item: LiveActivity) {
+        dockPage = nil
         if chipItems.contains(item) { rotationCursor = item }
         mirrorActive = false
         timerPickerActive = false
@@ -173,6 +186,7 @@ extension ActivityModel {
     // MARK: Spiegel (0.5.0, G27) – Kamera nur, solange der Spiegel groß sichtbar ist
 
     func selectMirror() {
+        dockPage = nil
         if mirrorEnabled { mirrorActive = true }
         timerPickerActive = false
         awakePageActive = false
@@ -187,6 +201,7 @@ extension ActivityModel {
     /// Wetter groß (0.7.0): nur mit einer Vorhersage.
     func selectWeather() {
         guard weather != nil else { return }
+        dockPage = nil
         weatherActive = true
         mirrorActive = false
         timerPickerActive = false
@@ -199,12 +214,13 @@ extension ActivityModel {
     }
 
     /// Kachelreihe der Ablage unter der großen Sache (Michael 22.10.: „schneller zugänglich“) – nicht, wenn die Ablage
-    /// selbst groß ist.
-    var showsShelfStrip: Bool { !shelfItems.isEmpty && bigContent != .shelf }
+    /// selbst groß ist, und nicht mit Leiste (dort steht die Ablage im eigenen Reiter).
+    var showsShelfStrip: Bool { !dockEnabled && !shelfItems.isEmpty && bigContent != .shelf }
 
     /// Ablage groß (0.8.0): nur, wenn etwas drin ist.
     func selectShelf() {
         guard !shelfItems.isEmpty else { return }
+        dockPage = nil
         shelfActive = true
         clipboardActive = false
         speedtestActive = false
@@ -220,6 +236,7 @@ extension ActivityModel {
     /// Zwischenablage groß (0.11.0): Schnellzugriff – Angeheftetes und die letzten Kopien.
     func selectClipboard() {
         guard clipboard != nil else { return }
+        dockPage = nil
         clipboardActive = true
         speedtestActive = false
         mixerActive = false
@@ -234,6 +251,7 @@ extension ActivityModel {
     /// Wach bleiben groß (0.21.0).
     func selectAwake() {
         guard awake != nil else { return }
+        dockPage = nil
         awakePageActive = true
         timerPickerActive = false
         clipboardActive = false
@@ -247,6 +265,7 @@ extension ActivityModel {
 
     /// Insel klappt zu / Spiegel ausgeschaltet: Kamera aus (MirrorView verschwindet).
     func endMirror() {
+        closeDockPage()
         if mirrorActive { mirrorActive = false }
         if timerPickerActive { timerPickerActive = false }
         if awakePageActive { awakePageActive = false }

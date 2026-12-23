@@ -427,46 +427,7 @@ extension SettingsView {
     /// Tasten: die Werkzeuge um die große Insel samt ihren Einstellungen (Timer, Spiegel, Wetter).
     @ViewBuilder var keysTab: some View {
         @Bindable var prefs = prefs
-        // 0.28.0 Tasten-Ring: Werkzeuge als runde Tasten um die große Insel. Ein Schalter je Taste.
-        card("Tasten um die Insel") {
-            toggleRow("Tasten um die große Insel", isOn: $prefs.ring)
-                .onChange(of: prefs.ring) { model.applyNotchSetting() }
-            if prefs.ring {
-                ForEach(RingButton.allCases.filter { !$0.alwaysOn && $0 != .terminal }, id: \.self) { b in
-                    toggleRow(b.label, isOn: Binding(
-                        get: { prefs.isRingButtonOn(b) },
-                        set: { on in
-                            prefs.setRingButton(b, on: on)
-                            // Mirror und Ablage sind harmlos und gehören zur Taste; Wetter (Netz) und Zwischenablage
-                            // (liest mit) schaltest du bewusst in ihrem Reiter ein.
-                            if on, b == .mirror { prefs.mirror = true }
-                            if on, b == .shelf { prefs.shelf = true }
-                            if on, b == .teleprompter { prefs.teleprompter = true }
-                            model.applyNotchSetting()
-                        }))
-                }
-                if prefs.isRingButtonOn(.mic) {
-                    toggleRow("Mikrofon-Taste immer zeigen", isOn: $prefs.ringMicAlways)
-                        .onChange(of: prefs.ringMicAlways) { model.applyNotchSetting() }
-                    note("Ohne den Schalter erscheint die Taste nur, solange eine App das Mikrofon nutzt, und bleibt, solange es stumm ist.",
-                         symbol: "info.circle", color: FamilyTheme.textSecondary)
-                }
-                if prefs.isRingButtonOn(.weather) && !prefs.weather {
-                    note("Wetter ist aus: Die Taste erscheint, sobald du es weiter unten bei „Wetter“ einschaltest.",
-                         symbol: "info.circle", color: FamilyTheme.textSecondary)
-                }
-                if prefs.isRingButtonOn(.sound) && !prefs.sound {
-                    note("Klang ist aus: Die Taste erscheint, sobald du ihn im Reiter „Audio“ unter „Klang“ einschaltest.",
-                         symbol: "info.circle", color: FamilyTheme.textSecondary)
-                }
-                if prefs.isRingButtonOn(.clipboard) && !prefs.clipboard {
-                    note("Zwischenablage ist aus: Die Taste erscheint, sobald du sie im Reiter „Zwischenablage“ einschaltest.",
-                         symbol: "info.circle", color: FamilyTheme.textSecondary)
-                }
-                note("Anheften und Einstellungen sind immer da. Ohne die Tasten steht wieder die kleine Symbolleiste in der Insel.",
-                     symbol: "info.circle", color: FamilyTheme.textSecondary)
-            }
-        }
+        controlsCard
         card("Timer und Spiegel") {
             toggleRow("Timer-Ablauf bis Klick anzeigen", isOn: $prefs.timerAlarm)
                 .onChange(of: prefs.timerAlarm) { model.applyNotchSetting() }

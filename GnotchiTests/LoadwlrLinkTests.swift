@@ -1,5 +1,4 @@
 import XCTest
-@testable import Gnotchi
 
 /// Downloads aus loadwlr (G72): Schema prüfen, Aufträge einordnen, Zeile bilden.
 final class LoadwlrLinkTests: XCTestCase {

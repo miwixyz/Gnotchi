@@ -54,6 +54,8 @@ final class Preferences {
         static let compactControls = "compactControls"
         /// 0.28.0 Tasten-Ring um die große Insel: Hauptschalter und eingeschaltete Tasten (nur bekannte Kennungen).
         static let ring = "ring"
+        static let dock = "dock"
+        static let dockBlack = "dockBlack"
         static let ringButtons = "ringButtons"
         /// 0.28.0 Mikrofon-Taste immer zeigen (sonst nur im Meeting).
         static let ringMicAlways = "ringMicAlways"
@@ -226,6 +228,11 @@ final class Preferences {
 
     /// Tasten-Ring (0.28.0): Werkzeuge als runde Tasten um die große Insel. Ab Werk an; aus = die alte Symbolleiste.
     var ring: Bool { didSet { defaults.set(ring, forKey: Key.ring) } }
+
+    /// Leiste mit Werkzeugseite (0.66.0), geht vor den Ring. Ab Werk an, außer der Ring war ausdrücklich ausgeschaltet.
+    var dock: Bool { didSet { defaults.set(dock, forKey: Key.dock) } }
+    /// Große Insel mit Leiste oben schwarz, nach unten in Glas auslaufend; aus = nur Glas.
+    var dockBlack: Bool { didSet { defaults.set(dockBlack, forKey: Key.dockBlack) } }
 
     /// Eingeschaltete Ring-Tasten (0.28.0). Gespeichert als Liste von Kennungen; fehlt sie, gelten die Standardtasten.
     private(set) var ringButtons: Set<RingButton> {
@@ -467,6 +474,8 @@ final class Preferences {
         playerFirst = defaults.object(forKey: Key.playerFirst) as? Bool ?? false
         compactControls = defaults.object(forKey: Key.compactControls) as? Bool ?? false
         ring = defaults.object(forKey: Key.ring) as? Bool ?? true
+        dock = defaults.object(forKey: Key.dock) as? Bool ?? (defaults.object(forKey: Key.ring) as? Bool ?? true)
+        dockBlack = defaults.object(forKey: Key.dockBlack) as? Bool ?? true
         ringButtons = RingButton.valid(defaults.object(forKey: Key.ringButtons)) ?? RingButton.defaults
         ringMicAlways = defaults.object(forKey: Key.ringMicAlways) as? Bool ?? false
         batteryIdle = defaults.object(forKey: Key.batteryIdle) as? Bool ?? false
@@ -614,36 +623,11 @@ final class Preferences {
     }
 }
 
-/// Bildschirmauswahl der Insel (0.46), eigener Block, damit die Klasse unter der Längengrenze bleibt.
 extension Preferences {
-    nonisolated static func validScreen(_ defaults: UserDefaults) -> String {
-        String((defaults.string(forKey: Key.desktopMusicScreen) ?? "").prefix(64))
-    }
-
-    nonisolated static func validStyle(_ defaults: UserDefaults) -> DesktopStyle {
-        defaults.string(forKey: Key.desktopMusicStyle).flatMap(DesktopStyle.init(rawValue:)) ?? .card
-    }
-
-    func isIslandScreenShown(_ uuid: String) -> Bool {
-        !islandHiddenScreens.contains(uuid)
-    }
-
     func setIslandScreen(_ uuid: String, shown: Bool) {
         var list = islandHiddenScreens.filter { $0 != uuid }
         if !shown { list.append(uuid) }
         let valid = Self.validScreens(list)
         if valid != islandHiddenScreens { islandHiddenScreens = valid }
-    }
-
-    /// Nur Zeichenketten aus `[0-9A-Fa-f-]` (Bildschirm-UUID), je höchstens 64 Zeichen, ohne Doppelte, höchstens 16.
-    nonisolated static func validScreens(_ stored: Any?) -> [String] {
-        guard let raw = stored as? [Any] else { return [] }
-        var out: [String] = []
-        for case let id as String in raw
-        where !id.isEmpty && id.count <= 64 && id.allSatisfy({ $0.isHexDigit || $0 == "-" }) && !out.contains(id) {
-            out.append(id)
-            if out.count == 16 { break }
-        }
-        return out
     }
 }

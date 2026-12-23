@@ -20,6 +20,7 @@ extension IslandView {
                         .gesture(DragGesture(minimumDistance: 3)
                             .onChanged { _ in onDetached(.dragChanged) }
                             .onEnded { _ in onDetached(.dragEnded) })
+                    dockBackdrop.clipShape(shape)
                     content.clipShape(shape)   // nur der Inhalt – ein Zuschnitt des Glases nähme ihm den Lichtrand
                 }
                 .frame(width: size.width, height: size.height)
@@ -30,6 +31,7 @@ extension IslandView {
                 .id(state.hoverEpoch)
                 .offset(x: ring.margins.side)
                 ringLayer(ring)
+                dockLayer(ring)
             }
             .frame(width: ring.outerSize.width, height: ring.outerSize.height, alignment: .topLeading)
             .padding(DetachedIsland.pad)

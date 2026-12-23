@@ -211,7 +211,7 @@ final class IslandController {
             _ = activity.allUpdates.count
             _ = activity.upcomingEvent != nil
             _ = activity.bigContent
-            _ = activity.showsChipRow
+            _ = (activity.showsChipRow, activity.dockEnabled)
             _ = activity.mirrorActive
             _ = activity.weatherActive
             _ = activity.timer != nil
@@ -258,7 +258,7 @@ final class IslandController {
     }
 
     /// Bildschirme dazu/weg, Auflösung geändert: alle Panels neu, Maße frisch gemessen.
-    private func rebuild(layouts: [CGDirectDisplayID: IslandGeometry.Layout]? = nil) {
+    func rebuild(layouts: [CGDirectDisplayID: IslandGeometry.Layout]? = nil) {
         let layouts = layouts ?? currentLayouts()
         cancelTasks()
         panels.values.forEach { $0.panel.orderOut(nil); $0.big.orderOut(nil) }
@@ -630,13 +630,14 @@ extension IslandController {
         return Set((shown.isEmpty ? screens : shown).map(\.id))
     }
 
-    private func currentLayouts() -> [CGDirectDisplayID: IslandGeometry.Layout] {
+    func currentLayouts() -> [CGDirectDisplayID: IslandGeometry.Layout] {
         let screens = NSScreen.screens.compactMap { s in s.displayID.map { (id: $0, uuid: DesktopMusicLink.uuid(of: s)) } }
         let shown = Self.shownScreens(screens, hidden: hiddenScreens())
         var result: [CGDirectDisplayID: IslandGeometry.Layout] = [:]
         for screen in NSScreen.screens {
             guard let id = screen.displayID, shown.contains(id) else { continue }
-            result[id] = IslandGeometry.layout(for: IslandGeometry.metrics(of: screen))
+            result[id] = IslandGeometry.layout(for: IslandGeometry.metrics(of: screen),
+                                               pillHeight: activity.dockEnabled ? Dock.pillHeight : IslandGeometry.pillSize.height)
         }
         return result
     }

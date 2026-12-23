@@ -21,7 +21,7 @@ extension IslandView {
         if let b = activity.ringHover, let r = rects[b] { ringHoverLabel(b, at: r, ring: ring) }
     }
 
-    private func ringPress(_ b: RingButton) {
+    func ringPress(_ b: RingButton) {
         activity.ringTap(b)
         if b == .settings || b == .screenshot || b == .quickEntry || b == .terminal || b == .teleprompter { onRingAction(b) }
     }
@@ -57,7 +57,7 @@ extension IslandView {
         .accessibilityHidden(true)
     }
 
-    private func ringSymbol(_ b: RingButton) -> String {
+    func ringSymbol(_ b: RingButton) -> String {
         switch b {
         case .timer: "timer"
         case .awake: activity.awake?.isActive == true ? "cup.and.saucer.fill" : "cup.and.saucer"

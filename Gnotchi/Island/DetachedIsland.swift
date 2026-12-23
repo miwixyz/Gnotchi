@@ -105,6 +105,9 @@ extension IslandController {
     /// Form nie auseinanderlaufen (Falle 0.21.0: Fenster 310 pt, Form 200 pt).
     @MainActor
     static func detachedSize(_ activity: ActivityModel) -> CGSize {
+        if activity.dockEnabled {   // 0.66.0: einheitliche Höhe mit Leiste
+            return CGSize(width: DetachedIsland.width, height: Dock.height(activity.bigContent, chipRow: activity.showsChipRow))
+        }
         let r = bigFrame(layout: DetachedIsland.base, small: activity.bigContent == .privacy, chipRow: activity.showsChipRow,
                          mirror: activity.mirrorActive, weather: activity.bigContent == .weather,
                          shelf: activity.bigContent == .shelf, strip: activity.showsShelfStrip,
@@ -116,6 +119,10 @@ extension IslandController {
     @MainActor
     static func ringLayout(_ activity: ActivityModel) -> RingLayout {
         let island = detachedSize(activity)
+        if activity.dockEnabled {
+            let dock = Dock.rect(island: island)
+            return RingLayout(island: island, buttons: [], margins: Ring.Margins(side: 0, bottom: dock.maxY - island.height), dock: dock)
+        }
         let buttons = activity.ringButtons
         return RingLayout(island: island, buttons: buttons, margins: Ring.margins(buttons: buttons, island: island))
     }

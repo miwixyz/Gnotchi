@@ -181,6 +181,7 @@ extension ActivityModel {
 
     /// Klick auf das Timer-Symbol in der Leiste, solange keiner läuft: Auswahl groß zeigen.
     func showTimerPicker() {
+        dockPage = nil
         timerPickerActive = true
         awakePageActive = false
         mirrorActive = false

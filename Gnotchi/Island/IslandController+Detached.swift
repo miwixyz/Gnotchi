@@ -14,6 +14,8 @@ struct DetachedRuntime {
     var drag: (mouse: CGPoint, origin: CGPoint)?
     /// Ring-Tasten und Randzugabe der zuletzt gezeigten Insel (0.28.0), für Zuklapp-Fläche und Ziehen.
     var ring: [CGDirectDisplayID: RingLayout] = [:]
+    /// Klick auf einen Reiter der Leiste: bis dahin nicht von selbst zuklappen (`Dock.hold`, 0.66.0).
+    var holdUntil: [CGDirectDisplayID: ContinuousClock.Instant] = [:]
 }
 
 /// Was die schwebende Insel an den Controller meldet (Ziehen auf freiem Hintergrund, Doppelklick, Esc).
@@ -40,7 +42,8 @@ extension IslandController {
                               onOpenEvent: { [weak self] in self?.openEvent() },
                               detached: true,
                               onDetached: { [weak self] event in self?.detachedEvent(event, displayID: displayID) },
-                              onRingAction: { [weak self] b in self?.ringAction(b, displayID: displayID) })
+                              onRingAction: { [weak self] b in self?.ringAction(b, displayID: displayID) },
+                              onDockTap: { [weak self] in self?.detached.holdUntil[displayID] = .now + Dock.hold })
             .environment(activity.media)
             .environment(activity)
         let host = ClickableHostingView(rootView: view)
@@ -132,6 +135,7 @@ extension IslandController {
                 let inZone = DetachedIsland.contains(NSEvent.mouseLocation, self.zones(e, id))
                 if pressed && !inZone && e.state.mode == .expanded { break }   // Klick daneben
                 guard !inZone, ContinuousClock.now - start >= delay else { continue }
+                if let hold = self.detached.holdUntil[id], ContinuousClock.now < hold { continue }
                 let opened = self.detached.openedAt[id] ?? start
                 guard e.state.mode != .expanded || self.detached.entered.contains(id)
                         || ContinuousClock.now - opened >= DetachedIsland.grace else { continue }
@@ -148,7 +152,7 @@ extension IslandController {
             ? DetachedIsland.islandRect(outer: e.big.frame.insetBy(dx: DetachedIsland.pad, dy: DetachedIsland.pad),
                                         margins: ring?.margins ?? .zero) : nil
         return DetachedIsland.zones(compact: e.panel.frame, island: island,
-                                    ring: island.map { Ring.zones(buttons: ring?.buttons ?? [], island: $0) } ?? [])
+                                    ring: island.flatMap { ring?.zones(island: $0) } ?? [])
     }
 
     /// Zu wie bisher (`hover`): groß/Band → klein, Animation auslaufen lassen, Panel klein.
@@ -218,6 +222,13 @@ extension IslandController {
         default:
             break
         }
+    }
+
+    /// Leiste an/aus (0.66.0): Die kleine Insel ohne Notch ist mit Leiste höher, dann alle Panels neu.
+    func relayoutIfNeeded() {
+        guard !panels.isEmpty else { return }
+        let new = currentLayouts()
+        if Self.layoutsChanged(old: panels.mapValues { $0.state.layout }, new: new) { rebuild(layouts: new) }
     }
 
     func resetDetachedOffset() {

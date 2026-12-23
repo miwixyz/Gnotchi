@@ -96,7 +96,7 @@ enum IslandGeometry {
     /// Anruf (0.6.0, Vorbild DynamicLake): eine Zeile mit Anrufer und zwei Knöpfen.
     static let callSize = CGSize(width: 400, height: 60)
 
-    static func layout(for m: ScreenMetrics) -> Layout {
+    static func layout(for m: ScreenMetrics, pillHeight: CGFloat = pillSize.height) -> Layout {
         let top = m.frame.maxY
         // `l + r < Breite`: sonst hätte die Notch Breite <= 0 (kaputte Messwerte) — dann lieber Pille.
         if m.safeTop > 0, let l = m.auxLeftWidth, let r = m.auxRightWidth, l + r < m.frame.width {
@@ -118,15 +118,15 @@ enum IslandGeometry {
                           shelfDrop: band(shelfDropSize, midX: notch.midX, top: top, extraHeight: notch.height, in: m.frame))
         }
         let midX = m.frame.midX
-        let pill = CGRect(x: midX - pillSize.width / 2, y: top - pillSize.height,
-                          width: pillSize.width, height: pillSize.height)
+        let pill = CGRect(x: midX - pillSize.width / 2, y: top - pillHeight,
+                          width: pillSize.width, height: pillHeight)
         return Layout(notch: nil, compact: pill,
                       expanded: band(expandedSize, midX: midX, top: top, extraHeight: 0, in: m.frame),
                       notice: band(noticeSize, midX: midX, top: top, extraHeight: 0, in: m.frame),
                       live: band(liveSize, midX: midX, top: top, extraHeight: 0, in: m.frame),
-                      wide: band(CGSize(width: widePillWidth, height: pillSize.height), midX: midX, top: top,
+                      wide: band(CGSize(width: widePillWidth, height: pillHeight), midX: midX, top: top,
                                  extraHeight: 0, in: m.frame),
-                      band: band(CGSize(width: bandPillWidth, height: max(pillSize.height, m.menuBarHeight)), midX: midX,
+                      band: band(CGSize(width: bandPillWidth, height: max(pillHeight, m.menuBarHeight)), midX: midX,
                                  top: top, extraHeight: 0, in: m.frame),
                       message: band(messageSize, midX: midX, top: top, extraHeight: 0, in: m.frame),
                       call: band(callSize, midX: midX, top: top, extraHeight: 0, in: m.frame),

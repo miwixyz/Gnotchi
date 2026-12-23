@@ -1,5 +1,4 @@
 import XCTest
-@testable import Gnotchi
 
 /// Zubehör-Akku (G73): Schwellen und Episoden, HID++-Antworten, Übersicht, Hinweis „bleibt stehen“.
 @MainActor

@@ -160,6 +160,8 @@ struct RingLayout: Equatable, Sendable {
     var island: CGSize
     var buttons: [RingButton]
     var margins: Ring.Margins
+    /// Leiste unter der Insel (0.66.0), Ursprung oben links an der Insel; nil = Ring bzw. alte Symbolleiste.
+    var dock: CGRect?
 
     /// Panel ohne Schattenrand: Insel plus Randzugabe.
     var outerSize: CGSize {

@@ -47,13 +47,13 @@ extension ActivityModel {
         openFeature(b)
     }
 
-    /// Tasten im Ring, in fester Reihenfolge. Leer, wenn der Ring aus ist.
+    /// Tasten im Ring, in fester Reihenfolge. Leer, wenn der Ring aus ist oder die Leiste ihn ersetzt (0.66.0).
     var ringButtons: [RingButton] {
-        ringEnabled ? Ring.visible(enabled: ringOn, available: ringAvailable) : []
+        ringEnabled && !dockEnabled ? Ring.visible(enabled: ringOn, available: ringAvailable) : []
     }
 
-    /// Ring ist an und hat mindestens eine Taste – dann entfallen die festen Symbole der Leiste.
-    var ringShown: Bool { !ringButtons.isEmpty }
+    /// Ring ist an und hat mindestens eine Taste, oder die Leiste ist an – dann entfallen die festen Symbole der Leiste.
+    var ringShown: Bool { dockEnabled || !ringButtons.isEmpty }
 
     /// Gewählt (hellere Füllung): die zugehörige große Ansicht ist gerade offen.
     func ringSelected(_ b: RingButton) -> Bool {
@@ -114,6 +114,7 @@ extension ActivityModel {
 
     /// Mixer groß in der Insel (G54): derselbe wie im Popover.
     func selectMixer() {
+        dockPage = nil
         mixerActive = true
         soundActive = false
         speedtestActive = false
@@ -127,6 +128,7 @@ extension ActivityModel {
 
     /// Geschwindigkeitstest groß zeigen und starten (G51): nur auf Klick, ein Lauf gleichzeitig.
     func selectSpeedtest() {
+        dockPage = nil
         speedtestActive = true
         mixerActive = false
         soundActive = false
@@ -141,6 +143,7 @@ extension ActivityModel {
 
     /// Klang groß in der Insel (0.59.0, G69).
     func selectSound() {
+        dockPage = nil
         soundActive = true
         mixerActive = false
         speedtestActive = false
