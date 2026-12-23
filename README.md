@@ -47,7 +47,12 @@ Freigabe nicht und fragt nie danach.
 - **Shuffle (0.17):** bei Spotify und Musik in der großen Insel und am Plattenspieler, per AppleScript nur auf Klick
   ([G7](docs/SECURE-DESIGN.md)). Ein Favoriten-Herz fehlt noch (Musik ignoriert den Befehl bei Apple-Music-Titeln,
   Spotify erlaubt ihn nicht).
-- **Tasten um die Insel (0.28):** Die Werkzeuge der großen Insel sitzen als runde Glas-Tasten links, rechts und unten
+- **Leiste unter der Insel (0.66):** Vier Reiter – Musik, Ablage, Zwischenablage, Werkzeuge. Alle übrigen Funktionen liegen
+  als Kacheln mit Namen unter „Werkzeuge“. Dazu eine größere Musikansicht. Unter Einstellungen → Tasten → „Bedienung“
+  geht es zurück zu den Tasten rundherum oder den kleinen Symbolen.
+
+  ![Werkzeugseite der großen Insel](docs/assets/render-insel-werkzeuge.png)
+- **Tasten um die Insel (0.28, wählbar statt der Leiste):** Die Werkzeuge der großen Insel sitzen als runde Glas-Tasten links, rechts und unten
   um sie herum: Timer, Wach bleiben, Spiegel, Wetter, Ablage, Zwischenablage, Anheften, Einstellungen; ab Werk aus
   zusätzlich **Mikrofon stumm** (ohne Freigabe, beim Beenden wieder laut), **Bildschirmfoto** (öffnet die Screenshot-App)
   und **Geschwindigkeitstest** (System-Programm `networkQuality`, nur auf Klick). Ein Schalter je Taste, ohne Tasten

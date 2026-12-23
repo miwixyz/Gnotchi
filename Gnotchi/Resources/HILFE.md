@@ -82,11 +82,11 @@ Start von Gnotchi etwas abgespielt hat.
 
 ## Steuern und Spulen
 
-In der großen Insel stehen rechts die Tasten **Zurück**, **Wiedergabe/Pause** und **Weiter**.
+In der großen Insel stehen unten in der Mitte (ohne Leiste: rechts) die Tasten **Zurück**, **Wiedergabe/Pause** und **Weiter**.
 Bei Spotify und Musik steht davor **Shuffle** (ab 0.17): hell hinterlegt mit Punkt darunter heißt an, gedimmt heißt aus.
 Der erste Klick kann die Frage von macOS auslösen, ob Gnotchi die App steuern darf.
 
-Darunter liegt der Fortschrittsbalken mit der gespielten Zeit links und der Gesamtzeit rechts.
+Darüber (ohne Leiste: darunter) liegt der Fortschrittsbalken mit der gespielten Zeit links und der Gesamtzeit rechts.
 Klick an eine Stelle oder zieh den Punkt, gespult wird beim Loslassen. In Spotify klappt das auch,
 wenn die Musik über Spotify Connect auf einem Lautsprecher läuft. Hat ein Titel keine Gesamtzeit,
 etwa ein Livestream, ist der Balken gesperrt.
@@ -105,7 +105,7 @@ Oben rechts in der großen Insel steht, wo der Ton herauskommt:
 - **AirPlay:** der Name des AirPlay-Lautsprechers.
 - **Bluetooth:** der Name der Kopfhörer oder Box.
 
-Spielt der Mac selbst, steht dort nur das Ausgabe-Symbol. Bei anderem Gerät und AirPlay zeigt die
+Spielt der Mac selbst, steht dort nichts (ohne Leiste: nur das Ausgabe-Symbol). Bei anderem Gerät und AirPlay zeigt die
 kleine Insel einen Lautsprecher statt des Pegels. Gnotchi fragt dafür nur ab, ob eine App gerade Ton
 ausgibt. Es hört nichts mit.
 
@@ -131,7 +131,7 @@ Gnotchi nutzt dafür eine nicht offizielle Funktion von macOS, nur so bleibt ein
 
 ## Ausgabe wählen
 
-Klick in der großen Insel oben rechts auf das Ausgabe-Symbol (bzw. auf den Gerätenamen). Es öffnet
+Klick in der großen Insel auf das Ausgabe-Symbol rechts neben „Weiter“ (ohne Leiste: oben rechts) oder auf den Gerätenamen. Es öffnet
 sich eine Liste aller Ausgabegeräte, das aktuelle mit Häkchen. Wählst du eines, spielt der Mac ab
 sofort darüber, genau wie unter Systemeinstellungen → Ton. Gnotchi ändert den Ausgang nur, wenn du
 klickst.
@@ -260,7 +260,7 @@ gerade klein zu sehen ist. Oben steht eine Leiste mit kleinen Symbolen für alle
 Termin, Timer, Kopfhörer, Updates). Ein Klick auf ein Symbol zeigt diese Sache groß. Rechts in der Leiste
 stehen das Timer-Symbol, der Spiegel, die Stecknadel und die Punkte für Mikrofon und Kamera.
 
-- **Leiste (neu):** Unter der großen Insel steht eine Leiste mit vier Reitern. **Musik** zeigt die Wiedergabe (ohne Musik heißt der Reiter „Aktuell“), **Ablage** und **Zwischenablage** ihren Inhalt, **Werkzeuge** alle übrigen Funktionen als Kacheln, dazu Anheften und Einstellungen. Welche Kacheln erscheinen, wählst du unter Einstellungen → **Tasten**. Dort stellst du unter „Bedienung“ auch auf „Tasten rundherum“ oder „Kleine Symbole“ um. Die Beschreibungen einzelner Tasten in dieser Hilfe gelten für die Kacheln genauso.
+- **Leiste (ab 0.66):** Unter der großen Insel steht eine Leiste mit vier Reitern. **Musik** zeigt die Wiedergabe (ohne Musik heißt der Reiter „Aktuell“), **Ablage** und **Zwischenablage** ihren Inhalt, **Werkzeuge** alle übrigen Funktionen als Kacheln, dazu Anheften und Einstellungen. Welche Kacheln erscheinen, wählst du unter Einstellungen → **Tasten**. Dort stellst du unter „Bedienung“ auch auf „Tasten rundherum“ oder „Kleine Symbole“ um. Die Beschreibungen einzelner Tasten in dieser Hilfe gelten für die Kacheln genauso.
 - **Tasten um die Insel (ab 0.28, Bedienung „Tasten rundherum“):** Die Werkzeuge sitzen als runde Glas-Tasten links, rechts und unten neben der großen Insel: Timer, Wach bleiben, Spiegel (links), Wetter, Ablage, Zwischenablage (rechts), Anheften, Einstellungen (unten). Ein Punkt an einer Taste heißt: läuft gerade. Ein Klick zeigt die Sache groß. Einstellungen → Tasten → „Tasten um die Insel“ schaltet jede Taste einzeln; ohne Tasten steht wieder die kleine Leiste. Ab Werk aus und einzeln zuschaltbar: **Mikrofon stumm** (rot, wenn stumm; erscheint, solange eine App das Mikrofon nutzt, oder immer auf Wunsch; beim Beenden von Gnotchi wird wieder laut gestellt), **Bildschirmfoto** (öffnet die Screenshot-App) und **Geschwindigkeitstest** (misst bis zu 20 Sekunden gegen Apples Server und zeigt Download, Upload, Latenz).
 - **Lautstärke je App (ab 0.30, ab Werk aus):** Einstellungen → Audio → „Mixer“. Dann hat im Mixer jede App mit Ton einen Regler von 0 bis 200 % (nahe 100 % rastet er ein). Dafür braucht Gnotchi die Freigabe „Audio-Aufnahme“ (macOS fragt beim ersten Verschieben). Bei 100 % spielt die App wieder direkt. Seit 0.35 merkt sich Gnotchi jeden anderen Wert je App und stellt ihn wieder ein, sobald die App erneut Ton ausgibt, auch nach einem Neustart oder Gerätewechsel (Werte bis 5 % nie von selbst). Zurückgesetzt wird nur, wenn du das Ausgabegerät wechselst oder das Gerät eines Reglers verschwindet; dass andere Geräte kommen und gehen (iPhone-Mikrofon, Wave Link, Teams), lässt die Regler seit 0.55 in Ruhe. Beim Ausschalten und Beenden spielen alle Apps wieder direkt; „Gemerkte Lautstärken vergessen“ löscht die Liste. Einen Regler gibt es nur für Apps, die auf genau einem Gerät spielen. Apps, die Webseiten über WebKit anzeigen (Search, Mail, Outlook), erscheinen seit 0.52 unter ihrem eigenen Namen; vorher fehlten sie im Mixer. **Lautsprecher je App (ab 0.36):** Klick in der Zeile der App auf ihr Gerät und wähl ein anderes; die App spielt dann dort, alle anderen bleiben, wo sie sind. „(eigenes Gerät)“ stellt zurück. Bei Gerätewechsel, beim Ausschalten und auch nach einem Absturz von Gnotchi spielt die App wieder auf ihrem eigenen Gerät.
 - **Klang (ab 0.59, ab Werk aus):** Einstellungen → Audio → „Klang verbessern“. Dann zeigt die Ring-Taste „Klang“ (rechts an der großen Insel) fünf Regler: **Bass**, **Wärme**, **Stimme**, **Helligkeit** (je −100 bis +100 %, nahe 0 rastet ein) und **Impact** (0 bis 100 %: breiter, mehr Bass, lauter). Darüber steht, auf welche App der Klang wirkt, und eine Kurve, was du veränderst (links Tiefen, rechts Höhen). Der Klang gilt für die App, deren Musik gerade in der Insel läuft; ohne Musik bleibt er bei der letzten. Ein Begrenzer hält jeden Ton unter −1 dBFS. Braucht die Freigabe „Aufnahme von Bildschirm & Systemaudio“ wie der Regler je App, aber nicht den Schalter „Lautstärke je App“. Kommt kein Ton an oder spielt die App auf mehreren Geräten, steht der Grund in der Ansicht, mit „Erneut versuchen“. Nach einem Gerätewechsel setzt der Klang nach etwa 2 Sekunden wieder ein. Die Farbe der Kurve wählst du im Klang-Block der Einstellungen.
@@ -412,7 +412,7 @@ Zieh eine Datei (oder einen Ordner, auch mehrere) zur Notch. Die Insel wird zum 
 loslassen. Die Datei bleibt, wo sie war; die Ablage merkt sich nur den Ort. Dann wechselst du in Ruhe App oder
 Space und ziehst sie dort wieder heraus.
 
-- **Rausziehen:** aus der Reihe unter der großen Insel oder – bei „Aufklappen als: Band“ – direkt aus dem Band
+- **Rausziehen:** aus dem Reiter „Ablage“ der großen Insel (ohne Leiste: aus der Reihe darunter) oder – bei „Aufklappen als: Band“ – direkt aus dem Band
   (die kleinen Symbole neben dem Titel). Danach verschwindet sie aus der Ablage (abschaltbar).
 - **Stapel (ab 0.24):** Mehrere Dateien, die du in einem Zug ablegst, werden eine Kachel mit einer Zahl daran. Ziehst
   du sie heraus, kommen alle mit. Rechtsklick → **Stapel auflösen** macht wieder einzelne Kacheln daraus.

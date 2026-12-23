@@ -24,6 +24,8 @@ App aus. Ich wollte eine Insel, die so aussieht, als hätte Apple sie gebaut, un
 - Bleibt die Maus kurz darauf, klappt sie auf: Titel, Interpret, Zurück, Pause, Weiter und ein
   Fortschrittsbalken zum Spulen. Die große Insel schwebt dabei knapp unter der Notch, und du kannst sie
   hinziehen, wo sie dich nicht stört. Ein Klick daneben schließt sie.
+- Unter der großen Insel steht eine Leiste mit vier Reitern: Musik, Ablage, Zwischenablage und Werkzeuge.
+  Timer, Mixer, Wetter und alles andere liegen als Kacheln mit Namen unter „Werkzeuge“.
 - Das funktioniert mit Spotify, Musik und mit Videos in Safari, Edge oder Helium. Egal, in
   welchem Fenster sie gerade liegen.
 - Wer mag, legt Cover und Titel als Widget auf den Schreibtisch, neben Uhr und Kalender. Es sieht genauso aus wie die beiden.
@@ -46,7 +48,7 @@ App aus. Ich wollte eine Insel, die so aussieht, als hätte Apple sie gebaut, un
 - Ein oranger Punkt heißt: Eine App nutzt das Mikrofon. Grün ist die Kamera. Welche App am
   Mikrofon hängt, siehst du, wenn du mit der Maus darüberfährst.
 - Kopfhörer verbunden? Die Notch zeigt drei Sekunden lang ihren Namen.
-- Oben rechts in der großen Insel sitzt das Ausgabe-Symbol. Ein Klick, und der Ton kommt aus einem
+- Neben „Weiter“ sitzt das Ausgabe-Symbol. Ein Klick, und der Ton kommt aus einem
   anderen Gerät.
 - Läuft mehreres gleichzeitig, etwa Musik und Kopfhörer, wechselt die kleine Insel alle vier
   Sekunden. Bleibt die Maus darauf, hält sie an.

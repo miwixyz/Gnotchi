@@ -2,7 +2,7 @@
 
 Alle nennenswerten Änderungen an Gnotchi. Format nach [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
-## [Unreleased]
+## [0.66.0] — 2026-12-23
 
 ### Hinzugefügt
 - **Leiste unter der großen Insel.** Statt bis zu 15 runder Tasten ringsum steht jetzt eine Leiste mit vier Reitern unter der Insel: Musik, Ablage, Zwischenablage und Werkzeuge. Alle übrigen Funktionen liegen als Kacheln mit Namen unter „Werkzeuge“, dazu Anheften und Einstellungen. Unter Einstellungen → Tasten → „Bedienung“ wechselst du zurück zu den Tasten rundherum oder zu den kleinen Symbolen.
